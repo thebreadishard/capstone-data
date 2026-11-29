@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/upstream_dfmp2_grad/compare_grad.py", line 53, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/upstream_dfmp2_grad/compare_grad.py", line 47, in main
+    lines = compare({k: a[k] for k in a.files}, {k: b[k] for k in b.files})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/upstream_dfmp2_grad/compare_grad.py", line 21, in compare
+    if str(ours["level"]) != str(theirs["level"]):
+                                 ~~~~~~^^^^^^^^^
+KeyError: 'level'

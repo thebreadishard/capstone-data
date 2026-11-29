@@ -1,0 +1,1123 @@
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-11
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /root/qc_tmp/tmpurpis4oo
+max_memory 6000 MB (current use 101 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = b3lyp
+    P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Frisch,  J. Phys. Chem. 98, 11623 (1994)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: None
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x70d90e3362a0>
+User specified grid scheme (99, 590)
+small_rho_cutoff = 0
+Set gradient conv threshold to 3.16228e-06
+Initial guess from minao.
+atom C rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom O rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom N rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom H rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+tot_boxes 2145, boxes in each direction [13 11  9]
+Padding 0 grids
+tot grids = 467280
+    CPU time for setting up grids      1.30 sec, wall time      0.47 sec
+nelec by numeric integration = 35.98112772890826
+    CPU time for vxc      8.52 sec, wall time      0.87 sec
+E1 = -654.5292770474238  E2 = 244.54388012147018  Ecoul = 277.387080321451  Exc = -32.8432001999808
+init E= -246.958933787703
+cond(S) = 5833.329832984012
+    CPU time for initialize scf     11.10 sec, wall time      1.55 sec
+  HOMO = -0.263400084258245  LUMO = -0.0623645101369057  gap/eV = 5.47046
+  mo_energy =
+[-1.93840521e+01 -1.44122362e+01 -1.02872728e+01 -1.02854663e+01
+ -1.02832953e+01 -1.27093466e+00 -1.03584328e+00 -8.66314004e-01
+ -6.87974545e-01 -6.59121592e-01 -5.89870853e-01 -5.15457792e-01
+ -4.83944952e-01 -4.52359887e-01 -4.42733711e-01 -3.68841738e-01
+ -3.46813707e-01 -2.63400084e-01 -6.23645101e-02 -1.22289551e-02
+  8.12667702e-02  9.51635302e-02  1.05590018e-01  1.32301854e-01
+  1.50069998e-01  2.35362322e-01  3.02202200e-01  3.49879794e-01
+  4.53259776e-01  4.84312794e-01  5.09018108e-01  5.38485540e-01
+  5.42425979e-01  5.77754889e-01  5.79672194e-01  5.95360641e-01
+  6.44490135e-01  7.43571483e-01  7.56289152e-01  7.59713662e-01
+  7.75080261e-01  8.52096449e-01  8.85124608e-01  9.00150552e-01
+  9.25966559e-01  9.64313683e-01  1.00032829e+00  1.15632753e+00
+  1.27171462e+00  1.30968167e+00  1.31818072e+00  1.32017998e+00
+  1.44658602e+00  1.49059554e+00  1.50174598e+00  1.51638487e+00
+  1.59328037e+00  1.77780447e+00  1.84268736e+00  1.92682240e+00
+  1.99199983e+00  2.06957076e+00  2.12210775e+00  2.18329957e+00
+  2.20105064e+00  2.24545934e+00  2.31339222e+00  2.33846812e+00
+  2.48658106e+00  2.53529226e+00  2.55774916e+00  2.64071955e+00
+  2.73593783e+00  2.82993043e+00  2.87250057e+00  3.02031661e+00
+  3.86336531e+00  3.87270063e+00  4.06987546e+00  4.16185089e+00
+  4.28487786e+00]
+nelec by numeric integration = 35.99999970847715
+    CPU time for vxc      7.72 sec, wall time      0.79 sec
+E1 = -657.7822046475575  E2 = 248.73884066277168  Ecoul = 281.81399018233367  Exc = -33.07514951956199
+cycle= 1 E= -246.016900846535  delta_E= 0.942  |g|= 0.502  |ddm|= 3.08
+    CPU time for cycle= 1      7.80 sec, wall time      0.80 sec
+  HOMO = -0.213123436299404  LUMO = 0.025729728201652  gap/eV = 6.49953
+  mo_energy =
+[-19.00057257 -14.16303689 -10.36238856 -10.23739377 -10.13590243
+  -1.07889846  -0.86305966  -0.74939818  -0.60310609  -0.5901613
+  -0.49939109  -0.45042368  -0.42981279  -0.39735922  -0.33255385
+  -0.25759092  -0.23836885  -0.21312344   0.02572973   0.09178132
+   0.10569519   0.13177911   0.15828804   0.19664751   0.22609822
+   0.31227078   0.35168094   0.46034382   0.50653966   0.51211778
+   0.56560857   0.57991596   0.61730163   0.63800535   0.64464389
+   0.67603984   0.71828763   0.77576749   0.83222079   0.85630597
+   0.8770349    0.89324901   0.96711819   1.01289343   1.02846585
+   1.03953384   1.06909879   1.23875669   1.34864968   1.39156022
+   1.39249975   1.42606632   1.51901052   1.5672473    1.58401654
+   1.61082911   1.6864361    1.86462525   1.95723897   2.02648161
+   2.07806576   2.14895888   2.23838096   2.28107837   2.28373151
+   2.29456917   2.41175529   2.43812137   2.60068714   2.63438729
+   2.64268219   2.73881149   2.86572281   2.9462449    2.97758884
+   3.12615008   4.01966711   4.02372298   4.13569896   4.2003103
+   4.38625764]
+nelec by numeric integration = 35.99999970446365
+    CPU time for vxc      4.35 sec, wall time      0.40 sec
+E1 = -653.8646048548328  E2 = 244.8832807061754  Ecoul = 277.4804067080797  Exc = -32.59712600190433
+cycle= 2 E= -245.954861010407  delta_E= 0.062  |g|= 0.768  |ddm|= 0.926
+    CPU time for cycle= 2      4.47 sec, wall time      0.41 sec
+  HOMO = -0.243803136427831  LUMO = 0.00599708807007193  gap/eV = 6.79741
+  mo_energy =
+[-1.92261223e+01 -1.43335564e+01 -1.02485670e+01 -1.02328897e+01
+ -1.02023723e+01 -1.13203719e+00 -9.16135251e-01 -7.60442816e-01
+ -6.21480786e-01 -5.95423826e-01 -5.40791114e-01 -4.66563864e-01
+ -4.58142195e-01 -4.23439498e-01 -3.93624447e-01 -3.17126847e-01
+ -2.84068346e-01 -2.43803136e-01  5.99708807e-03  6.06870829e-02
+  1.19530091e-01  1.38560006e-01  1.41818965e-01  1.79397173e-01
+  2.07842773e-01  2.93497796e-01  3.42542029e-01  4.26465903e-01
+  4.99846121e-01  5.21114892e-01  5.65556616e-01  5.73190478e-01
+  6.06497951e-01  6.22305070e-01  6.22792077e-01  6.61036176e-01
+  6.94423544e-01  7.94385145e-01  8.11419962e-01  8.21127449e-01
+  8.27601559e-01  8.92077502e-01  9.41676761e-01  9.66505518e-01
+  9.83001512e-01  1.01179331e+00  1.04911845e+00  1.20886018e+00
+  1.33385199e+00  1.36103494e+00  1.37524061e+00  1.38911640e+00
+  1.49644277e+00  1.55903792e+00  1.56069298e+00  1.57477187e+00
+  1.64926310e+00  1.84498229e+00  1.91419949e+00  1.99873144e+00
+  2.06100983e+00  2.13457913e+00  2.19708730e+00  2.25115966e+00
+  2.26655940e+00  2.29881701e+00  2.38278241e+00  2.40735784e+00
+  2.56333116e+00  2.60829779e+00  2.61969554e+00  2.71399305e+00
+  2.81943034e+00  2.91331873e+00  2.95079593e+00  3.09581950e+00
+  3.94559873e+00  3.95751284e+00  4.13944772e+00  4.21651877e+00
+  4.35429510e+00]
+nelec by numeric integration = 35.9999997072436
+    CPU time for vxc      5.09 sec, wall time      0.44 sec
+E1 = -655.841038918979  E2 = 246.74547075108117  Ecoul = 279.5884841322504  Exc = -32.843013381169236
+cycle= 3 E= -246.069105029647  delta_E= -0.114  |g|= 0.0572  |ddm|= 0.55
+    CPU time for cycle= 3      5.26 sec, wall time      0.46 sec
+  HOMO = -0.254004431250305  LUMO = -0.00272021653805155  gap/eV = 6.83779
+  mo_energy =
+[-1.92362143e+01 -1.43371650e+01 -1.02836375e+01 -1.02501476e+01
+ -1.02247684e+01 -1.13782142e+00 -9.24265652e-01 -7.70817141e-01
+ -6.30270799e-01 -6.04288746e-01 -5.47927432e-01 -4.73619053e-01
+ -4.63754295e-01 -4.31966108e-01 -4.02206470e-01 -3.23765831e-01
+ -2.92481652e-01 -2.54004431e-01 -2.72021654e-03  5.29591406e-02
+  1.16798037e-01  1.35337983e-01  1.38905132e-01  1.75159708e-01
+  1.99629362e-01  2.86831525e-01  3.38005930e-01  4.19625464e-01
+  4.92924409e-01  5.12431588e-01  5.58694644e-01  5.64425737e-01
+  5.97435514e-01  6.16125048e-01  6.18110056e-01  6.51740965e-01
+  6.88376987e-01  7.86184907e-01  8.05511589e-01  8.16033063e-01
+  8.21657657e-01  8.84767735e-01  9.34708879e-01  9.62091269e-01
+  9.78463881e-01  1.00664842e+00  1.04482009e+00  1.20458280e+00
+  1.32503131e+00  1.35647721e+00  1.36651484e+00  1.38020498e+00
+  1.49122191e+00  1.55112676e+00  1.55435585e+00  1.56483097e+00
+  1.64495407e+00  1.83513917e+00  1.90754897e+00  1.98954179e+00
+  2.05121817e+00  2.12479050e+00  2.18880044e+00  2.24181919e+00
+  2.25719926e+00  2.28795185e+00  2.37502193e+00  2.39830875e+00
+  2.55367405e+00  2.59826907e+00  2.61156781e+00  2.70492792e+00
+  2.81112165e+00  2.90409632e+00  2.93996761e+00  3.08684955e+00
+  3.93924584e+00  3.95030947e+00  4.12611720e+00  4.19930211e+00
+  4.34394799e+00]
+nelec by numeric integration = 35.99999971266273
+    CPU time for vxc      4.67 sec, wall time      0.39 sec
+E1 = -656.1014319021295  E2 = 247.00519940706386  Ecoul = 279.8674399821395  Exc = -32.862240575075646
+cycle= 4 E= -246.069769356815  delta_E= -0.000664  |g|= 0.0217  |ddm|= 0.0671
+    CPU time for cycle= 4      4.84 sec, wall time      0.41 sec
+  HOMO = -0.251997299141412  LUMO = -0.0002261659252909  gap/eV = 6.85104
+  mo_energy =
+[-1.92306911e+01 -1.43354842e+01 -1.02738506e+01 -1.02510840e+01
+ -1.02174517e+01 -1.13404285e+00 -9.21041639e-01 -7.68240173e-01
+ -6.27606654e-01 -6.02297149e-01 -5.45874851e-01 -4.70898612e-01
+ -4.62512555e-01 -4.29181924e-01 -4.00013151e-01 -3.21412265e-01
+ -2.91414282e-01 -2.51997299e-01 -2.26165925e-04  5.48955339e-02
+  1.17926116e-01  1.35957658e-01  1.39855110e-01  1.76269699e-01
+  2.02307064e-01  2.89131512e-01  3.39087759e-01  4.21478478e-01
+  4.93999990e-01  5.14642587e-01  5.61121262e-01  5.66588358e-01
+  5.99209312e-01  6.17359252e-01  6.19583186e-01  6.54828042e-01
+  6.90361053e-01  7.88545966e-01  8.06082392e-01  8.17093244e-01
+  8.22814581e-01  8.86710152e-01  9.36560217e-01  9.64318466e-01
+  9.79582886e-01  1.00749132e+00  1.04589328e+00  1.20590991e+00
+  1.32760993e+00  1.35809191e+00  1.36928917e+00  1.38216680e+00
+  1.49295956e+00  1.55303990e+00  1.55610247e+00  1.56816833e+00
+  1.64705292e+00  1.83797139e+00  1.90968585e+00  1.99195111e+00
+  2.05362755e+00  2.12764445e+00  2.19115231e+00  2.24479454e+00
+  2.25911159e+00  2.29104509e+00  2.37695397e+00  2.40118884e+00
+  2.55634321e+00  2.60077256e+00  2.61425213e+00  2.70673398e+00
+  2.81368404e+00  2.90611714e+00  2.94325463e+00  3.08912337e+00
+  3.94134503e+00  3.95212511e+00  4.12914854e+00  4.20385147e+00
+  4.34565995e+00]
+nelec by numeric integration = 35.9999997118869
+    CPU time for vxc      4.97 sec, wall time      0.42 sec
+E1 = -656.0042097194948  E2 = 246.90788579645763  Ecoul = 279.7632644824838  Exc = -32.85537868602617
+cycle= 5 E= -246.069860784787  delta_E= -9.14e-05  |g|= 0.00937  |ddm|= 0.0238
+    CPU time for cycle= 5      5.08 sec, wall time      0.43 sec
+  HOMO = -0.251560177063052  LUMO = -0.000150846699105145  gap/eV = 6.84120
+  mo_energy =
+[-1.92324308e+01 -1.43341673e+01 -1.02749498e+01 -1.02474624e+01
+ -1.02176439e+01 -1.13459582e+00 -9.21082865e-01 -7.67858943e-01
+ -6.27573920e-01 -6.01941056e-01 -5.45879199e-01 -4.71238445e-01
+ -4.62156997e-01 -4.29271294e-01 -4.00165380e-01 -3.21558039e-01
+ -2.91064282e-01 -2.51560177e-01 -1.50846699e-04  5.52466688e-02
+  1.18040950e-01  1.36363464e-01  1.39948557e-01  1.76493265e-01
+  2.02127639e-01  2.89035797e-01  3.39277447e-01  4.21710824e-01
+  4.94532580e-01  5.14822223e-01  5.61129165e-01  5.66718394e-01
+  5.99625664e-01  6.17758178e-01  6.19610869e-01  6.54793904e-01
+  6.90382352e-01  7.88512498e-01  8.06478305e-01  8.17357970e-01
+  8.23270669e-01  8.86762026e-01  9.36660988e-01  9.63813116e-01
+  9.79411967e-01  1.00787464e+00  1.04606604e+00  1.20589314e+00
+  1.32771964e+00  1.35795130e+00  1.36924602e+00  1.38253323e+00
+  1.49297083e+00  1.55336115e+00  1.55627319e+00  1.56796247e+00
+  1.64670546e+00  1.83808987e+00  1.90982942e+00  1.99227343e+00
+  2.05409163e+00  2.12782140e+00  2.19114069e+00  2.24479475e+00
+  2.25964155e+00  2.29114095e+00  2.37724164e+00  2.40102984e+00
+  2.55636266e+00  2.60085656e+00  2.61416201e+00  2.70741532e+00
+  2.81365517e+00  2.90654607e+00  2.94312218e+00  3.08938519e+00
+  3.94119410e+00  3.95222863e+00  4.12962904e+00  4.20376138e+00
+  4.34652605e+00]
+nelec by numeric integration = 35.99999971161561
+    CPU time for vxc      9.64 sec, wall time      0.89 sec
+E1 = -656.0051721902571  E2 = 246.90883050579765  Ecoul = 279.76432057534987  Exc = -32.85549006955223
+cycle= 6 E= -246.069878546209  delta_E= -1.78e-05  |g|= 0.00309  |ddm|= 0.00906
+    CPU time for cycle= 6      9.90 sec, wall time      0.91 sec
+  HOMO = -0.251894613750537  LUMO = -0.000346368717011991  gap/eV = 6.84498
+  mo_energy =
+[-1.92322369e+01 -1.43349964e+01 -1.02749730e+01 -1.02484574e+01
+ -1.02182846e+01 -1.13480825e+00 -9.21502266e-01 -7.68174654e-01
+ -6.27805518e-01 -6.02177112e-01 -5.46087619e-01 -4.71416498e-01
+ -4.62351205e-01 -4.29507817e-01 -4.00322817e-01 -3.21820319e-01
+ -2.91403592e-01 -2.51894614e-01 -3.46368717e-04  5.49301942e-02
+  1.17986489e-01  1.36183338e-01  1.39830775e-01  1.76338586e-01
+  2.02039092e-01  2.88860185e-01  3.39126238e-01  4.21422546e-01
+  4.94250680e-01  5.14606210e-01  5.60953793e-01  5.66545661e-01
+  5.99337377e-01  6.17436622e-01  6.19456731e-01  6.54502563e-01
+  6.90214617e-01  7.88415118e-01  8.06252561e-01  8.17072363e-01
+  8.22940852e-01  8.86650426e-01  9.36471583e-01  9.63789107e-01
+  9.79391116e-01  1.00765577e+00  1.04589919e+00  1.20573651e+00
+  1.32741313e+00  1.35784551e+00  1.36904293e+00  1.38214356e+00
+  1.49277468e+00  1.55303114e+00  1.55601924e+00  1.56771742e+00
+  1.64661858e+00  1.83779330e+00  1.90953117e+00  1.99192464e+00
+  2.05371738e+00  2.12753624e+00  2.19090418e+00  2.24448270e+00
+  2.25924757e+00  2.29087125e+00  2.37692793e+00  2.40080154e+00
+  2.55605214e+00  2.60063280e+00  2.61398220e+00  2.70696515e+00
+  2.81341196e+00  2.90620734e+00  2.94293859e+00  3.08911257e+00
+  3.94100565e+00  3.95197659e+00  4.12925413e+00  4.20359722e+00
+  4.34604687e+00]
+nelec by numeric integration = 35.99999971192525
+    CPU time for vxc      8.99 sec, wall time      0.84 sec
+E1 = -656.0142877423964  E2 = 246.917944026084  Ecoul = 279.77400618332246  Exc = -32.85606215723844
+cycle= 7 E= -246.069880578062  delta_E= -2.03e-06  |g|= 0.000621  |ddm|= 0.00273
+    CPU time for cycle= 7      9.70 sec, wall time      0.90 sec
+  HOMO = -0.251897883333055  LUMO = -0.000370341657963458  gap/eV = 6.84441
+  mo_energy =
+[-1.92324426e+01 -1.43349042e+01 -1.02749929e+01 -1.02485884e+01
+ -1.02181279e+01 -1.13489623e+00 -9.21463834e-01 -7.68197867e-01
+ -6.27828367e-01 -6.02177654e-01 -5.46100986e-01 -4.71469844e-01
+ -4.62405950e-01 -4.29467520e-01 -4.00375175e-01 -3.21809379e-01
+ -2.91353377e-01 -2.51897883e-01 -3.70341658e-04  5.49621063e-02
+  1.17958737e-01  1.36163881e-01  1.39838853e-01  1.76326470e-01
+  2.02028435e-01  2.88859187e-01  3.39123764e-01  4.21428874e-01
+  4.94254019e-01  5.14598835e-01  5.60892086e-01  5.66535458e-01
+  5.99340729e-01  6.17461630e-01  6.19466862e-01  6.54537724e-01
+  6.90209675e-01  7.88411014e-01  8.06276825e-01  8.17124354e-01
+  8.22961127e-01  8.86655735e-01  9.36485985e-01  9.63709229e-01
+  9.79333535e-01  1.00764919e+00  1.04588379e+00  1.20574980e+00
+  1.32740937e+00  1.35781791e+00  1.36900117e+00  1.38217068e+00
+  1.49276914e+00  1.55301595e+00  1.55602538e+00  1.56772442e+00
+  1.64656549e+00  1.83779494e+00  1.90951357e+00  1.99192781e+00
+  2.05371223e+00  2.12750969e+00  2.19089624e+00  2.24450143e+00
+  2.25925584e+00  2.29087035e+00  2.37690726e+00  2.40080512e+00
+  2.55609878e+00  2.60063138e+00  2.61392239e+00  2.70697020e+00
+  2.81340888e+00  2.90619992e+00  2.94293678e+00  3.08909931e+00
+  3.94099244e+00  3.95197397e+00  4.12925118e+00  4.20357857e+00
+  4.34605993e+00]
+nelec by numeric integration = 35.99999971180355
+    CPU time for vxc      7.35 sec, wall time      0.66 sec
+E1 = -656.0150050901489  E2 = 246.91866131630636  Ecoul = 279.77481657593984  Exc = -32.85615525963349
+cycle= 8 E= -246.069880635592  delta_E= -5.75e-08  |g|= 0.000375  |ddm|= 0.000803
+    CPU time for cycle= 8      7.74 sec, wall time      0.69 sec
+  HOMO = -0.251885571751616  LUMO = -0.000357660211871114  gap/eV = 6.84442
+  mo_energy =
+[-1.92323717e+01 -1.43349809e+01 -1.02749680e+01 -1.02485212e+01
+ -1.02181693e+01 -1.13485563e+00 -9.21474432e-01 -7.68181082e-01
+ -6.27817881e-01 -6.02175925e-01 -5.46090180e-01 -4.71442526e-01
+ -4.62387335e-01 -4.29484950e-01 -4.00349445e-01 -3.21809415e-01
+ -2.91378486e-01 -2.51885572e-01 -3.57660212e-04  5.49545718e-02
+  1.17966844e-01  1.36171657e-01  1.39836899e-01  1.76330456e-01
+  2.02032972e-01  2.88864243e-01  3.39124620e-01  4.21432214e-01
+  4.94257035e-01  5.14610807e-01  5.60921911e-01  5.66546248e-01
+  5.99345702e-01  6.17462736e-01  6.19464081e-01  6.54528193e-01
+  6.90210137e-01  7.88412788e-01  8.06268889e-01  8.17101042e-01
+  8.22961883e-01  8.86654927e-01  9.36479912e-01  9.63741177e-01
+  9.79357508e-01  1.00765443e+00  1.04588928e+00  1.20574488e+00
+  1.32742050e+00  1.35782861e+00  1.36902017e+00  1.38216852e+00
+  1.49277376e+00  1.55302663e+00  1.55602435e+00  1.56773085e+00
+  1.64658878e+00  1.83780135e+00  1.90952417e+00  1.99193486e+00
+  2.05372302e+00  2.12752520e+00  2.19090164e+00  2.24450101e+00
+  2.25926517e+00  2.29087957e+00  2.37692164e+00  2.40080841e+00
+  2.55608379e+00  2.60063513e+00  2.61395148e+00  2.70698210e+00
+  2.81341346e+00  2.90621053e+00  2.94293884e+00  3.08910795e+00
+  3.94099650e+00  3.95197051e+00  4.12926406e+00  4.20359275e+00
+  4.34606441e+00]
+nelec by numeric integration = 35.99999971185845
+    CPU time for vxc      9.21 sec, wall time      0.83 sec
+E1 = -656.0144960783832  E2 = 246.9181522722825  Ecoul = 279.77427739466475  Exc = -32.85612512238225
+cycle= 9 E= -246.06988066785  delta_E= -3.23e-08  |g|= 6.18e-05  |ddm|= 0.00033
+    CPU time for cycle= 9      9.42 sec, wall time      0.84 sec
+  HOMO = -0.251886581296095  LUMO = -0.000356184141041105  gap/eV = 6.84449
+  mo_energy =
+[-1.92323754e+01 -1.43349628e+01 -1.02749491e+01 -1.02485322e+01
+ -1.02181878e+01 -1.13485511e+00 -9.21469610e-01 -7.68182395e-01
+ -6.27818355e-01 -6.02174577e-01 -5.46091724e-01 -4.71441500e-01
+ -4.62387583e-01 -4.29482813e-01 -4.00353003e-01 -3.21807229e-01
+ -2.91373390e-01 -2.51886581e-01 -3.56184141e-04  5.49542144e-02
+  1.17968645e-01  1.36170421e-01  1.39834772e-01  1.76329536e-01
+  2.02035530e-01  2.88867522e-01  3.39124107e-01  4.21431490e-01
+  4.94253293e-01  5.14611756e-01  5.60922585e-01  5.66548125e-01
+  5.99343340e-01  6.17456896e-01  6.19465166e-01  6.54533032e-01
+  6.90213192e-01  7.88416748e-01  8.06269532e-01  8.17106536e-01
+  8.22957174e-01  8.86655590e-01  9.36483201e-01  9.63740496e-01
+  9.79356203e-01  1.00764992e+00  1.04588914e+00  1.20574513e+00
+  1.32742026e+00  1.35782956e+00  1.36902317e+00  1.38216560e+00
+  1.49277496e+00  1.55302846e+00  1.55602643e+00  1.56773117e+00
+  1.64658845e+00  1.83780238e+00  1.90952496e+00  1.99193297e+00
+  2.05372006e+00  2.12752730e+00  2.19090216e+00  2.24450064e+00
+  2.25926138e+00  2.29088358e+00  2.37692019e+00  2.40081256e+00
+  2.55608705e+00  2.60063722e+00  2.61395251e+00  2.70697672e+00
+  2.81341587e+00  2.90620769e+00  2.94294414e+00  3.08910760e+00
+  3.94099750e+00  3.95197408e+00  4.12926144e+00  4.20359975e+00
+  4.34605708e+00]
+nelec by numeric integration = 35.9999997118539
+    CPU time for vxc      8.69 sec, wall time      0.77 sec
+E1 = -656.0144733113399  E2 = 246.9181295045224  Ecoul = 279.7742521766615  Exc = -32.856122672139094
+cycle= 10 E= -246.069880668567  delta_E= -7.17e-10  |g|= 3.11e-05  |ddm|= 7.45e-05
+    CPU time for cycle= 10      8.96 sec, wall time      0.79 sec
+  HOMO = -0.251886339174841  LUMO = -0.000357555890971639  gap/eV = 6.84445
+  mo_energy =
+[-1.92323782e+01 -1.43349740e+01 -1.02749535e+01 -1.02485316e+01
+ -1.02181810e+01 -1.13485663e+00 -9.21473597e-01 -7.68182170e-01
+ -6.27818555e-01 -6.02175090e-01 -5.46092222e-01 -4.71442918e-01
+ -4.62387184e-01 -4.29483331e-01 -4.00353515e-01 -3.21810030e-01
+ -2.91378847e-01 -2.51886339e-01 -3.57555891e-04  5.49533541e-02
+  1.17969169e-01  1.36171044e-01  1.39835723e-01  1.76329696e-01
+  2.02034960e-01  2.88865755e-01  3.39124262e-01  4.21430118e-01
+  4.94254312e-01  5.14611531e-01  5.60921884e-01  5.66547891e-01
+  5.99343606e-01  6.17458042e-01  6.19464716e-01  6.54530610e-01
+  6.90211942e-01  7.88416344e-01  8.06267655e-01  8.17102272e-01
+  8.22957949e-01  8.86656315e-01  9.36481411e-01  9.63739419e-01
+  9.79355437e-01  1.00765112e+00  1.04588868e+00  1.20574409e+00
+  1.32741967e+00  1.35782842e+00  1.36902149e+00  1.38216484e+00
+  1.49277362e+00  1.55302626e+00  1.55602484e+00  1.56773087e+00
+  1.64658762e+00  1.83780134e+00  1.90952290e+00  1.99193266e+00
+  2.05372076e+00  2.12752602e+00  2.19090042e+00  2.24450003e+00
+  2.25926180e+00  2.29088246e+00  2.37691945e+00  2.40081003e+00
+  2.55608431e+00  2.60063557e+00  2.61395126e+00  2.70697736e+00
+  2.81341311e+00  2.90620735e+00  2.94294171e+00  3.08910677e+00
+  3.94099464e+00  3.95197015e+00  4.12926205e+00  4.20359853e+00
+  4.34605869e+00]
+nelec by numeric integration = 35.9999997118571
+    CPU time for vxc      5.23 sec, wall time      0.40 sec
+E1 = -656.0145372673677  E2 = 246.9181934603384  Ecoul = 279.77432306448515  Exc = -32.856129604146744
+cycle= 11 E= -246.069880668779  delta_E= -2.12e-10  |g|= 6.48e-06  |ddm|= 3.16e-05
+    CPU time for cycle= 11      5.36 sec, wall time      0.41 sec
+  HOMO = -0.251886126714159  LUMO = -0.000357123824263006  gap/eV = 6.84445
+  mo_energy =
+[-1.92323762e+01 -1.43349717e+01 -1.02749533e+01 -1.02485310e+01
+ -1.02181803e+01 -1.13485598e+00 -9.21472681e-01 -7.68181901e-01
+ -6.27818113e-01 -6.02174738e-01 -5.46091714e-01 -4.71442343e-01
+ -4.62387045e-01 -4.29482898e-01 -4.00352809e-01 -3.21809166e-01
+ -2.91377621e-01 -2.51886127e-01 -3.57123824e-04  5.49538295e-02
+  1.17969086e-01  1.36171035e-01  1.39835791e-01  1.76329912e-01
+  2.02035281e-01  2.88866167e-01  3.39124441e-01  4.21430697e-01
+  4.94254432e-01  5.14611652e-01  5.60922215e-01  5.66547970e-01
+  5.99343944e-01  6.17458292e-01  6.19464964e-01  6.54531148e-01
+  6.90212304e-01  7.88416460e-01  8.06268203e-01  8.17103165e-01
+  8.22958226e-01  8.86656388e-01  9.36481891e-01  9.63740053e-01
+  9.79355906e-01  1.00765126e+00  1.04588893e+00  1.20574455e+00
+  1.32742003e+00  1.35782884e+00  1.36902194e+00  1.38216544e+00
+  1.49277406e+00  1.55302680e+00  1.55602526e+00  1.56773126e+00
+  1.64658807e+00  1.83780180e+00  1.90952354e+00  1.99193312e+00
+  2.05372105e+00  2.12752644e+00  2.19090108e+00  2.24450053e+00
+  2.25926215e+00  2.29088271e+00  2.37691990e+00  2.40081062e+00
+  2.55608505e+00  2.60063614e+00  2.61395171e+00  2.70697774e+00
+  2.81341388e+00  2.90620787e+00  2.94294233e+00  3.08910729e+00
+  3.94099563e+00  3.95197119e+00  4.12926239e+00  4.20359874e+00
+  4.34605910e+00]
+nelec by numeric integration = 35.99999971185658
+    CPU time for vxc      5.25 sec, wall time      0.42 sec
+E1 = -656.0145120738105  E2 = 246.91816826677294  Ecoul = 279.7742948898239  Exc = -32.85612662305098
+cycle= 12 E= -246.069880668787  delta_E= -8.24e-12  |g|= 1.23e-06  |ddm|= 6.49e-06
+    CPU time for cycle= 12      5.40 sec, wall time      0.43 sec
+  HOMO = -0.251886151163833  LUMO = -0.000357160529408596  gap/eV = 6.84445
+  mo_energy =
+[-1.92323767e+01 -1.43349724e+01 -1.02749526e+01 -1.02485313e+01
+ -1.02181805e+01 -1.13485610e+00 -9.21472818e-01 -7.68181954e-01
+ -6.27818200e-01 -6.02174780e-01 -5.46091814e-01 -4.71442432e-01
+ -4.62387116e-01 -4.29482917e-01 -4.00352968e-01 -3.21809333e-01
+ -2.91377875e-01 -2.51886151e-01 -3.57160529e-04  5.49537228e-02
+  1.17969112e-01  1.36170984e-01  1.39835749e-01  1.76329838e-01
+  2.02035298e-01  2.88866151e-01  3.39124401e-01  4.21430574e-01
+  4.94254355e-01  5.14611695e-01  5.60922179e-01  5.66548037e-01
+  5.99343871e-01  6.17458187e-01  6.19464939e-01  6.54531139e-01
+  6.90212272e-01  7.88416540e-01  8.06268082e-01  8.17102985e-01
+  8.22958117e-01  8.86656430e-01  9.36481837e-01  9.63739919e-01
+  9.79355813e-01  1.00765116e+00  1.04588885e+00  1.20574446e+00
+  1.32742000e+00  1.35782877e+00  1.36902192e+00  1.38216531e+00
+  1.49277400e+00  1.55302670e+00  1.55602519e+00  1.56773127e+00
+  1.64658799e+00  1.83780175e+00  1.90952340e+00  1.99193303e+00
+  2.05372097e+00  2.12752641e+00  2.19090097e+00  2.24450047e+00
+  2.25926206e+00  2.29088277e+00  2.37691979e+00  2.40081059e+00
+  2.55608497e+00  2.60063609e+00  2.61395167e+00  2.70697760e+00
+  2.81341377e+00  2.90620774e+00  2.94294233e+00  3.08910719e+00
+  3.94099541e+00  3.95197097e+00  4.12926236e+00  4.20359894e+00
+  4.34605892e+00]
+nelec by numeric integration = 35.99999971185665
+    CPU time for vxc      4.52 sec, wall time      0.39 sec
+E1 = -656.0145170869172  E2 = 246.91817327988088  Ecoul = 279.77430067339486  Exc = -32.85612739351398
+Extra cycle  E= -246.069880668786  delta_E= 1.25e-12  |g|= 1.93e-06  |ddm|= 2.24e-06
+    CPU time for scf_cycle     99.70 sec, wall time      9.44 sec
+    CPU time for SCF     99.70 sec, wall time      9.44 sec
+converged SCF energy = -246.069880668786
+krylov cycle 0  r = 0.400423, subspace=24
+krylov cycle 1  r = 0.0510028, subspace=48
+krylov cycle 2  r = 0.00498814, subspace=69
+krylov cycle 3  r = 0.000214905, subspace=90
+krylov cycle 4  r = 7.70588e-06, subspace=111
+krylov cycle 5  r = 2.60174e-07, subspace=126
+krylov cycle 6  r = 0, subspace=130
+krylov iteration stopped for linear dependence.
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 3.983e-04 exceeds tolerance 8.0e-08. Falling back to per-root solve.
+
+unconverged RHS=24
+Starting krylov per-RHS fallback
+krylov fallback for rhs 0 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.483669, subspace=1
+krylov cycle 1  r = 0.22592, subspace=2
+krylov cycle 2  r = 0.153465, subspace=3
+krylov cycle 3  r = 0.0633847, subspace=4
+krylov cycle 4  r = 0.0273939, subspace=5
+krylov cycle 5  r = 0.0102814, subspace=6
+krylov cycle 6  r = 0.00595358, subspace=7
+krylov cycle 7  r = 0.00185816, subspace=8
+krylov cycle 8  r = 0.0012182, subspace=9
+krylov cycle 9  r = 0.000294291, subspace=10
+krylov cycle 10  r = 4.71708e-05, subspace=11
+krylov cycle 11  r = 6.85691e-06, subspace=12
+krylov cycle 12  r = 9.8478e-07, subspace=13
+krylov cycle 13  r = 3.02795e-07, subspace=14
+krylov cycle 14  r = 6.00893e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 1 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.364095, subspace=1
+krylov cycle 1  r = 0.137636, subspace=2
+krylov cycle 2  r = 0.0760514, subspace=3
+krylov cycle 3  r = 0.0599144, subspace=4
+krylov cycle 4  r = 0.0317991, subspace=5
+krylov cycle 5  r = 0.0176177, subspace=6
+krylov cycle 6  r = 0.00661251, subspace=7
+krylov cycle 7  r = 0.0017287, subspace=8
+krylov cycle 8  r = 0.00122926, subspace=9
+krylov cycle 9  r = 0.000236198, subspace=10
+krylov cycle 10  r = 4.4778e-05, subspace=11
+krylov cycle 11  r = 7.46751e-06, subspace=12
+krylov cycle 12  r = 1.88208e-06, subspace=13
+krylov cycle 13  r = 5.00439e-07, subspace=14
+krylov cycle 14  r = 9.68219e-08, subspace=15
+krylov cycle 15  r = 1.60354e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 2 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.23928, subspace=1
+krylov cycle 1  r = 0.0916063, subspace=2
+krylov cycle 2  r = 0.0748767, subspace=3
+krylov cycle 3  r = 0.0492089, subspace=4
+krylov cycle 4  r = 0.0203274, subspace=5
+krylov cycle 5  r = 0.0110472, subspace=6
+krylov cycle 6  r = 0.00505224, subspace=7
+krylov cycle 7  r = 0.00148855, subspace=8
+krylov cycle 8  r = 0.000976216, subspace=9
+krylov cycle 9  r = 0.000194318, subspace=10
+krylov cycle 10  r = 3.89575e-05, subspace=11
+krylov cycle 11  r = 8.17822e-06, subspace=12
+krylov cycle 12  r = 2.56698e-06, subspace=13
+krylov cycle 13  r = 4.0221e-07, subspace=14
+krylov cycle 14  r = 6.49798e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 3 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.37413, subspace=1
+krylov cycle 1  r = 0.229131, subspace=2
+krylov cycle 2  r = 0.152888, subspace=3
+krylov cycle 3  r = 0.0674026, subspace=4
+krylov cycle 4  r = 0.0407712, subspace=5
+krylov cycle 5  r = 0.0176596, subspace=6
+krylov cycle 6  r = 0.00877988, subspace=7
+krylov cycle 7  r = 0.00287834, subspace=8
+krylov cycle 8  r = 0.00191492, subspace=9
+krylov cycle 9  r = 0.000315026, subspace=10
+krylov cycle 10  r = 5.02406e-05, subspace=11
+krylov cycle 11  r = 9.87908e-06, subspace=12
+krylov cycle 12  r = 3.09396e-06, subspace=13
+krylov cycle 13  r = 4.55961e-07, subspace=14
+krylov cycle 14  r = 1.00296e-07, subspace=15
+krylov cycle 15  r = 1.69575e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 4 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.46832, subspace=1
+krylov cycle 1  r = 0.224088, subspace=2
+krylov cycle 2  r = 0.153072, subspace=3
+krylov cycle 3  r = 0.0612312, subspace=4
+krylov cycle 4  r = 0.0338124, subspace=5
+krylov cycle 5  r = 0.0151463, subspace=6
+krylov cycle 6  r = 0.0074733, subspace=7
+krylov cycle 7  r = 0.00231092, subspace=8
+krylov cycle 8  r = 0.00175129, subspace=9
+krylov cycle 9  r = 0.000258864, subspace=10
+krylov cycle 10  r = 6.25459e-05, subspace=11
+krylov cycle 11  r = 1.56247e-05, subspace=12
+krylov cycle 12  r = 3.94638e-06, subspace=13
+krylov cycle 13  r = 5.25735e-07, subspace=14
+krylov cycle 14  r = 1.10822e-07, subspace=15
+krylov cycle 15  r = 1.63876e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 6 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.419319, subspace=1
+krylov cycle 1  r = 0.135455, subspace=2
+krylov cycle 2  r = 0.027514, subspace=3
+krylov cycle 3  r = 0.0224298, subspace=4
+krylov cycle 4  r = 0.0083332, subspace=5
+krylov cycle 5  r = 0.0074402, subspace=6
+krylov cycle 6  r = 0.00253353, subspace=7
+krylov cycle 7  r = 0.00160376, subspace=8
+krylov cycle 8  r = 0.000546225, subspace=9
+krylov cycle 9  r = 0.000151486, subspace=10
+krylov cycle 10  r = 5.18539e-05, subspace=11
+krylov cycle 11  r = 1.31563e-05, subspace=12
+krylov cycle 12  r = 2.61515e-06, subspace=13
+krylov cycle 13  r = 3.26474e-07, subspace=14
+krylov cycle 14  r = 4.88054e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 7 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.508216, subspace=1
+krylov cycle 1  r = 0.163438, subspace=2
+krylov cycle 2  r = 0.0732388, subspace=3
+krylov cycle 3  r = 0.0420323, subspace=4
+krylov cycle 4  r = 0.0196481, subspace=5
+krylov cycle 5  r = 0.00619671, subspace=6
+krylov cycle 6  r = 0.0041763, subspace=7
+krylov cycle 7  r = 0.0013577, subspace=8
+krylov cycle 8  r = 0.000250405, subspace=9
+krylov cycle 9  r = 0.000102943, subspace=10
+krylov cycle 10  r = 8.1637e-05, subspace=11
+krylov cycle 11  r = 1.47754e-05, subspace=12
+krylov cycle 12  r = 2.63419e-06, subspace=13
+krylov cycle 13  r = 4.65381e-07, subspace=14
+krylov cycle 14  r = 6.5894e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 9 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.358215, subspace=1
+krylov cycle 1  r = 0.217488, subspace=2
+krylov cycle 2  r = 0.164665, subspace=3
+krylov cycle 3  r = 0.0680949, subspace=4
+krylov cycle 4  r = 0.0379732, subspace=5
+krylov cycle 5  r = 0.0126222, subspace=6
+krylov cycle 6  r = 0.00881783, subspace=7
+krylov cycle 7  r = 0.00249953, subspace=8
+krylov cycle 8  r = 0.00199163, subspace=9
+krylov cycle 9  r = 0.000364802, subspace=10
+krylov cycle 10  r = 7.02021e-05, subspace=11
+krylov cycle 11  r = 2.02913e-05, subspace=12
+krylov cycle 12  r = 4.14932e-06, subspace=13
+krylov cycle 13  r = 6.99087e-07, subspace=14
+krylov cycle 14  r = 1.12418e-07, subspace=15
+krylov cycle 15  r = 2.14022e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 10 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.640443, subspace=1
+krylov cycle 1  r = 0.271943, subspace=2
+krylov cycle 2  r = 0.17789, subspace=3
+krylov cycle 3  r = 0.061403, subspace=4
+krylov cycle 4  r = 0.0270013, subspace=5
+krylov cycle 5  r = 0.0109733, subspace=6
+krylov cycle 6  r = 0.00748592, subspace=7
+krylov cycle 7  r = 0.00183005, subspace=8
+krylov cycle 8  r = 0.000405301, subspace=9
+krylov cycle 9  r = 0.000217949, subspace=10
+krylov cycle 10  r = 0.000118167, subspace=11
+krylov cycle 11  r = 2.53952e-05, subspace=12
+krylov cycle 12  r = 4.64077e-06, subspace=13
+krylov cycle 13  r = 7.40213e-07, subspace=14
+krylov cycle 14  r = 1.47779e-07, subspace=15
+krylov cycle 15  r = 2.30422e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 11 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.375694, subspace=1
+krylov cycle 1  r = 0.146401, subspace=2
+krylov cycle 2  r = 0.0946203, subspace=3
+krylov cycle 3  r = 0.0362917, subspace=4
+krylov cycle 4  r = 0.0134302, subspace=5
+krylov cycle 5  r = 0.00671009, subspace=6
+krylov cycle 6  r = 0.00406261, subspace=7
+krylov cycle 7  r = 0.00125189, subspace=8
+krylov cycle 8  r = 0.000375895, subspace=9
+krylov cycle 9  r = 7.03124e-05, subspace=10
+krylov cycle 10  r = 1.32014e-05, subspace=11
+krylov cycle 11  r = 1.20492e-05, subspace=12
+krylov cycle 12  r = 2.811e-06, subspace=13
+krylov cycle 13  r = 5.4017e-07, subspace=14
+krylov cycle 14  r = 7.39454e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 12 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.46802, subspace=1
+krylov cycle 1  r = 0.196677, subspace=2
+krylov cycle 2  r = 0.16018, subspace=3
+krylov cycle 3  r = 0.0565641, subspace=4
+krylov cycle 4  r = 0.0320051, subspace=5
+krylov cycle 5  r = 0.0149172, subspace=6
+krylov cycle 6  r = 0.00702915, subspace=7
+krylov cycle 7  r = 0.00275252, subspace=8
+krylov cycle 8  r = 0.0016746, subspace=9
+krylov cycle 9  r = 0.000243623, subspace=10
+krylov cycle 10  r = 6.56595e-05, subspace=11
+krylov cycle 11  r = 1.63859e-05, subspace=12
+krylov cycle 12  r = 3.35776e-06, subspace=13
+krylov cycle 13  r = 4.30839e-07, subspace=14
+krylov cycle 14  r = 7.0023e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 13 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.457799, subspace=1
+krylov cycle 1  r = 0.194754, subspace=2
+krylov cycle 2  r = 0.150491, subspace=3
+krylov cycle 3  r = 0.0883651, subspace=4
+krylov cycle 4  r = 0.0408777, subspace=5
+krylov cycle 5  r = 0.0270722, subspace=6
+krylov cycle 6  r = 0.00777014, subspace=7
+krylov cycle 7  r = 0.00178048, subspace=8
+krylov cycle 8  r = 0.00106763, subspace=9
+krylov cycle 9  r = 0.000410553, subspace=10
+krylov cycle 10  r = 0.000130912, subspace=11
+krylov cycle 11  r = 1.88991e-05, subspace=12
+krylov cycle 12  r = 3.76087e-06, subspace=13
+krylov cycle 13  r = 6.59948e-07, subspace=14
+krylov cycle 14  r = 9.74107e-08, subspace=15
+krylov cycle 15  r = 1.73348e-08, subspace=16
+krylov iteration stopped for linear dependence.
+krylov: 16 matvecs
+krylov fallback for rhs 16 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.169311, subspace=1
+krylov cycle 1  r = 0.0904675, subspace=2
+krylov cycle 2  r = 0.0555601, subspace=3
+krylov cycle 3  r = 0.0188308, subspace=4
+krylov cycle 4  r = 0.00840129, subspace=5
+krylov cycle 5  r = 0.00492009, subspace=6
+krylov cycle 6  r = 0.00216348, subspace=7
+krylov cycle 7  r = 0.000632032, subspace=8
+krylov cycle 8  r = 0.000413766, subspace=9
+krylov cycle 9  r = 0.000138821, subspace=10
+krylov cycle 10  r = 4.06338e-05, subspace=11
+krylov cycle 11  r = 8.81686e-06, subspace=12
+krylov cycle 12  r = 1.69383e-06, subspace=13
+krylov cycle 13  r = 2.52778e-07, subspace=14
+krylov cycle 14  r = 3.85787e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov fallback for rhs 18 not converged. Restart a fresh krylov solver
+krylov cycle 0  r = 0.185427, subspace=1
+krylov cycle 1  r = 0.0730896, subspace=2
+krylov cycle 2  r = 0.0455633, subspace=3
+krylov cycle 3  r = 0.0199913, subspace=4
+krylov cycle 4  r = 0.0102426, subspace=5
+krylov cycle 5  r = 0.0055305, subspace=6
+krylov cycle 6  r = 0.00228241, subspace=7
+krylov cycle 7  r = 0.000620006, subspace=8
+krylov cycle 8  r = 9.99835e-05, subspace=9
+krylov cycle 9  r = 5.09254e-05, subspace=10
+krylov cycle 10  r = 2.19361e-05, subspace=11
+krylov cycle 11  r = 5.20805e-06, subspace=12
+krylov cycle 12  r = 1.46582e-06, subspace=13
+krylov cycle 13  r = 2.31944e-07, subspace=14
+krylov cycle 14  r = 2.99249e-08, subspace=15
+krylov iteration stopped for linear dependence.
+krylov: 15 matvecs
+krylov: 130 matvecs
+    CPU time for krylov solver in CPHF   2411.75 sec, wall time    536.46 sec
+    CPU time for RHF partial hessian     30.74 sec, wall time     15.24 sec
+    CPU time for RKS partial hessian    156.96 sec, wall time     48.21 sec
+    CPU time for RHF hessian    157.06 sec, wall time     48.28 sec
+
+
+******** <class 'pyscf.dft.rks.RKS'> ********
+method = RKS
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-11
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /root/qc_tmp/tmpwrnqqinn
+max_memory 6000 MB (current use 210 MB)
+XC library pyscf.dft.libxc version 7.1.2
+    S. Lehtola, C. Steigemann, M. J. T. Oliveira, and M. A. L. Marques,  SoftwareX 7, 1–5 (2018)
+XC functionals = wb97x
+    J.-D. Chai and M. Head-Gordon,  J. Chem. Phys. 128, 084106 (2008)
+radial grids: 
+    Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
+    
+becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
+pruning grids: None
+grids dens level: 3
+symmetrized grids: False
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x70d90e3362a0>
+User specified grid scheme (99, 590)
+small_rho_cutoff = 0
+Set gradient conv threshold to 3.16228e-06
+Initial guess from minao.
+atom C rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom O rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom N rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+atom H rad-grids = 99, ang-grids = [590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590, 590]
+tot_boxes 2145, boxes in each direction [13 11  9]
+Padding 0 grids
+tot grids = 467280
+    CPU time for setting up grids      1.36 sec, wall time      0.52 sec
+nelec by numeric integration = 35.98112772890826
+    CPU time for vxc      5.46 sec, wall time      0.57 sec
+    CPU time for init_direct_scf      0.00 sec, wall time      0.00 sec
+    CPU time for vj and vk      0.57 sec, wall time      0.45 sec
+E1 = -654.5292770474238  E2 = 244.3904324485426  Ecoul = 277.387080321451  Exc = -32.99664787290836
+init E= -247.112381460631
+cond(S) = 5833.329832984012
+    CPU time for initialize scf      8.77 sec, wall time      1.72 sec
+  HOMO = -0.238911292340131  LUMO = -0.00617297365652369  gap/eV = 6.33313
+  mo_energy =
+[-1.94443585e+01 -1.44816060e+01 -1.03670899e+01 -1.03639405e+01
+ -1.03623499e+01 -1.61313753e+00 -1.23788796e+00 -1.08811753e+00
+ -7.82492138e-01 -7.53311516e-01 -6.53560822e-01 -5.75095695e-01
+ -5.06748916e-01 -4.58020934e-01 -4.46303765e-01 -3.82007003e-01
+ -3.45514662e-01 -2.38911292e-01 -6.17297366e-03  5.17802209e-02
+  1.50497300e-01  1.71778400e-01  1.80421899e-01  2.09690275e-01
+  2.33113403e-01  3.21669854e-01  3.95258119e-01  4.42494687e-01
+  5.55868839e-01  5.93732714e-01  6.14973443e-01  6.46624563e-01
+  6.51374499e-01  6.86081229e-01  6.87721077e-01  7.01177096e-01
+  7.49601268e-01  8.53831249e-01  8.68274617e-01  8.70729449e-01
+  8.90113938e-01  9.62997959e-01  9.92048938e-01  1.01425560e+00
+  1.03657099e+00  1.07163610e+00  1.10864802e+00  1.26808227e+00
+  1.37659306e+00  1.42164902e+00  1.42436178e+00  1.42647194e+00
+  1.55604209e+00  1.59955118e+00  1.61238602e+00  1.62371827e+00
+  1.70531809e+00  1.88534416e+00  1.95512982e+00  2.03914523e+00
+  2.10288209e+00  2.18047792e+00  2.23375876e+00  2.29313863e+00
+  2.30916373e+00  2.35383633e+00  2.42362362e+00  2.44989069e+00
+  2.60261457e+00  2.64698934e+00  2.67553645e+00  2.75525318e+00
+  2.85346717e+00  2.94703673e+00  2.98671305e+00  3.13681775e+00
+  3.98645989e+00  3.99868532e+00  4.20113784e+00  4.29410052e+00
+  4.41647833e+00]
+nelec by numeric integration = 35.99999965201802
+    CPU time for vxc      5.65 sec, wall time      0.74 sec
+    CPU time for vj and vk      0.80 sec, wall time      0.41 sec
+E1 = -656.2473312714674  E2 = 247.2803150350083  Ecoul = 280.152386666638  Exc = -32.872071631629694
+cycle= 1 E= -245.940553098209  delta_E= 1.17  |g|= 0.536  |ddm|= 2.99
+    CPU time for cycle= 1      6.65 sec, wall time      1.19 sec
+  HOMO = -0.33975529462234  LUMO = 0.084236840960302  gap/eV = 11.53741
+  mo_energy =
+[-19.11704712 -14.2724503  -10.52139346 -10.39386905 -10.30022923
+  -1.24870848  -1.02710667  -0.91754485  -0.75275589  -0.74022491
+  -0.64712947  -0.58458537  -0.57454623  -0.53241293  -0.46814773
+  -0.38455909  -0.36782539  -0.33975529   0.08423684   0.15395703
+   0.18984134   0.21816974   0.237243     0.2744696    0.2962316
+   0.38580051   0.42974905   0.54042184   0.58669834   0.58937108
+   0.64584262   0.65820989   0.70003137   0.72192458   0.72594698
+   0.75317521   0.80119072   0.86528586   0.92160244   0.94920059
+   0.97299343   0.98070433   1.05411638   1.09866332   1.11906011
+   1.13304768   1.15878558   1.33278134   1.41496871   1.4632566
+   1.48601481   1.49501465   1.60375242   1.63439518   1.6703012
+   1.68573587   1.77611136   1.9340096    2.03577842   2.09951212
+   2.14478953   2.22030313   2.31852846   2.34996757   2.3522705
+   2.36612193   2.48733246   2.51705299   2.68416572   2.71189652
+   2.72679972   2.80996026   2.95061985   3.02085487   3.05520324
+   3.20495934   4.11259854   4.11808276   4.22328934   4.28251577
+   4.46982903]
+nelec by numeric integration = 35.999999697191036
+    CPU time for vxc      7.94 sec, wall time      1.00 sec
+    CPU time for vj and vk      1.11 sec, wall time      0.42 sec
+E1 = -655.201007004413  E2 = 246.2195953668073  Ecoul = 278.88072045025154  Exc = -32.66112508344423
+cycle= 2 E= -245.954948499355  delta_E= -0.0144  |g|= 0.536  |ddm|= 0.697
+    CPU time for cycle= 2      9.26 sec, wall time      1.46 sec
+  HOMO = -0.348092062806465  LUMO = 0.0891752322672774  gap/eV = 11.89865
+  mo_energy =
+[-19.31530635 -14.42198793 -10.35987852 -10.33311817 -10.30185935
+  -1.27160104  -1.05330652  -0.89965753  -0.74882062  -0.72419385
+  -0.66594807  -0.59227294  -0.57239466  -0.5362037   -0.50775361
+  -0.42609784  -0.39503669  -0.34809206   0.08917523   0.14900146
+   0.21330527   0.23299558   0.23705014   0.27402471   0.29768933
+   0.38467735   0.43488209   0.52810661   0.59840229   0.62072161
+   0.66723011   0.67198873   0.71179881   0.72237619   0.72728406
+   0.76323816   0.79512578   0.89905588   0.916709     0.92930256
+   0.93863248   0.99652598   1.04458861   1.07347529   1.08615942
+   1.11642381   1.15394688   1.31671896   1.42710916   1.46812432
+   1.46962432   1.48474549   1.60060386   1.65702244   1.66357226
+   1.67058911   1.75510189   1.94135858   2.01661172   2.10001295
+   2.15909074   2.23315666   2.29840267   2.34948079   2.36356778
+   2.39441735   2.48220932   2.5072373    2.66876886   2.70736907
+   2.72638723   2.81737451   2.9259117    3.01640065   3.04996702
+   3.19923204   4.05752403   4.07158837   4.25537523   4.32965241
+   4.47203999]
+nelec by numeric integration = 35.999999695824016
+    CPU time for vxc      7.31 sec, wall time      0.82 sec
+    CPU time for vj and vk      1.02 sec, wall time      0.44 sec
+E1 = -655.9679099464836  E2 = 246.93524812513365  Ecoul = 279.7240784013578  Exc = -32.788830276224154
+cycle= 3 E= -246.006198683099  delta_E= -0.0513  |g|= 0.0348  |ddm|= 0.327
+    CPU time for cycle= 3      8.47 sec, wall time      1.28 sec
+  HOMO = -0.346505847918767  LUMO = 0.0936875296542032  gap/eV = 11.97827
+  mo_energy =
+[-19.295512   -14.41110014 -10.35945628 -10.32942441 -10.30155677
+  -1.25999013  -1.04737396  -0.89513969  -0.74355141  -0.72002473
+  -0.6614349   -0.58644699  -0.56607438  -0.53295106  -0.50359849
+  -0.42149619  -0.3957089   -0.34650585   0.09368753   0.15211363
+   0.21907059   0.23743275   0.24159404   0.27813936   0.30165215
+   0.38860557   0.43765725   0.53218803   0.59973957   0.62251485
+   0.67368308   0.67415265   0.71440157   0.72539021   0.72881155
+   0.7671832    0.79950625   0.90183289   0.91653997   0.93010132
+   0.94223238   0.99923344   1.04701982   1.08030378   1.08885706
+   1.11872703   1.15792609   1.31988212   1.4315085    1.4721878
+   1.47484405   1.48709197   1.60474138   1.66121435   1.66733996
+   1.67480136   1.76085941   1.94533886   2.02253999   2.10474579
+   2.1641005    2.23878106   2.30187108   2.3535469    2.36663917
+   2.39836156   2.48631962   2.51106835   2.67077295   2.71012917
+   2.73245738   2.82177859   2.9303745    3.02065754   3.05395515
+   3.20390382   4.06279054   4.07469222   4.2584461    4.33240387
+   4.47503369]
+nelec by numeric integration = 35.99999970166409
+    CPU time for vxc      7.65 sec, wall time      0.81 sec
+    CPU time for vj and vk      1.01 sec, wall time      0.42 sec
+E1 = -655.8277825505552  E2 = 246.79472675892066  Ecoul = 279.5709379839428  Exc = -32.776211225022166
+cycle= 4 E= -246.006592653384  delta_E= -0.000394  |g|= 0.0151  |ddm|= 0.0644
+    CPU time for cycle= 4      8.92 sec, wall time      1.25 sec
+  HOMO = -0.347981055395793  LUMO = 0.0916862560786011  gap/eV = 11.96396
+  mo_energy =
+[-19.30639033 -14.40987509 -10.36267757 -10.33434423 -10.30038388
+  -1.26562645  -1.04890778  -0.89714427  -0.74564272  -0.72066701
+  -0.66338261  -0.59022641  -0.56837865  -0.53298238  -0.50705377
+  -0.42337322  -0.39580365  -0.34798106   0.09168626   0.15175671
+   0.21852604   0.23659551   0.24157083   0.27756513   0.30065479
+   0.38718367   0.43717019   0.53083009   0.59899433   0.62110363
+   0.67077444   0.6724875    0.71325533   0.72496499   0.72811079
+   0.76648326   0.79867912   0.90136034   0.91666691   0.93035399
+   0.94134212   0.99907346   1.04654371   1.07612414   1.0863429
+   1.11777409   1.1567799    1.31931255   1.42957178   1.47032026
+   1.47202798   1.48603327   1.60334765   1.65913674   1.66638528
+   1.67302308   1.75771749   1.94359514   2.02023011   2.10320485
+   2.16244047   2.23637019   2.29989723   2.35213701   2.36521743
+   2.39683093   2.48407788   2.50920458   2.6703461    2.70867123
+   2.72892642   2.82018224   2.92844138   3.0188115    3.05259138
+   3.20211137   4.05990281   4.07355898   4.25672582   4.3306068
+   4.47392618]
+nelec by numeric integration = 35.99999970075127
+    CPU time for vxc      5.48 sec, wall time      0.53 sec
+    CPU time for vj and vk      0.75 sec, wall time      0.47 sec
+E1 = -655.8907175151949  E2 = 246.8576114246356  Ecoul = 279.6391291679314  Exc = -32.78151774329581
+cycle= 5 E= -246.006642952309  delta_E= -5.03e-05  |g|= 0.0094  |ddm|= 0.0229
+    CPU time for cycle= 5      6.37 sec, wall time      1.02 sec
+  HOMO = -0.347782266151713  LUMO = 0.0920748846402901  gap/eV = 11.96912
+  mo_energy =
+[-19.30275304 -14.41330461 -10.36084268 -10.33293756 -10.30175025
+  -1.26421505  -1.04962566  -0.89662806  -0.74520758  -0.7205977
+  -0.66304005  -0.58930607  -0.56771144  -0.53358442  -0.50611405
+  -0.42347887  -0.39693112  -0.34778227   0.09207488   0.15133752
+   0.21898866   0.2367201    0.24158972   0.27767544   0.30103777
+   0.3873149    0.43719632   0.53075039   0.59893888   0.62143981
+   0.67182815   0.67286895   0.71333757   0.72478811   0.72780758
+   0.76606131   0.79870215   0.90154291   0.91616406   0.92920955
+   0.94115898   0.9991737    1.04631188   1.07747187   1.08729938
+   1.11787273   1.15691707   1.31908498   1.42976705   1.47072612
+   1.4727275    1.48564369   1.60343783   1.65927371   1.66619252
+   1.67319818   1.75861062   1.94373273   2.02039157   2.10325044
+   2.16263046   2.23686101   2.30004067   2.35197771   2.36519
+   2.39706516   2.48433735   2.50929153   2.6696376    2.70880515
+   2.72998883   2.82017624   2.92853998   3.01904402   3.05272327
+   3.2023799    4.06050458   4.07292273   4.25704201   4.3314248
+   4.4737326 ]
+nelec by numeric integration = 35.99999970237714
+    CPU time for vxc      7.61 sec, wall time      0.81 sec
+    CPU time for vj and vk      0.98 sec, wall time      0.42 sec
+E1 = -655.8815591427763  E2 = 246.8484325871409  Ecoul = 279.62900837154797  Exc = -32.78057578440705
+cycle= 6 E= -246.006663417385  delta_E= -2.05e-05  |g|= 0.00218  |ddm|= 0.0098
+    CPU time for cycle= 6      8.76 sec, wall time      1.25 sec
+  HOMO = -0.347454412587253  LUMO = 0.0922716830284633  gap/eV = 11.96556
+  mo_energy =
+[-19.30308869 -14.41226798 -10.36007532 -10.33241111 -10.30121213
+  -1.26403433  -1.04908206  -0.89636068  -0.74501091  -0.72034863
+  -0.66287088  -0.58910704  -0.56767145  -0.53328793  -0.50604688
+  -0.42313033  -0.39648225  -0.34745441   0.09227168   0.15166071
+   0.21902495   0.23679086   0.24163501   0.2777493    0.30120635
+   0.38759236   0.43729692   0.53100566   0.59909394   0.62171367
+   0.67198687   0.67311187   0.7135589    0.72494369   0.72800675
+   0.76649529   0.7989255    0.90176003   0.91641671   0.92962375
+   0.94133445   0.99931194   1.0465898    1.07745922   1.08728329
+   1.11793088   1.15699776   1.31924181   1.43007294   1.47082845
+   1.47298545   1.48598022   1.60364311   1.65961284   1.66645782
+   1.67349703   1.75867458   1.9440781    2.0206752    2.1035557
+   2.16291085   2.23717586   2.30029584   2.35230816   2.36549497
+   2.39745716   2.48459251   2.50964297   2.67007175   2.70910169
+   2.73017482   2.82048594   2.92887138   3.01929739   3.0530835
+   3.20263302   4.06065984   4.07330641   4.2573904    4.33183745
+   4.47402071]
+nelec by numeric integration = 35.99999970222617
+    CPU time for vxc      8.06 sec, wall time      0.91 sec
+    CPU time for vj and vk      0.94 sec, wall time      0.41 sec
+E1 = -655.8745924357826  E2 = 246.84146373889274  Ecoul = 279.6215446207128  Exc = -32.7800808818201
+cycle= 7 E= -246.006665558639  delta_E= -2.14e-06  |g|= 0.000859  |ddm|= 0.00381
+    CPU time for cycle= 7      9.26 sec, wall time      1.35 sec
+  HOMO = -0.347543524433671  LUMO = 0.0921594738544265  gap/eV = 11.96493
+  mo_energy =
+[-19.3032391  -14.41278986 -10.36016691 -10.3327472  -10.30129501
+  -1.26413714  -1.04927274  -0.89647738  -0.74510962  -0.72044127
+  -0.66295732  -0.58919822  -0.56774835  -0.53337328  -0.50614746
+  -0.42326081  -0.39672045  -0.34754352   0.09215947   0.15154758
+   0.21900613   0.23671865   0.24160608   0.27769701   0.30115246
+   0.38750887   0.43724197   0.53088413   0.59900366   0.62165371
+   0.67190629   0.67305946   0.71346021   0.72488819   0.72792926
+   0.76637388   0.79883123   0.90170993   0.91630319   0.92944252
+   0.94124525   0.99928444   1.04649013   1.07739975   1.08723005
+   1.11785536   1.15692044   1.31916617   1.42996937   1.47075655
+   1.47288259   1.48583965   1.60355856   1.65946745   1.66634432
+   1.67342098   1.75862079   1.94396432   2.02053352   2.10343298
+   2.16279742   2.23705384   2.30017104   2.35219827   2.3653795
+   2.39736245   2.48446694   2.50952697   2.66991501   2.70898609
+   2.73008233   2.82035193   2.92872854   3.01916811   3.05296048
+   3.2025125    4.06054028   4.07310164   4.25727375   4.33175821
+   4.47388805]
+nelec by numeric integration = 35.99999970240161
+    CPU time for vxc      7.80 sec, wall time      0.96 sec
+    CPU time for vj and vk      1.00 sec, wall time      0.44 sec
+E1 = -655.8769357083753  E2 = 246.8438066304102  Ecoul = 279.62408300959254  Exc = -32.78027637918233
+cycle= 8 E= -246.006665939715  delta_E= -3.81e-07  |g|= 0.000215  |ddm|= 0.00174
+    CPU time for cycle= 8      9.09 sec, wall time      1.43 sec
+  HOMO = -0.347540530574425  LUMO = 0.0921641714225272  gap/eV = 11.96497
+  mo_energy =
+[-19.30326509 -14.41275309 -10.36010817 -10.33267684 -10.30140005
+  -1.26414097  -1.04928257  -0.89647475  -0.74511207  -0.72042909
+  -0.66296404  -0.5892038   -0.56772921  -0.5333751   -0.50615996
+  -0.4232741   -0.39673032  -0.34754053   0.09216417   0.15154257
+   0.21902587   0.23671889   0.24160721   0.277701     0.30115918
+   0.38751279   0.43724509   0.53087734   0.59899778   0.62166105
+   0.67191855   0.6730708    0.71345839   0.72488865   0.72790785
+   0.76637539   0.79884128   0.90172577   0.91629878   0.92943799
+   0.94123527   0.99929117   1.0464952    1.07739415   1.08722786
+   1.11784527   1.15692361   1.31915942   1.42996584   1.47075765
+   1.47289484   1.48582234   1.60355942   1.65947579   1.66634729
+   1.6734121    1.75861699   1.94396356   2.02053196   2.10342747
+   2.16279514   2.23706494   2.30016418   2.35218587   2.36537101
+   2.39737706   2.48446273   2.50952911   2.66990451   2.7089894
+   2.73009026   2.82034139   2.92872464   3.01916198   3.05296946
+   3.20251337   4.06052903   4.07310173   4.25727338   4.33178903
+   4.47387385]
+nelec by numeric integration = 35.99999970243612
+    CPU time for vxc      7.49 sec, wall time      0.76 sec
+    CPU time for vj and vk      1.24 sec, wall time      0.39 sec
+E1 = -655.8770067220187  E2 = 246.843877616839  Ecoul = 279.62415273623964  Exc = -32.780275119400656
+cycle= 9 E= -246.006665966929  delta_E= -2.72e-08  |g|= 0.000103  |ddm|= 0.000436
+    CPU time for cycle= 9      8.79 sec, wall time      1.15 sec
+  HOMO = -0.347532203040849  LUMO = 0.0921686230129124  gap/eV = 11.96487
+  mo_energy =
+[-19.30325806 -14.4127617  -10.36008285 -10.33268987 -10.30133534
+  -1.26413815  -1.04927561  -0.89646682  -0.74510404  -0.72042203
+  -0.66295712  -0.58920178  -0.5677283   -0.5333598   -0.50615391
+  -0.42327005  -0.39673135  -0.3475322    0.09216862   0.15155109
+   0.21902833   0.23672166   0.24161213   0.27770584   0.3011674
+   0.38751749   0.43725      0.53088267   0.59900473   0.62166757
+   0.67192013   0.67307689   0.71346681   0.72489534   0.72791787
+   0.76638563   0.79884642   0.90173393   0.91630079   0.92943767
+   0.94124318   0.999302     1.04650052   1.07739432   1.08722682
+   1.11785115   1.15692522   1.31916485   1.4299742    1.47075982
+   1.47289786   1.48583202   1.6035634    1.65947681   1.66635128
+   1.67342588   1.75861877   1.94397245   2.02053445   2.10343748
+   2.16280571   2.23707018   2.30016999   2.35219878   2.36538036
+   2.39738568   2.48446692   2.50953512   2.6699141    2.70899625
+   2.73009227   2.82035109   2.92872908   3.0191693    3.05297751
+   3.20251973   4.06053217   4.07310131   4.25728697   4.33180205
+   4.47388648]
+nelec by numeric integration = 35.9999997024453
+    CPU time for vxc      7.79 sec, wall time      0.83 sec
+    CPU time for vj and vk      0.99 sec, wall time      0.39 sec
+E1 = -655.8768565973031  E2 = 246.84372748794377  Ecoul = 279.6239910473823  Exc = -32.78026355943851
+cycle= 10 E= -246.006665971109  delta_E= -4.18e-09  |g|= 1.99e-05  |ddm|= 0.00016
+    CPU time for cycle= 10      8.97 sec, wall time      1.25 sec
+  HOMO = -0.347534094924558  LUMO = 0.0921661712872295  gap/eV = 11.96485
+  mo_energy =
+[-19.30326641 -14.4127662  -10.36008714 -10.3326919  -10.30134245
+  -1.26414163  -1.04927809  -0.89647001  -0.74510699  -0.72042424
+  -0.66295928  -0.5892049   -0.56773066  -0.53336138  -0.50615707
+  -0.42327279  -0.39673294  -0.34753409   0.09216617   0.15154878
+   0.219027     0.23671984   0.2416109    0.27770433   0.30116503
+   0.38751579   0.43724861   0.53088065   0.5990025    0.62166563
+   0.67191761   0.67307494   0.71346443   0.72489429   0.72791598
+   0.7663838    0.79884478   0.90173252   0.91629973   0.92943653
+   0.9412416    0.99930053   1.04649882   1.07739106   1.08722454
+   1.1178489    1.1569234    1.31916374   1.42997177   1.47075797
+   1.47289523   1.48582973   1.603562     1.65947437   1.66634949
+   1.67342345   1.75861623   1.94396988   2.02053201   2.10343502
+   2.16280295   2.2370673    2.30016744   2.3521963    2.36537794
+   2.39738339   2.48446416   2.50953288   2.66991208   2.70899387
+   2.73008948   2.82034864   2.92872667   3.01916659   3.05297488
+   3.2025171    4.06052909   4.07309882   4.25728384   4.33179909
+   4.47388351]
+nelec by numeric integration = 35.99999970245103
+    CPU time for vxc      7.33 sec, wall time      0.93 sec
+    CPU time for vj and vk      0.83 sec, wall time      0.40 sec
+E1 = -655.8768964959881  E2 = 246.8437673862511  Ecoul = 279.6240341457154  Exc = -32.78026675946431
+cycle= 11 E= -246.006665971487  delta_E= -3.78e-10  |g|= 6.61e-06  |ddm|= 7.4e-05
+    CPU time for cycle= 11      8.40 sec, wall time      1.37 sec
+  HOMO = -0.347534377957889  LUMO = 0.0921661989434588  gap/eV = 11.96486
+  mo_energy =
+[-19.30326602 -14.41276346 -10.36008524 -10.33269596 -10.30134239
+  -1.26414194  -1.04927715  -0.89647046  -0.74510698  -0.7204242
+  -0.66295946  -0.58920508  -0.56773117  -0.53336056  -0.50615763
+  -0.42327238  -0.39673193  -0.34753438   0.0921662    0.15154886
+   0.21902692   0.23671935   0.24161088   0.27770428   0.30116532
+   0.38751613   0.43724852   0.53088053   0.59900207   0.62166545
+   0.67191704   0.67307483   0.71346413   0.72489453   0.72791543
+   0.76638462   0.79884513   0.90173299   0.91629997   0.92943759
+   0.94124093   0.9993007    1.04649931   1.0773907    1.08722399
+   1.1178484    1.15692333   1.31916404   1.42997159   1.47075802
+   1.47289521   1.48582957   1.60356209   1.65947421   1.66634975
+   1.67342366   1.75861592   1.94396997   2.02053198   2.10343477
+   2.16280245   2.23706715   2.3001676    2.35219659   2.3653773
+   2.39738359   2.48446376   2.50953336   2.66991296   2.70899412
+   2.73008905   2.82034775   2.92872698   3.01916609   3.05297556
+   3.20251696   4.06052921   4.07309955   4.25728333   4.33179956
+   4.47388263]
+nelec by numeric integration = 35.999999702451206
+    CPU time for vxc      8.06 sec, wall time      0.83 sec
+    CPU time for vj and vk      1.10 sec, wall time      0.43 sec
+E1 = -655.8768909465712  E2 = 246.84376183681456  Ecoul = 279.6240274532212  Exc = -32.780265616406616
+cycle= 12 E= -246.006665971506  delta_E= -1.96e-11  |g|= 3.7e-06  |ddm|= 1.78e-05
+    CPU time for cycle= 12      9.29 sec, wall time      1.28 sec
+  HOMO = -0.347534036157417  LUMO = 0.0921661533787468  gap/eV = 11.96485
+  mo_energy =
+[-19.30326715 -14.41276452 -10.36008602 -10.33269419 -10.30134127
+  -1.26414228  -1.04927746  -0.89647021  -0.74510696  -0.72042409
+  -0.66295945  -0.58920531  -0.56773105  -0.53336061  -0.50615766
+  -0.42327266  -0.39673227  -0.34753404   0.09216615   0.15154896
+   0.21902696   0.2367196    0.24161101   0.27770436   0.30116521
+   0.38751595   0.43724863   0.53088058   0.59900244   0.62166558
+   0.671917     0.67307491   0.71346438   0.72489454   0.72791588
+   0.76638446   0.79884501   0.90173289   0.91629996   0.92943729
+   0.94124139   0.99930082   1.04649917   1.07739036   1.08722387
+   1.11784872   1.15692335   1.31916398   1.42997169   1.47075786
+   1.47289504   1.48582983   1.60356202   1.6594742    1.6663497
+   1.67342368   1.7586157    1.94397001   2.02053188   2.10343498
+   2.16280283   2.23706714   2.30016749   2.35219666   2.36537771
+   2.39738358   2.48446387   2.50953312   2.66991281   2.70899404
+   2.73008892   2.82034827   2.92872674   3.01916635   3.05297527
+   3.20251703   4.06052887   4.07309917   4.25728374   4.33179944
+   4.47388331]
+nelec by numeric integration = 35.999999702451454
+    CPU time for vxc      8.03 sec, wall time      0.87 sec
+    CPU time for vj and vk      0.87 sec, wall time      0.43 sec
+E1 = -655.8768939805391  E2 = 246.84376487078032  Ecoul = 279.6240309497244  Exc = -32.78026607894407
+cycle= 13 E= -246.006665971508  delta_E= -2.16e-12  |g|= 8.38e-07  |ddm|= 4.32e-06
+    CPU time for cycle= 13      9.14 sec, wall time      1.33 sec
+  HOMO = -0.347534067841865  LUMO = 0.092166186049691  gap/eV = 11.96485
+  mo_energy =
+[-19.30326694 -14.41276387 -10.36008607 -10.33269453 -10.30134137
+  -1.26414222  -1.04927723  -0.89647025  -0.74510695  -0.72042408
+  -0.66295943  -0.58920526  -0.56773111  -0.53336054  -0.50615768
+  -0.4232725   -0.39673201  -0.34753407   0.09216619   0.15154901
+   0.21902693   0.23671956   0.241611     0.27770436   0.30116523
+   0.38751603   0.43724862   0.53088065   0.59900238   0.62166556
+   0.67191698   0.67307488   0.71346436   0.72489457   0.72791585
+   0.76638457   0.79884508   0.90173291   0.91630006   0.92943753
+   0.94124134   0.99930079   1.04649926   1.07739039   1.08722386
+   1.11784867   1.15692336   1.31916406   1.4299717    1.47075791
+   1.47289506   1.48582988   1.60356209   1.65947425   1.66634977
+   1.67342371   1.75861572   1.94397005   2.02053197   2.10343499
+   2.16280279   2.23706716   2.30016756   2.35219672   2.36537768
+   2.3973836    2.48446389   2.50953322   2.66991297   2.7089941
+   2.73008892   2.82034823   2.92872686   3.01916634   3.05297538
+   3.20251705   4.06052899   4.07309939   4.25728367   4.3317994
+   4.47388323]
+nelec by numeric integration = 35.999999702451355
+    CPU time for vxc      7.01 sec, wall time      0.82 sec
+    CPU time for vj and vk      0.91 sec, wall time      0.44 sec
+E1 = -655.876891640844  E2 = 246.84376253108263  Ecoul = 279.6240282866684  Exc = -32.78026575558579
+Extra cycle  E= -246.006665971511  delta_E= -2.56e-12  |g|= 6.77e-07  |ddm|= 2.07e-06
+    CPU time for scf_cycle    128.16 sec, wall time     19.61 sec
+    CPU time for SCF    128.16 sec, wall time     19.61 sec
+converged SCF energy = -246.006665971511
+    CPU time for RHF partial hessian     31.49 sec, wall time     16.43 sec
+    CPU time for RKS partial hessian    190.64 sec, wall time     68.29 sec
+    CPU time for vj and vk      0.97 sec, wall time      0.72 sec
+krylov cycle 0  r = 0.234506, subspace=24
+    CPU time for vj and vk      1.04 sec, wall time      0.79 sec
+krylov cycle 1  r = 0.0461663, subspace=48
+    CPU time for vj and vk      0.91 sec, wall time      0.70 sec
+krylov cycle 2  r = 0.00517238, subspace=72
+    CPU time for vj and vk      0.93 sec, wall time      0.70 sec
+krylov cycle 3  r = 0.000438313, subspace=96
+    CPU time for vj and vk      0.84 sec, wall time      0.63 sec
+krylov cycle 4  r = 3.09939e-05, subspace=117
+    CPU time for vj and vk      0.84 sec, wall time      0.63 sec
+krylov cycle 5  r = 2.1532e-06, subspace=138
+    CPU time for vj and vk      0.73 sec, wall time      0.54 sec
+krylov cycle 6  r = 1.49145e-07, subspace=154
+    CPU time for vj and vk      0.44 sec, wall time      0.34 sec
+krylov cycle 7  r = 0, subspace=156
+krylov iteration stopped for linear dependence.
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 2.074e-05 exceeds tolerance 8.0e-08. Falling back to per-root solve.
+
+unconverged RHS=24
+Starting krylov per-RHS fallback
+    CPU time for vj and vk      0.95 sec, wall time      0.70 sec
+    CPU time for vj and vk      0.92 sec, wall time      0.67 sec
+    CPU time for vj and vk      0.55 sec, wall time      0.42 sec
+krylov: 156 matvecs
+    CPU time for krylov solver in CPHF    283.37 sec, wall time     73.75 sec
+    CPU time for vj and vk      0.94 sec, wall time      0.69 sec
+    CPU time for RHF hessian    539.19 sec, wall time    161.35 sec

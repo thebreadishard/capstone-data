@@ -1,0 +1,101 @@
+{
+ "id": "M_8e4b6a884b",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   1.1797648308697648,
+   -0.519576237077314,
+   -0.06783440102320322
+  ],
+  [
+   "N",
+   0.1557385890081292,
+   -1.3538942166941186,
+   -0.2413037135232589
+  ],
+  [
+   "C",
+   -1.0333474598370767,
+   -0.7532696080568235,
+   -0.25279554278747157
+  ],
+  [
+   "N",
+   -1.254884603156795,
+   0.5526571827916762,
+   -0.11037558140597825
+  ],
+  [
+   "C",
+   -0.14641890318988135,
+   1.2728432604004432,
+   0.05528387222536003
+  ],
+  [
+   "N",
+   1.0991435122218112,
+   0.8012323960978869,
+   0.0863471838524274
+  ],
+  [
+   "H",
+   2.172325465106441,
+   -0.9567010778775065,
+   -0.05052354928725746
+  ],
+  [
+   "H",
+   -1.9027174610413533,
+   -1.387001902105667,
+   -0.3911207494728109
+  ],
+  [
+   "H",
+   -0.2696039699810467,
+   2.3437102025214465,
+   0.17621377568911425
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_8e4b6a884b",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "s-triazine",
+  "smiles": "c1ncncn1"
+ }
+}

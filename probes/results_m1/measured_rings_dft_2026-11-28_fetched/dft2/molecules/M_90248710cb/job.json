@@ -1,0 +1,101 @@
+{
+ "id": "M_90248710cb",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   0.6071666976098689,
+   -0.8143041926175287,
+   0.07429478639497478
+  ],
+  [
+   "C",
+   1.095580508119697,
+   0.49867271524547135,
+   0.20326708417810077
+  ],
+  [
+   "N",
+   0.1323578935770009,
+   1.413973926274029,
+   0.07216524118169824
+  ],
+  [
+   "N",
+   -0.9742033459473309,
+   0.6824354632698294,
+   -0.14115398222203232
+  ],
+  [
+   "C",
+   -0.7402783390112596,
+   -0.6620959173263268,
+   -0.1487807855865133
+  ],
+  [
+   "H",
+   1.1606466552842232,
+   -1.740157440742285,
+   0.13556586919603078
+  ],
+  [
+   "H",
+   2.110870774976829,
+   0.8262092223183445,
+   0.3869026368168997
+  ],
+  [
+   "H",
+   -1.8548753246828458,
+   1.168913251744909,
+   -0.27334561587950157
+  ],
+  [
+   "H",
+   -1.5372655199262106,
+   -1.3736470281664248,
+   -0.3089152340796561
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_90248710cb",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "pyrazole",
+  "smiles": "c1cn[nH]c1"
+ }
+}

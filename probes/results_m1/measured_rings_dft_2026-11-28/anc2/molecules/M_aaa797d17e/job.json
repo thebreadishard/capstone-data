@@ -1,0 +1,95 @@
+{
+ "id": "M_aaa797d17e",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   0.005389978633660125,
+   0.7818673450775319,
+   -0.006091797988996733
+  ],
+  [
+   "C",
+   1.0874753486365605,
+   -0.11282739706071082,
+   0.06443285765126414
+  ],
+  [
+   "N",
+   0.6872233867182079,
+   -1.3866092970164272,
+   0.05149717225162233
+  ],
+  [
+   "O",
+   -0.6963143915569356,
+   -1.3333516102386995,
+   -0.029737272612672328
+  ],
+  [
+   "C",
+   -1.0926139674023714,
+   -0.03605894195371548,
+   -0.06351380612946905
+  ],
+  [
+   "H",
+   0.021922145998075154,
+   1.8605976246115767,
+   -0.013965302770513308
+  ],
+  [
+   "H",
+   2.1452740919705606,
+   0.10120235792118511,
+   0.12445192437852726
+  ],
+  [
+   "H",
+   -2.1583565929977926,
+   0.12517991865922748,
+   -0.12707377477976586
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_aaa797d17e",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "1,2-oxazole",
+  "smiles": "c1cnoc1"
+ }
+}

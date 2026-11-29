@@ -1,0 +1,101 @@
+{
+ "id": "M_c6b0b0df27",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   0.663544184185083,
+   -0.7545628539125443,
+   0.03520947633486453
+  ],
+  [
+   "C",
+   -0.7426191798200465,
+   -0.65502966240158,
+   -0.17420912806380046
+  ],
+  [
+   "C",
+   -1.18107501252197,
+   0.650143662201614,
+   -0.12496189426713301
+  ],
+  [
+   "S",
+   0.09805126769761272,
+   1.7478835273359308,
+   0.1723655642519898
+  ],
+  [
+   "C",
+   1.2443873358217719,
+   0.47846149710702285,
+   0.2362529780691056
+  ],
+  [
+   "H",
+   1.2211805014714352,
+   -1.6830532016451636,
+   0.038336706667260315
+  ],
+  [
+   "H",
+   -1.3996047618506007,
+   -1.4975445340274587,
+   -0.3519761506582516
+  ],
+  [
+   "H",
+   -2.191271331969857,
+   1.0153584789928256,
+   -0.24900421869470357
+  ],
+  [
+   "H",
+   2.287406996986585,
+   0.6983430863493582,
+   0.4179866663606727
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_c6b0b0df27",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "thiophene",
+  "smiles": "c1ccsc1"
+ }
+}

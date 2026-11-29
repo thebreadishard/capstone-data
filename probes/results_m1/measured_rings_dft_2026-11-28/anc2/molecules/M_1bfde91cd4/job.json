@@ -1,0 +1,95 @@
+{
+ "id": "M_1bfde91cd4",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   -0.4280036936902497,
+   0.8991756261345925,
+   -0.06662057170159455
+  ],
+  [
+   "C",
+   -1.0834965376245347,
+   -0.26745302317845965,
+   -0.3987515062750658
+  ],
+  [
+   "S",
+   0.02891452518677759,
+   -1.5731868457821232,
+   -0.4094129611300397
+  ],
+  [
+   "C",
+   1.2796228497036044,
+   -0.4816639814521503,
+   0.026008780113627523
+  ],
+  [
+   "N",
+   0.9261694274366956,
+   0.776127426311441,
+   0.17673547451423327
+  ],
+  [
+   "H",
+   -0.8929459955967447,
+   1.8743809656484252,
+   0.012902316392261637
+  ],
+  [
+   "H",
+   -2.129250953103418,
+   -0.41087774220900813,
+   -0.6283629583958769
+  ],
+  [
+   "H",
+   2.298990377687836,
+   -0.8165024254728267,
+   0.1668557989908034
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_1bfde91cd4",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "thiazole",
+  "smiles": "c1cscn1"
+ }
+}

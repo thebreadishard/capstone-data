@@ -1,0 +1,101 @@
+{
+ "id": "M_527048209c",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   -0.9932860348100078,
+   0.7301114640637453,
+   0.06918246113648409
+  ],
+  [
+   "C",
+   -0.7754208477261031,
+   -0.5926209060373442,
+   -0.2353742007217819
+  ],
+  [
+   "N",
+   0.5767758283897235,
+   -0.7635688456026587,
+   -0.12470844213844523
+  ],
+  [
+   "C",
+   1.1142890432514863,
+   0.43937359906331086,
+   0.2356252306946355
+  ],
+  [
+   "N",
+   0.1881019483640097,
+   1.361763358274218,
+   0.3602695014429314
+  ],
+  [
+   "H",
+   -1.9359607115723223,
+   1.2613964271919862,
+   0.09461260513408604
+  ],
+  [
+   "H",
+   -1.4413092832491161,
+   -1.397437977105311,
+   -0.5111529587456943
+  ],
+  [
+   "H",
+   1.0912535819292635,
+   -1.619557060453588,
+   -0.27947508825230294
+  ],
+  [
+   "H",
+   2.1755564754230727,
+   0.5805399406056427,
+   0.39102089145009333
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_527048209c",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "imidazole",
+  "smiles": "c1c[nH]cn1"
+ }
+}

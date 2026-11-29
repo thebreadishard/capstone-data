@@ -1,0 +1,107 @@
+{
+ "id": "M_88d33583e1",
+ "layer": "M",
+ "xyz_angstrom": [
+  [
+   "C",
+   -1.1347403354434378,
+   0.16161721543503166,
+   0.08461278986837102
+  ],
+  [
+   "C",
+   -0.5736510809043679,
+   -1.094264415325566,
+   0.052713940769287586
+  ],
+  [
+   "N",
+   0.7505198755524906,
+   -1.315117808212128,
+   -0.0457510960750324
+  ],
+  [
+   "C",
+   1.5185981462243134,
+   -0.21628877197943241,
+   -0.11323513807625366
+  ],
+  [
+   "N",
+   1.0845307858900277,
+   1.053757764921062,
+   -0.09108081706910756
+  ],
+  [
+   "C",
+   -0.24855733757214796,
+   1.2113687315887094,
+   0.008594241745657039
+  ],
+  [
+   "H",
+   -2.201603660266147,
+   0.31356698194681365,
+   0.16416459167668873
+  ],
+  [
+   "H",
+   -1.1901935952364056,
+   -1.9867011148080587,
+   0.10697160576864419
+  ],
+  [
+   "H",
+   2.5892093766832356,
+   -0.3687722728693688,
+   -0.1930653132506985
+  ],
+  [
+   "H",
+   -0.5941121749275557,
+   2.2408336893029372,
+   0.026075194642440444
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 4,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft2/molecules/M_88d33583e1",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "measured single rings (TASKS 336)",
+  "name": "pyrimidine",
+  "smiles": "c1cncnc1"
+ }
+}
