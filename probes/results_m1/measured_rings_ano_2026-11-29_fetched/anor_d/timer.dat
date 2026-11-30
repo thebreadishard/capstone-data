@@ -1,0 +1,551 @@
+
+Host: ubuntu-32gb-hel1-2
+
+Timers On : Sat Nov 28 21:06:13 2026
+Timers Off: Sat Nov 28 21:06:13 2026
+
+Wall Time:        0.50 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+
+--------------------------------------------------------------------------------------
+
+**************************************************************************************
+
+Host: ubuntu-32gb-hel1-2
+
+Timers On : Sat Nov 28 21:06:14 2026
+Timers Off: Sun Nov 29 00:32:27 2026
+
+Wall Time:    12373.78 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+DFH: sparsity prep                  :   2888.033u      9.483s   1718.244w     60 calls
+Libint2ERI::Libint2ERI              :  15621.233u     77.400s   9289.468w   1260 calls
+DFH: initialize()                   :   3319.483u    109.883s   1241.985w     60 calls
+DFH: AO Construction                :   1278.617u     23.400s    195.405w     60 calls
+DFH: AO-Met. Contraction            :    268.267u     45.217s     47.017w     60 calls
+HF: Form core H                     :     18.117u      0.200s      2.739w     30 calls
+HF: Form S/X                        :      5.817u      0.033s      0.878w     30 calls
+HF: Guess                           :    228.067u     44.267s     88.058w     30 calls
+SAD Guess                           :    227.817u     44.217s     88.013w     30 calls
+HF: Form G                          :    405.983u      1.483s     61.155w    474 calls
+JK: D                               :      1.033u      0.000s      0.187w    894 calls
+JK: USO2AO                          :      0.167u      0.000s      0.018w    894 calls
+JK: JK                              :   1500.600u     48.783s    240.966w    894 calls
+DFH: compute_JK()                   :   1499.833u     48.717s    240.872w    894 calls
+DFH: Grabbing AOs                   :      0.067u      0.000s      0.002w    894 calls
+DFH: compute_J                      :    150.817u      0.150s     22.681w    894 calls
+DFH: compute_K                      :   1259.450u      1.233s    189.194w    894 calls
+JK: AO2USO                          :      0.000u      0.000s      0.002w    894 calls
+HF: Form F                          :      0.517u      0.000s      0.069w    474 calls
+HF: Form D                          :      0.400u      0.000s      0.072w    474 calls
+HF: DIIS                            :     38.133u      4.700s      6.401w    444 calls
+HF: Form C                          :     83.733u      1.183s     12.794w    444 calls
+DFMP2 Singles                       :      0.183u      0.000s      0.033w     30 calls
+DFMP2 Aia                           :   3284.650u     54.850s   1611.365w     30 calls
+DFMP2 (A|mn)                        :    766.217u      0.017s    114.947w     30 calls
+DFMP2 (A|mn)C_mi                    :     19.550u      0.950s      3.077w     30 calls
+DFMP2 (A|mi)C_na                    :      7.050u      0.967s      1.197w     30 calls
+DFMP2 Aia Write                     :      4.383u      1.767s      0.921w     30 calls
+DFMP2 iaB                           :     58.650u      4.683s      9.510w     30 calls
+DFMP2 Metric                        :     29.400u      0.283s      4.469w     30 calls
+DFMP2 Aia Read                      :      0.700u      0.283s      0.152w     30 calls
+DFMP2 (ia|A)(A|Q)                   :      9.333u      0.017s      1.403w     30 calls
+DFMP2 Bia Write                     :      4.367u      1.833s      0.932w     30 calls
+DFMP2 Bia Read                      :      1.350u      0.467s      0.270w     90 calls
+DFMP2 (ia|B)(B|Q)                   :      9.000u      0.017s      1.354w     30 calls
+DFMP2 Cia Write                     :      4.433u      1.800s      0.931w     30 calls
+DFMP2 aiB                           :      6.350u      2.433s      1.324w     30 calls
+DFMP2 Tij                           :    145.267u     15.700s     24.152w     30 calls
+DFMP2 Cia Read                      :      1.117u      0.500s      0.236w     60 calls
+DFMP2 I                             :     96.583u     10.067s     16.004w     60 calls
+DFMP2 T2                            :     25.267u     22.750s      7.220w     60 calls
+DFMP2 G                             :     48.917u      0.050s      7.340w     30 calls
+DFMP2 Pab                           :     31.000u      0.233s      4.689w     30 calls
+DFMP2 Gia Write                     :      4.433u      1.783s      0.934w     30 calls
+DFMP2 Tab                           :     97.267u     25.267s     18.376w     30 calls
+DFMP2 Bai Read                      :      0.583u      0.250s      0.110w     30 calls
+DFMP2 Qai Read                      :      0.300u      0.000s      0.058w     30 calls
+DFMP2 Pij                           :     21.133u      0.400s      3.231w     30 calls
+DFMP2 gamma                         :     11.350u      0.750s      1.828w     30 calls
+DFMP2 Gia Read                      :      1.083u      0.433s      0.221w     60 calls
+DFMP2 g                             :      9.117u      0.017s      1.370w     30 calls
+DFMP2 Gia                           :      7.833u      2.733s      1.581w     30 calls
+DFMP2 aiG Write                     :      1.667u      0.633s      0.338w     30 calls
+DFMP2 AB^x                          :      2.400u      0.117s      0.383w     30 calls
+DFMP2 Amn^x                         :   6774.833u     53.967s   2116.844w     30 calls
+DFMP2 L                             :   3399.317u     80.850s   1630.682w     30 calls
+DFMP2 P                             :      0.267u      0.067s      0.069w     30 calls
+DFMP2 W                             :      0.617u      0.200s      0.112w     30 calls
+DFMP2 Z                             :   3823.150u    114.417s   1413.137w     30 calls
+DFMP2 grad                          :   9318.867u    100.933s   3615.459w     30 calls
+Grad: V T Perturb                   :     28.550u      0.000s      4.291w     30 calls
+Grad: S                             :      4.783u      0.017s      0.725w     30 calls
+Grad: JK                            :   9275.767u    100.650s   3608.931w     30 calls
+CorrGrad: Amn                       :   3179.667u     49.817s   1590.797w     30 calls
+CorrGrad: AB                        :     33.250u      1.567s      5.221w     30 calls
+CorrGrad: UV                        :     12.033u      0.783s      1.921w     30 calls
+CorrGrad: ABx                       :      2.167u      0.033s      0.332w     30 calls
+CorrGrad: Amnx                      :   6046.617u     47.717s   2010.245w     30 calls
+
+--------------------------------------------------------------------------------------
+DFH: sparsity prep                  :   1646.233u      4.333s    985.391w     30 calls
+| Libint2ERI::Libint2ERI            :   1041.200u      4.333s    622.368w     30 calls
+DFH: initialize()                   :   1877.083u     55.000s    749.648w     30 calls
+| Libint2ERI::Libint2ERI            :   1058.583u      1.683s    618.700w    150 calls
+| DFH: AO Construction              :    642.267u     11.800s     98.206w     30 calls
+| DFH: AO-Met. Contraction          :    135.133u     22.500s     23.648w     30 calls
+HF: Form core H                     :     18.117u      0.200s      2.739w     30 calls
+HF: Form S/X                        :      5.817u      0.033s      0.878w     30 calls
+HF: Guess                           :    228.067u     44.267s     88.058w     30 calls
+| SAD Guess                         :    227.817u     44.217s     88.013w     30 calls
+HF: Form G                          :    405.983u      1.483s     61.155w    474 calls
+| JK: D                             :      0.283u      0.000s      0.068w    474 calls
+| JK: USO2AO                        :      0.050u      0.000s      0.004w    474 calls
+| JK: JK                            :    404.883u      1.483s     60.955w    474 calls
+| | DFH: compute_JK()               :    404.517u      1.467s     60.909w    474 calls
+| | | DFH: Grabbing AOs             :      0.033u      0.000s      0.001w    474 calls
+| | | DFH: compute_J                :     63.283u      0.100s      9.517w    474 calls
+| | | DFH: compute_K                :    335.700u      0.383s     50.424w    474 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    474 calls
+HF: Form F                          :      0.517u      0.000s      0.069w    474 calls
+HF: Form D                          :      0.400u      0.000s      0.072w    474 calls
+HF: DIIS                            :     38.133u      4.700s      6.401w    444 calls
+HF: Form C                          :     83.733u      1.183s     12.794w    444 calls
+DFMP2 Singles                       :      0.183u      0.000s      0.033w     30 calls
+DFMP2 Aia                           :   3284.650u     54.850s   1611.365w     30 calls
+| Libint2ERI::Libint2ERI            :   2461.400u     13.483s   1467.193w    120 calls
+| DFMP2 (A|mn)                      :    766.217u      0.017s    114.947w     30 calls
+| DFMP2 (A|mn)C_mi                  :     19.550u      0.950s      3.077w     30 calls
+| DFMP2 (A|mi)C_na                  :      7.050u      0.967s      1.197w     30 calls
+| DFMP2 Aia Write                   :      4.383u      1.767s      0.921w     30 calls
+DFMP2 iaB                           :     58.650u      4.683s      9.510w     30 calls
+| DFMP2 Metric                      :     29.400u      0.283s      4.469w     30 calls
+| | Libint2ERI::Libint2ERI          :      0.033u      0.000s      0.009w    120 calls
+| DFMP2 Aia Read                    :      0.700u      0.283s      0.152w     30 calls
+| DFMP2 (ia|A)(A|Q)                 :      9.333u      0.017s      1.403w     30 calls
+| DFMP2 Bia Write                   :      4.367u      1.833s      0.932w     30 calls
+| DFMP2 Bia Read                    :      0.517u      0.267s      0.106w     30 calls
+| DFMP2 (ia|B)(B|Q)                 :      9.000u      0.017s      1.354w     30 calls
+| DFMP2 Cia Write                   :      4.433u      1.800s      0.931w     30 calls
+DFMP2 aiB                           :      6.350u      2.433s      1.324w     30 calls
+DFMP2 Tij                           :    145.267u     15.700s     24.152w     30 calls
+| DFMP2 Bia Read                    :      0.833u      0.200s      0.165w     60 calls
+| DFMP2 Cia Read                    :      0.600u      0.283s      0.127w     30 calls
+| DFMP2 I                           :     47.967u      5.083s      7.957w     30 calls
+| DFMP2 T2                          :      5.000u      5.683s      1.611w     30 calls
+| DFMP2 G                           :     48.917u      0.050s      7.340w     30 calls
+| DFMP2 Pab                         :     31.000u      0.233s      4.689w     30 calls
+| DFMP2 Gia Write                   :      4.433u      1.783s      0.934w     30 calls
+DFMP2 Tab                           :     97.267u     25.267s     18.376w     30 calls
+| DFMP2 Bai Read                    :      0.583u      0.250s      0.110w     30 calls
+| DFMP2 Qai Read                    :      0.300u      0.000s      0.058w     30 calls
+| DFMP2 I                           :     48.617u      4.983s      8.047w     30 calls
+| DFMP2 T2                          :     20.267u     17.067s      5.609w     30 calls
+| DFMP2 Pij                         :     21.133u      0.400s      3.231w     30 calls
+DFMP2 gamma                         :     11.350u      0.750s      1.828w     30 calls
+| DFMP2 Gia Read                    :      0.517u      0.167s      0.111w     30 calls
+| DFMP2 Cia Read                    :      0.517u      0.217s      0.109w     30 calls
+| DFMP2 g                           :      9.117u      0.017s      1.370w     30 calls
+DFMP2 Gia                           :      7.833u      2.733s      1.581w     30 calls
+| DFMP2 Gia Read                    :      0.567u      0.267s      0.110w     30 calls
+| DFMP2 aiG Write                   :      1.667u      0.633s      0.338w     30 calls
+DFMP2 AB^x                          :      2.400u      0.117s      0.383w     30 calls
+| Libint2ERI::Libint2ERI            :      0.000u      0.000s      0.004w     30 calls
+DFMP2 Amn^x                         :   6774.833u     53.967s   2116.844w     30 calls
+| Libint2ERI::Libint2ERI            :   2452.133u     13.800s   1461.854w    120 calls
+DFMP2 L                             :   3399.317u     80.850s   1630.682w     30 calls
+| Libint2ERI::Libint2ERI            :   2425.433u     11.250s   1458.478w    120 calls
+DFMP2 P                             :      0.267u      0.067s      0.069w     30 calls
+DFMP2 W                             :      0.617u      0.200s      0.112w     30 calls
+DFMP2 Z                             :   3823.150u    114.417s   1413.137w     30 calls
+| DFH: sparsity prep                :   1241.800u      5.150s    732.852w     30 calls
+| | Libint2ERI::Libint2ERI          :    634.500u      5.150s    368.431w     30 calls
+| DFH: initialize()                 :   1442.400u     54.883s    492.337w     30 calls
+| | Libint2ERI::Libint2ERI          :    631.883u      1.783s    362.716w    150 calls
+| | DFH: AO Construction            :    636.350u     11.600s     97.199w     30 calls
+| | DFH: AO-Met. Contraction        :    133.133u     22.717s     23.369w     30 calls
+| JK: D                             :      0.750u      0.000s      0.119w    420 calls
+| JK: USO2AO                        :      0.117u      0.000s      0.014w    420 calls
+| JK: JK                            :   1095.717u     47.300s    180.011w    420 calls
+| | DFH: compute_JK()               :   1095.317u     47.250s    179.963w    420 calls
+| | | DFH: Grabbing AOs             :      0.033u      0.000s      0.001w    420 calls
+| | | DFH: compute_J                :     87.533u      0.050s     13.164w    420 calls
+| | | DFH: compute_K                :    923.750u      0.850s    138.770w    420 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    420 calls
+DFMP2 grad                          :   9318.867u    100.933s   3615.459w     30 calls
+| Grad: V T Perturb                 :     28.550u      0.000s      4.291w     30 calls
+| Grad: S                           :      4.783u      0.017s      0.725w     30 calls
+| Grad: JK                          :   9275.767u    100.650s   3608.931w     30 calls
+| | CorrGrad: Amn                   :   3179.667u     49.817s   1590.797w     30 calls
+| | | Libint2ERI::Libint2ERI        :   2456.550u     12.700s   1463.878w    120 calls
+| | CorrGrad: AB                    :     33.250u      1.567s      5.221w     30 calls
+| | | Libint2ERI::Libint2ERI        :      0.050u      0.000s      0.008w    120 calls
+| | CorrGrad: UV                    :     12.033u      0.783s      1.921w     30 calls
+| | CorrGrad: ABx                   :      2.167u      0.033s      0.332w     30 calls
+| | | Libint2ERI::Libint2ERI        :      0.067u      0.000s      0.003w     30 calls
+| | CorrGrad: Amnx                  :   6046.617u     47.717s   2010.245w     30 calls
+| | | Libint2ERI::Libint2ERI        :   2459.400u     13.217s   1465.826w    120 calls
+
+**************************************************************************************
+
+Host: ubuntu-32gb-hel1-2
+
+Timers On : Sun Nov 29 00:32:29 2026
+Timers Off: Sun Nov 29 03:10:35 2026
+
+Wall Time:     9486.03 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+DFH: sparsity prep                  :   2203.683u      9.950s   1316.639w     36 calls
+Libint2ERI::Libint2ERI              :  11894.033u     64.317s   7099.795w    756 calls
+DFH: initialize()                   :   2575.150u     82.217s    966.778w     36 calls
+DFH: AO Construction                :   1007.150u     18.033s    155.026w     36 calls
+DFH: AO-Met. Contraction            :    210.867u     33.283s     36.638w     36 calls
+HF: Form core H                     :     12.800u      0.033s      1.928w     18 calls
+HF: Form S/X                        :      4.100u      0.083s      0.625w     18 calls
+HF: Guess                           :    137.700u     36.783s     58.289w     18 calls
+SAD Guess                           :    137.567u     36.767s     58.263w     18 calls
+HF: Form G                          :    305.183u      3.100s     46.232w    269 calls
+JK: D                               :      0.883u      0.000s      0.119w    506 calls
+JK: USO2AO                          :      0.133u      0.000s      0.011w    506 calls
+JK: JK                              :   1176.767u     62.683s    193.506w    506 calls
+DFH: compute_JK()                   :   1176.333u     62.667s    193.444w    506 calls
+DFH: Grabbing AOs                   :      0.017u      0.000s      0.002w    506 calls
+DFH: compute_J                      :     99.950u      0.133s     15.008w    506 calls
+DFH: compute_K                      :    949.183u      0.900s    142.559w    506 calls
+JK: AO2USO                          :      0.000u      0.000s      0.001w    506 calls
+HF: Form F                          :      0.317u      0.000s      0.043w    269 calls
+HF: Form D                          :      0.150u      0.033s      0.044w    269 calls
+HF: DIIS                            :     23.367u      2.550s      3.925w    251 calls
+HF: Form C                          :     54.850u      1.017s      8.360w    251 calls
+DFMP2 Singles                       :      0.133u      0.000s      0.022w     18 calls
+DFMP2 Aia                           :   2509.350u     40.183s   1228.841w     18 calls
+DFMP2 (A|mn)                        :    597.933u      0.017s     89.697w     18 calls
+DFMP2 (A|mn)C_mi                    :     14.800u      0.767s      2.344w     18 calls
+DFMP2 (A|mi)C_na                    :      6.783u      0.817s      1.132w     18 calls
+DFMP2 Aia Write                     :      3.417u      1.350s      0.722w     18 calls
+DFMP2 iaB                           :     49.583u      4.333s      8.115w     18 calls
+DFMP2 Metric                        :     24.933u      0.317s      3.812w     18 calls
+DFMP2 Aia Read                      :      0.567u      0.150s      0.111w     18 calls
+DFMP2 (ia|A)(A|Q)                   :      8.117u      0.333s      1.271w     18 calls
+DFMP2 Bia Write                     :      3.483u      1.483s      0.731w     18 calls
+DFMP2 Bia Read                      :      1.567u      0.483s      0.297w     54 calls
+DFMP2 (ia|B)(B|Q)                   :      7.733u      0.283s      1.213w     18 calls
+DFMP2 Cia Write                     :      3.533u      1.467s      0.746w     18 calls
+DFMP2 aiB                           :      4.933u      1.850s      1.020w     18 calls
+DFMP2 Tij                           :    141.983u     15.450s     23.619w     18 calls
+DFMP2 Cia Read                      :      3.200u      1.350s      0.693w     36 calls
+DFMP2 I                             :     92.350u      9.083s     15.207w     36 calls
+DFMP2 T2                            :     21.900u     17.217s      5.898w     36 calls
+DFMP2 G                             :     47.883u      0.083s      7.190w     18 calls
+DFMP2 Pab                           :     28.033u      0.017s      4.213w     18 calls
+DFMP2 Gia Write                     :      3.383u      1.450s      0.726w     18 calls
+DFMP2 Tab                           :     92.533u     19.967s     16.934w     18 calls
+DFMP2 Bai Read                      :      0.517u      0.217s      0.103w     18 calls
+DFMP2 Qai Read                      :      0.633u      0.150s      0.122w     18 calls
+DFMP2 Pij                           :     22.883u      0.583s      3.514w     18 calls
+DFMP2 gamma                         :     11.317u      0.817s      1.872w     18 calls
+DFMP2 Gia Read                      :      1.050u      0.417s      0.242w     36 calls
+DFMP2 g                             :      9.517u      0.083s      1.448w     18 calls
+DFMP2 Gia                           :      6.533u      2.183s      1.298w     18 calls
+DFMP2 aiG Write                     :      1.350u      0.450s      0.259w     18 calls
+DFMP2 AB^x                          :      1.667u      0.033s      0.267w     18 calls
+DFMP2 Amn^x                         :   5244.917u     38.867s   1623.637w     18 calls
+DFMP2 L                             :   2602.600u     59.533s   1250.725w     18 calls
+DFMP2 P                             :      0.117u      0.100s      0.047w     18 calls
+DFMP2 W                             :      0.483u      0.083s      0.075w     18 calls
+DFMP2 Z                             :   2967.867u    111.217s   1097.043w     18 calls
+DFMP2 grad                          :   7117.633u     79.317s   2758.602w     18 calls
+Grad: V T Perturb                   :     20.417u      0.017s      3.064w     18 calls
+Grad: S                             :      3.333u      0.017s      0.512w     18 calls
+Grad: JK                            :   7087.500u     79.067s   2754.032w     18 calls
+CorrGrad: Amn                       :   2420.583u     37.233s   1213.890w     18 calls
+CorrGrad: AB                        :     29.183u      3.567s      4.911w     18 calls
+CorrGrad: UV                        :     14.967u      2.733s      2.656w     18 calls
+CorrGrad: ABx                       :      1.500u      0.017s      0.223w     18 calls
+CorrGrad: Amnx                      :   4619.850u     34.950s   1532.034w     18 calls
+
+--------------------------------------------------------------------------------------
+DFH: sparsity prep                  :   1262.567u      4.733s    757.896w     18 calls
+| Libint2ERI::Libint2ERI            :    795.650u      4.733s    477.785w     18 calls
+DFH: initialize()                   :   1450.583u     40.967s    581.530w     18 calls
+| Libint2ERI::Libint2ERI            :    812.833u      3.283s    479.206w     90 calls
+| DFH: AO Construction              :    503.317u      9.017s     77.529w     18 calls
+| DFH: AO-Met. Contraction          :    104.617u     16.467s     18.171w     18 calls
+HF: Form core H                     :     12.800u      0.033s      1.928w     18 calls
+HF: Form S/X                        :      4.100u      0.083s      0.625w     18 calls
+HF: Guess                           :    137.700u     36.783s     58.289w     18 calls
+| SAD Guess                         :    137.567u     36.767s     58.263w     18 calls
+HF: Form G                          :    305.183u      3.100s     46.232w    269 calls
+| JK: D                             :      0.250u      0.000s      0.042w    269 calls
+| JK: USO2AO                        :      0.033u      0.000s      0.003w    269 calls
+| JK: JK                            :    304.417u      3.050s     46.117w    269 calls
+| | DFH: compute_JK()               :    304.200u      3.033s     46.086w    269 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.001w    269 calls
+| | | DFH: compute_J                :     38.700u      0.083s      5.837w    269 calls
+| | | DFH: compute_K                :    256.417u      0.217s     38.519w    269 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    269 calls
+HF: Form F                          :      0.317u      0.000s      0.043w    269 calls
+HF: Form D                          :      0.150u      0.033s      0.044w    269 calls
+HF: DIIS                            :     23.367u      2.550s      3.925w    251 calls
+HF: Form C                          :     54.850u      1.017s      8.360w    251 calls
+DFMP2 Singles                       :      0.133u      0.000s      0.022w     18 calls
+DFMP2 Aia                           :   2509.350u     40.183s   1228.841w     18 calls
+| Libint2ERI::Libint2ERI            :   1870.467u      9.900s   1117.512w     72 calls
+| DFMP2 (A|mn)                      :    597.933u      0.017s     89.697w     18 calls
+| DFMP2 (A|mn)C_mi                  :     14.800u      0.767s      2.344w     18 calls
+| DFMP2 (A|mi)C_na                  :      6.783u      0.817s      1.132w     18 calls
+| DFMP2 Aia Write                   :      3.417u      1.350s      0.722w     18 calls
+DFMP2 iaB                           :     49.583u      4.333s      8.115w     18 calls
+| DFMP2 Metric                      :     24.933u      0.317s      3.812w     18 calls
+| | Libint2ERI::Libint2ERI          :      0.000u      0.000s      0.006w     72 calls
+| DFMP2 Aia Read                    :      0.567u      0.150s      0.111w     18 calls
+| DFMP2 (ia|A)(A|Q)                 :      8.117u      0.333s      1.271w     18 calls
+| DFMP2 Bia Write                   :      3.483u      1.483s      0.731w     18 calls
+| DFMP2 Bia Read                    :      0.450u      0.167s      0.089w     18 calls
+| DFMP2 (ia|B)(B|Q)                 :      7.733u      0.283s      1.213w     18 calls
+| DFMP2 Cia Write                   :      3.533u      1.467s      0.746w     18 calls
+DFMP2 aiB                           :      4.933u      1.850s      1.020w     18 calls
+DFMP2 Tij                           :    141.983u     15.450s     23.619w     18 calls
+| DFMP2 Bia Read                    :      1.117u      0.317s      0.208w     36 calls
+| DFMP2 Cia Read                    :      2.500u      1.017s      0.530w     18 calls
+| DFMP2 I                           :     46.283u      4.550s      7.623w     18 calls
+| DFMP2 T2                          :      4.533u      4.883s      1.427w     18 calls
+| DFMP2 G                           :     47.883u      0.083s      7.190w     18 calls
+| DFMP2 Pab                         :     28.033u      0.017s      4.213w     18 calls
+| DFMP2 Gia Write                   :      3.383u      1.450s      0.726w     18 calls
+DFMP2 Tab                           :     92.533u     19.967s     16.934w     18 calls
+| DFMP2 Bai Read                    :      0.517u      0.217s      0.103w     18 calls
+| DFMP2 Qai Read                    :      0.633u      0.150s      0.122w     18 calls
+| DFMP2 I                           :     46.067u      4.533s      7.583w     18 calls
+| DFMP2 T2                          :     17.367u     12.333s      4.471w     18 calls
+| DFMP2 Pij                         :     22.883u      0.583s      3.514w     18 calls
+DFMP2 gamma                         :     11.317u      0.817s      1.872w     18 calls
+| DFMP2 Gia Read                    :      0.317u      0.133s      0.088w     18 calls
+| DFMP2 Cia Read                    :      0.700u      0.333s      0.163w     18 calls
+| DFMP2 g                           :      9.517u      0.083s      1.448w     18 calls
+DFMP2 Gia                           :      6.533u      2.183s      1.298w     18 calls
+| DFMP2 Gia Read                    :      0.733u      0.283s      0.154w     18 calls
+| DFMP2 aiG Write                   :      1.350u      0.450s      0.259w     18 calls
+DFMP2 AB^x                          :      1.667u      0.033s      0.267w     18 calls
+| Libint2ERI::Libint2ERI            :      0.000u      0.000s      0.002w     18 calls
+DFMP2 Amn^x                         :   5244.917u     38.867s   1623.637w     18 calls
+| Libint2ERI::Libint2ERI            :   1859.850u      9.767s   1111.064w     72 calls
+DFMP2 L                             :   2602.600u     59.533s   1250.725w     18 calls
+| Libint2ERI::Libint2ERI            :   1856.400u      8.617s   1118.886w     72 calls
+DFMP2 P                             :      0.117u      0.100s      0.047w     18 calls
+DFMP2 W                             :      0.483u      0.083s      0.075w     18 calls
+DFMP2 Z                             :   2967.867u    111.217s   1097.043w     18 calls
+| DFH: sparsity prep                :    941.117u      5.217s    558.743w     18 calls
+| | Libint2ERI::Libint2ERI          :    477.367u      5.200s    280.519w     18 calls
+| DFH: initialize()                 :   1124.567u     41.250s    385.249w     18 calls
+| | Libint2ERI::Libint2ERI          :    485.250u      3.300s    282.692w     90 calls
+| | DFH: AO Construction            :    503.833u      9.017s     77.497w     18 calls
+| | DFH: AO-Met. Contraction        :    106.250u     16.817s     18.466w     18 calls
+| JK: D                             :      0.633u      0.000s      0.077w    237 calls
+| JK: USO2AO                        :      0.100u      0.000s      0.009w    237 calls
+| JK: JK                            :    872.350u     59.633s    147.390w    237 calls
+| | DFH: compute_JK()               :    872.133u     59.633s    147.358w    237 calls
+| | | DFH: Grabbing AOs             :      0.017u      0.000s      0.001w    237 calls
+| | | DFH: compute_J                :     61.250u      0.050s      9.172w    237 calls
+| | | DFH: compute_K                :    692.767u      0.683s    104.041w    237 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    237 calls
+DFMP2 grad                          :   7117.633u     79.317s   2758.602w     18 calls
+| Grad: V T Perturb                 :     20.417u      0.017s      3.064w     18 calls
+| Grad: S                           :      3.333u      0.017s      0.512w     18 calls
+| Grad: JK                          :   7087.500u     79.067s   2754.032w     18 calls
+| | CorrGrad: Amn                   :   2420.583u     37.233s   1213.890w     18 calls
+| | | Libint2ERI::Libint2ERI        :   1871.400u      9.650s   1118.028w     72 calls
+| | CorrGrad: AB                    :     29.183u      3.567s      4.911w     18 calls
+| | | Libint2ERI::Libint2ERI        :      0.050u      0.000s      0.005w     72 calls
+| | CorrGrad: UV                    :     14.967u      2.733s      2.656w     18 calls
+| | CorrGrad: ABx                   :      1.500u      0.017s      0.223w     18 calls
+| | | Libint2ERI::Libint2ERI        :      0.000u      0.000s      0.002w     18 calls
+| | CorrGrad: Amnx                  :   4619.850u     34.950s   1532.034w     18 calls
+| | | Libint2ERI::Libint2ERI        :   1864.767u      9.867s   1114.089w     72 calls
+
+**************************************************************************************
+
+Host: ubuntu-32gb-hel1-2
+
+Timers On : Sun Nov 29 03:10:37 2026
+Timers Off: Sun Nov 29 07:54:14 2026
+
+Wall Time:    17016.68 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+DFH: sparsity prep                  :   3878.167u      1.950s   2310.751w     60 calls
+Libint2ERI::Libint2ERI              :  20970.083u     48.883s  12487.875w   1260 calls
+DFH: initialize()                   :   4769.483u    145.083s   1731.297w     60 calls
+DFH: AO Construction                :   1961.617u     35.033s    303.214w     60 calls
+DFH: AO-Met. Contraction            :    443.450u     66.650s     76.669w     60 calls
+HF: Form core H                     :     25.250u      0.167s      3.811w     30 calls
+HF: Form S/X                        :      8.033u      0.117s      1.226w     30 calls
+HF: Guess                           :    227.600u     36.317s     82.939w     30 calls
+SAD Guess                           :    227.400u     36.283s     82.882w     30 calls
+HF: Form G                          :    685.867u      2.333s    103.262w    504 calls
+JK: D                               :      1.617u      0.017s      0.250w    938 calls
+JK: USO2AO                          :      0.217u      0.017s      0.022w    938 calls
+JK: JK                              :   2464.717u     70.433s    397.240w    938 calls
+DFH: compute_JK()                   :   2463.900u     70.383s    397.110w    938 calls
+DFH: Grabbing AOs                   :      0.033u      0.000s      0.002w    938 calls
+DFH: compute_J                      :    215.833u      0.167s     32.384w    938 calls
+DFH: compute_K                      :   2143.233u      2.267s    321.945w    938 calls
+JK: AO2USO                          :      0.000u      0.000s      0.002w    938 calls
+HF: Form F                          :      0.517u      0.067s      0.091w    504 calls
+HF: Form D                          :      0.467u      0.017s      0.097w    504 calls
+HF: DIIS                            :     49.150u      5.917s      8.292w    474 calls
+HF: Form C                          :    122.250u      1.650s     18.563w    474 calls
+DFMP2 Singles                       :      0.300u      0.017s      0.045w     30 calls
+DFMP2 Aia                           :   4535.683u     66.083s   2179.121w     30 calls
+DFMP2 (A|mn)                        :   1168.233u      0.017s    175.236w     30 calls
+DFMP2 (A|mn)C_mi                    :     30.350u      0.183s      4.585w     30 calls
+DFMP2 (A|mi)C_na                    :     13.967u      1.417s      2.307w     30 calls
+DFMP2 Aia Write                     :      6.500u      2.717s      1.374w     30 calls
+DFMP2 iaB                           :     86.350u      6.950s     14.034w     30 calls
+DFMP2 Metric                        :     39.167u      0.683s      6.019w     30 calls
+DFMP2 Aia Read                      :      0.950u      0.383s      0.205w     30 calls
+DFMP2 (ia|A)(A|Q)                   :     15.883u      0.050s      2.388w     30 calls
+DFMP2 Bia Write                     :      6.550u      2.700s      1.390w     30 calls
+DFMP2 Bia Read                      :      2.150u      0.717s      0.434w     90 calls
+DFMP2 (ia|B)(B|Q)                   :     15.467u      0.000s      2.320w     30 calls
+DFMP2 Cia Write                     :      6.483u      2.667s      1.367w     30 calls
+DFMP2 aiB                           :      9.150u      3.467s      1.895w     30 calls
+DFMP2 Tij                           :    281.767u     26.317s     46.247w     30 calls
+DFMP2 Cia Read                      :      1.383u      0.800s      0.381w     60 calls
+DFMP2 I                             :    189.783u     17.650s     31.140w     60 calls
+DFMP2 T2                            :     39.383u     42.250s     12.268w     60 calls
+DFMP2 G                             :     95.400u      0.133s     14.335w     30 calls
+DFMP2 Pab                           :     63.217u      0.583s      9.565w     30 calls
+DFMP2 Gia Write                     :      6.583u      2.750s      1.399w     30 calls
+DFMP2 Tab                           :    179.367u     47.350s     34.230w     30 calls
+DFMP2 Bai Read                      :      0.600u      0.333s      0.178w     30 calls
+DFMP2 Qai Read                      :      0.500u      0.000s      0.087w     30 calls
+DFMP2 Pij                           :     43.133u      1.017s      6.616w     30 calls
+DFMP2 gamma                         :     18.450u      1.117s      3.046w     30 calls
+DFMP2 Gia Read                      :      1.400u      0.617s      0.321w     60 calls
+DFMP2 g                             :     15.950u      0.033s      2.399w     30 calls
+DFMP2 Gia                           :     10.983u      3.850s      2.232w     30 calls
+DFMP2 aiG Write                     :      2.317u      0.933s      0.487w     30 calls
+DFMP2 AB^x                          :      3.167u      0.133s      0.492w     30 calls
+DFMP2 Amn^x                         :   9805.067u     64.767s   2944.951w     30 calls
+DFMP2 L                             :   4762.767u    108.700s   2236.184w     30 calls
+DFMP2 P                             :      0.300u      0.150s      0.085w     30 calls
+DFMP2 W                             :      0.900u      0.133s      0.155w     30 calls
+DFMP2 Z                             :   5609.950u    151.000s   1986.826w     30 calls
+DFMP2 grad                          :  13193.683u    122.900s   4962.176w     30 calls
+Grad: V T Perturb                   :     39.717u      0.067s      5.961w     30 calls
+Grad: S                             :      6.367u      0.033s      0.958w     30 calls
+Grad: JK                            :  13134.550u    122.400s   4953.222w     30 calls
+CorrGrad: Amn                       :   4374.783u     61.600s   2155.646w     30 calls
+CorrGrad: AB                        :     47.883u      2.000s      7.495w     30 calls
+CorrGrad: UV                        :     19.333u      1.233s      3.075w     30 calls
+CorrGrad: ABx                       :      2.617u      0.067s      0.404w     30 calls
+CorrGrad: Amnx                      :   8687.183u     56.467s   2786.001w     30 calls
+
+--------------------------------------------------------------------------------------
+DFH: sparsity prep                  :   2215.900u      0.633s   1326.561w     30 calls
+| Libint2ERI::Libint2ERI            :   1397.717u      0.633s    835.724w     30 calls
+DFH: initialize()                   :   2663.000u     72.433s   1033.434w     30 calls
+| Libint2ERI::Libint2ERI            :   1415.550u      1.800s    833.009w    150 calls
+| DFH: AO Construction              :    979.783u     17.617s    151.237w     30 calls
+| DFH: AO-Met. Contraction          :    220.667u     33.150s     38.163w     30 calls
+HF: Form core H                     :     25.250u      0.167s      3.811w     30 calls
+HF: Form S/X                        :      8.033u      0.117s      1.226w     30 calls
+HF: Guess                           :    227.600u     36.317s     82.939w     30 calls
+| SAD Guess                         :    227.400u     36.283s     82.882w     30 calls
+HF: Form G                          :    685.867u      2.333s    103.262w    504 calls
+| JK: D                             :      0.417u      0.000s      0.091w    504 calls
+| JK: USO2AO                        :      0.017u      0.000s      0.005w    504 calls
+| JK: JK                            :    684.433u      2.300s    103.014w    504 calls
+| | DFH: compute_JK()               :    683.933u      2.300s    102.948w    504 calls
+| | | DFH: Grabbing AOs             :      0.017u      0.000s      0.001w    504 calls
+| | | DFH: compute_J                :     84.967u      0.067s     12.764w    504 calls
+| | | DFH: compute_K                :    590.617u      0.783s     88.765w    504 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    504 calls
+HF: Form F                          :      0.517u      0.067s      0.091w    504 calls
+HF: Form D                          :      0.467u      0.017s      0.097w    504 calls
+HF: DIIS                            :     49.150u      5.917s      8.292w    474 calls
+HF: Form C                          :    122.250u      1.650s     18.563w    474 calls
+DFMP2 Singles                       :      0.300u      0.017s      0.045w     30 calls
+DFMP2 Aia                           :   4535.683u     66.083s   2179.121w     30 calls
+| Libint2ERI::Libint2ERI            :   3290.117u      9.233s   1961.768w    120 calls
+| DFMP2 (A|mn)                      :   1168.233u      0.017s    175.236w     30 calls
+| DFMP2 (A|mn)C_mi                  :     30.350u      0.183s      4.585w     30 calls
+| DFMP2 (A|mi)C_na                  :     13.967u      1.417s      2.307w     30 calls
+| DFMP2 Aia Write                   :      6.500u      2.717s      1.374w     30 calls
+DFMP2 iaB                           :     86.350u      6.950s     14.034w     30 calls
+| DFMP2 Metric                      :     39.167u      0.683s      6.019w     30 calls
+| | Libint2ERI::Libint2ERI          :      0.033u      0.000s      0.010w    120 calls
+| DFMP2 Aia Read                    :      0.950u      0.383s      0.205w     30 calls
+| DFMP2 (ia|A)(A|Q)                 :     15.883u      0.050s      2.388w     30 calls
+| DFMP2 Bia Write                   :      6.550u      2.700s      1.390w     30 calls
+| DFMP2 Bia Read                    :      0.783u      0.367s      0.176w     30 calls
+| DFMP2 (ia|B)(B|Q)                 :     15.467u      0.000s      2.320w     30 calls
+| DFMP2 Cia Write                   :      6.483u      2.667s      1.367w     30 calls
+DFMP2 aiB                           :      9.150u      3.467s      1.895w     30 calls
+DFMP2 Tij                           :    281.767u     26.317s     46.247w     30 calls
+| DFMP2 Bia Read                    :      1.367u      0.350s      0.258w     60 calls
+| DFMP2 Cia Read                    :      0.967u      0.467s      0.206w     30 calls
+| DFMP2 I                           :     94.417u      8.800s     15.492w     30 calls
+| DFMP2 T2                          :      9.100u      9.183s      2.751w     30 calls
+| DFMP2 G                           :     95.400u      0.133s     14.335w     30 calls
+| DFMP2 Pab                         :     63.217u      0.583s      9.565w     30 calls
+| DFMP2 Gia Write                   :      6.583u      2.750s      1.399w     30 calls
+DFMP2 Tab                           :    179.367u     47.350s     34.230w     30 calls
+| DFMP2 Bai Read                    :      0.600u      0.333s      0.178w     30 calls
+| DFMP2 Qai Read                    :      0.500u      0.000s      0.087w     30 calls
+| DFMP2 I                           :     95.367u      8.850s     15.648w     30 calls
+| DFMP2 T2                          :     30.283u     33.067s      9.517w     30 calls
+| DFMP2 Pij                         :     43.133u      1.017s      6.616w     30 calls
+DFMP2 gamma                         :     18.450u      1.117s      3.046w     30 calls
+| DFMP2 Gia Read                    :      0.583u      0.267s      0.162w     30 calls
+| DFMP2 Cia Read                    :      0.417u      0.333s      0.175w     30 calls
+| DFMP2 g                           :     15.950u      0.033s      2.399w     30 calls
+DFMP2 Gia                           :     10.983u      3.850s      2.232w     30 calls
+| DFMP2 Gia Read                    :      0.817u      0.350s      0.160w     30 calls
+| DFMP2 aiG Write                   :      2.317u      0.933s      0.487w     30 calls
+DFMP2 AB^x                          :      3.167u      0.133s      0.492w     30 calls
+| Libint2ERI::Libint2ERI            :      0.017u      0.000s      0.004w     30 calls
+DFMP2 Amn^x                         :   9805.067u     64.767s   2944.951w     30 calls
+| Libint2ERI::Libint2ERI            :   3282.683u      9.133s   1957.391w    120 calls
+DFMP2 L                             :   4762.767u    108.700s   2236.184w     30 calls
+| Libint2ERI::Libint2ERI            :   3283.117u      7.317s   1973.844w    120 calls
+DFMP2 P                             :      0.300u      0.150s      0.085w     30 calls
+DFMP2 W                             :      0.900u      0.133s      0.155w     30 calls
+DFMP2 Z                             :   5609.950u    151.000s   1986.826w     30 calls
+| DFH: sparsity prep                :   1662.267u      1.317s    984.190w     30 calls
+| | Libint2ERI::Libint2ERI          :    842.117u      1.300s    492.148w     30 calls
+| DFH: initialize()                 :   2106.483u     72.650s    697.863w     30 calls
+| | Libint2ERI::Libint2ERI          :    854.617u      1.733s    496.371w    150 calls
+| | DFH: AO Construction            :    981.833u     17.417s    151.977w     30 calls
+| | DFH: AO-Met. Contraction        :    222.783u     33.500s     38.506w     30 calls
+| JK: D                             :      1.200u      0.017s      0.159w    434 calls
+| JK: USO2AO                        :      0.200u      0.017s      0.017w    434 calls
+| JK: JK                            :   1780.283u     68.133s    294.226w    434 calls
+| | DFH: compute_JK()               :   1779.967u     68.083s    294.162w    434 calls
+| | | DFH: Grabbing AOs             :      0.017u      0.000s      0.001w    434 calls
+| | | DFH: compute_J                :    130.867u      0.100s     19.620w    434 calls
+| | | DFH: compute_K                :   1552.617u      1.483s    233.180w    434 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    434 calls
+DFMP2 grad                          :  13193.683u    122.900s   4962.176w     30 calls
+| Grad: V T Perturb                 :     39.717u      0.067s      5.961w     30 calls
+| Grad: S                           :      6.367u      0.033s      0.958w     30 calls
+| Grad: JK                          :  13134.550u    122.400s   4953.222w     30 calls
+| | CorrGrad: Amn                   :   4374.783u     61.600s   2155.646w     30 calls
+| | | Libint2ERI::Libint2ERI        :   3300.600u      8.950s   1968.026w    120 calls
+| | CorrGrad: AB                    :     47.883u      2.000s      7.495w     30 calls
+| | | Libint2ERI::Libint2ERI        :      0.017u      0.000s      0.009w    120 calls
+| | CorrGrad: UV                    :     19.333u      1.233s      3.075w     30 calls
+| | CorrGrad: ABx                   :      2.617u      0.067s      0.404w     30 calls
+| | | Libint2ERI::Libint2ERI        :      0.017u      0.000s      0.003w     30 calls
+| | CorrGrad: Amnx                  :   8687.183u     56.467s   2786.001w     30 calls
+| | | Libint2ERI::Libint2ERI        :   3303.483u      8.783s   1969.570w    120 calls
+
+**************************************************************************************

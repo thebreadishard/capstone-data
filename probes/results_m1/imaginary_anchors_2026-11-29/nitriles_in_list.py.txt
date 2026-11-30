@@ -1,0 +1,21 @@
+"""Count the list's molecules with a C#N or S-H group, and show what the carried benzonitrile composite holds."""
+import csv
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from rdkit import Chem, RDLogger
+
+RDLogger.DisableLog("rdApp.*")
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8"), delimiter="\t"))
+for label, smarts in (("C#N", "[CX2]#[NX1]"), ("C#C", "[CX2]#[CX2]"), ("C#P", "[CX2]#[PX1]"), ("S-H", "[SX2;H1]"), ("O-H", "[OX2;H1]")):
+    pattern = Chem.MolFromSmarts(smarts)
+    hit = [r for r in rows if Chem.MolFromSmiles(r["smiles"]).HasSubstructMatch(pattern)]
+    print(f"{label}: {len(hit)} of {len(rows)};", dict(Counter(r["state"] for r in hit)))
+with np.load(PLAN / "modules/05_support_predictor/out/composite_full_benzonitrile_2026-10-07.npz", allow_pickle=False) as z:
+    print("benzonitrile composite keys:", {k: (z[k].shape if z[k].ndim else z[k].item()) for k in z.files if z[k].size < 60 or z[k].ndim == 0})
+    for key in z.files:
+        if "freq" in key or "vib" in key:
+            print(key, np.round(np.sort(z[key])[:6]).tolist())

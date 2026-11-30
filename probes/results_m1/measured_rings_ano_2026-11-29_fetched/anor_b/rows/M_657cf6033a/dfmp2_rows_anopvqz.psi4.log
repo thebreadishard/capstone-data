@@ -1,0 +1,95 @@
+  Threads set to 4 by Python driver.
+
+  Memory set to   4.657 GiB by Python driver.
+
+Scratch directory: /root/psi4_scratch/
+2026-11-29:15:00:27,374 INFO     [psi4.driver.task_planner:259] PLANNING Atomic:  keywords={'DF_BASIS_MP2': 'CC-PVQZ-RI', 'DF_BASIS_SCF': 'CC-PVQZ-JKFIT', 'D_CONVERGENCE': 1e-10, 'E_CONVERGENCE': 1e-10, 'GUESS': 'SAD', 'MP2_TYPE': 'DF', 'NUM_FROZEN_DOCC': 5, 'PUREAM': 1, 'SCF_TYPE': 'DF', 'function_kwargs': {}}
+gradient() will perform analytic gradient computation.
+2026-11-29:15:00:27,376 INFO     [psi4.driver.driver:644] Compute gradient(): method=mp2, basis=ano-pvqz, molecule=default, nre=167.04963410023385
+   => Libint2 <=
+
+    Primary   basis highest AM E, G, H:  7, 6, 3
+    Auxiliary basis highest AM E, G, H:  7, 7, 4
+    Onebody   basis highest AM E, G, H:  -, -, -
+    Solid Harmonics ordering:            Gaussian
+
+*** tstart() called on ubuntu-32gb-hel1-2
+*** at Sun Nov 29 15:00:27 2026
+
+   => Loading Basis Set <=
+
+    Name: ANO-PVQZ
+    Role: ORBITAL
+    Keyword: BASIS
+    atoms 1   entry C          line    90 file /root/ano_basis/psi/ano-pvqz.gbs 
+    atoms 2-5 entry N          line   253 file /root/ano_basis/psi/ano-pvqz.gbs 
+    atoms 6-7 entry H          line    17 file /root/ano_basis/psi/ano-pvqz.gbs 
+
+
+         ---------------------------------------------------------
+                                   SCF
+               by Justin Turney, Rob Parrish, Andy Simmonett
+                          and Daniel G. A. Smith
+                              RHF Reference
+                        4 Threads,   4768 MiB Core
+         ---------------------------------------------------------
+
+  ==> Geometry <==
+
+    Molecular point group: c1
+    Full point group: C1
+
+    Geometry (in Bohr), charge = 0, multiplicity = 1:
+
+       Center              X                  Y                   Z               Mass       
+    ------------   -----------------  -----------------  -----------------  -----------------
+         C            1.917441331927     0.373969581159    -0.010617632548    12.000000000000
+         N            1.252323113069    -2.047992316921    -0.530760527464    14.003074004430
+         N           -1.222817556456    -2.127160009297    -0.423590284384    14.003074004430
+         N           -1.939167350023     0.211515201901     0.144962796868    14.003074004430
+         N           -0.065119457679     1.859581499201     0.429080714311    14.003074004430
+         H            3.840979026786     1.035921263239     0.043887796403     1.007825032230
+         H           -3.778639088728     0.694164780720     0.347037117917     1.007825032230
+
+  Running in c1 symmetry.
+
+  Rotational constants: A =      0.35560  B =      0.32798  C =      0.17062 [cm^-1]
+  Rotational constants: A =  10660.69163  B =   9832.56159  C =   5114.94811 [MHz]
+  Nuclear repulsion =  167.049634100233845
+
+  Charge       = 0
+  Multiplicity = 1
+  Electrons    = 36
+  Nalpha       = 18
+  Nbeta        = 18
+
+  ==> Algorithm <==
+
+  SCF Algorithm Type is DF.
+  DIIS enabled.
+  MOM disabled.
+  Fractional occupation disabled.
+  Guess Type is SAD.
+  Energy threshold   = 1.00e-10
+  Density threshold  = 1.00e-10
+  Integral threshold = 1.00e-12
+
+  ==> Primary Basis <==
+
+  Basis Set: ANO-PVQZ
+    Blend: ANO-PVQZ
+    Number of shells: 95
+    Number of basis functions: 335
+    Number of Cartesian functions: 420
+    Spherical Harmonics?: true
+    Max angular momentum: 4
+
+   => Loading Basis Set <=
+
+    Name: CC-PVQZ-JKFIT
+    Role: JKFIT
+    Keyword: DF_BASIS_SCF
+    atoms 1   entry C          line   137 file /root/miniforge3/envs/qc/share/psi4/basis/cc-pvqz-jkfit.gbs 
+    atoms 2-5 entry N          line   195 file /root/miniforge3/envs/qc/share/psi4/basis/cc-pvqz-jkfit.gbs 
+    atoms 6-7 entry H          line    51 file /root/miniforge3/envs/qc/share/psi4/basis/cc-pvqz-jkfit.gbs 
+

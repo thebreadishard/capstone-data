@@ -1,0 +1,79 @@
+"""Why a CC Hessian at the DFT geometry has imaginary modes: the residual CC force on each bond, which atoms the imaginary
+modes move, and the frequencies once the force's own contribution to the Cartesian Hessian is taken out of the bonds.
+
+For a bond of length r between atoms a and b with dE/dr = g (not zero away from the CC minimum), the Cartesian Hessian holds
+(g / r)(1 - e e^T) on the diagonal blocks of a and b and minus that between them: a compressed bond (g < 0) lowers every
+motion across the bond. Anchors only (no test molecule): python imaginary_cause.py <cc folder> [...]"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+sys.path.insert(0, str(PLAN / "probes"))
+from cc_composite_full_check import _mass_weighted, _to_cm  # noqa: E402
+
+BOHR = 0.529177
+BOND_FACTOR = 1.3
+RADII = {"H": 0.31, "C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "F": 0.57, "Cl": 1.02}
+
+
+def bonds(symbols: list[str], x: np.ndarray) -> list[tuple[int, int]]:
+    out = []
+    for a in range(len(symbols)):
+        for b in range(a + 1, len(symbols)):
+            if np.linalg.norm(x[a] - x[b]) * BOHR < BOND_FACTOR * (RADII[symbols[a]] + RADII[symbols[b]]):
+                out.append((a, b))
+    return out
+
+
+def force_term(n: int, x: np.ndarray, pairs: list[tuple[int, int]], g: np.ndarray) -> tuple[np.ndarray, list[tuple[float, int, int, float]]]:
+    """The bonds' gradient contribution to the Cartesian Hessian, and dE/dr per bond (a least-squares fit of the gradient)."""
+    design = np.zeros((3 * n, len(pairs)))
+    for k, (a, b) in enumerate(pairs):
+        e = (x[b] - x[a]) / np.linalg.norm(x[b] - x[a])
+        design[3 * a:3 * a + 3, k], design[3 * b:3 * b + 3, k] = -e, e
+    slopes = np.linalg.lstsq(design, g.ravel(), rcond=None)[0]
+    term, table = np.zeros((3 * n, 3 * n)), []
+    for (a, b), slope in zip(pairs, slopes, strict=True):
+        d = x[b] - x[a]
+        r = np.linalg.norm(d)
+        block = slope / r * (np.eye(3) - np.outer(d, d) / r ** 2)
+        for i, j, sign in ((a, a, 1), (b, b, 1), (a, b, -1), (b, a, -1)):
+            term[3 * i:3 * i + 3, 3 * j:3 * j + 3] += sign * block
+        table.append((float(slope), a, b, float(r * BOHR)))
+    return term, table
+
+
+def modes(H: np.ndarray, masses: np.ndarray, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    A, Mi = _mass_weighted(H, masses, x)
+    w, v = np.linalg.eigh(A)
+    f = _to_cm(w)
+    keep = np.argsort(np.abs(f))[6:]
+    order = keep[np.argsort(f[keep])]
+    return f[order], (v * Mi[:, None])[:, order]
+
+
+for folder in map(Path, sys.argv[1:]):
+    geometry = json.loads((folder.parent / "server" / "geometry.json").read_text(encoding="utf-8"))
+    symbols, masses = geometry["symbols"], np.asarray(geometry["masses_amu"], float)
+    with np.load(next(folder.glob("hessian_ccsd_t*.npz"))) as z:
+        H, g, x = z["H_raw"], z["gradient"], z["coords_bohr"]
+    n = len(symbols)
+    normal = np.linalg.svd(x - x.mean(0))[2][2]
+    pairs = bonds(symbols, x)
+    term, table = force_term(n, x, pairs, g)
+    f, v = modes(H, masses, x)
+    f_fixed = modes(H - term, masses, x)[0]
+    print(f"\n== {folder.parent.name}: {n} atoms, max |CC gradient| {np.abs(g).max():.4f} Eh/bohr, "
+          f"out-of-plane part of it {np.abs(g @ normal).max():.1e}")
+    for slope, a, b, r in sorted(table, key=lambda t: -abs(t[0]))[:4]:
+        print(f"   dE/dr {slope:+.4f} Eh/bohr on {symbols[a]}{a}-{symbols[b]}{b} ({r:.3f} A)")
+    print("   lowest six as computed:", np.round(f[:6]).astype(int).tolist())
+    print("   lowest six with the bonds' force term taken out:", np.round(f_fixed[:6]).astype(int).tolist())
+    for k in np.where(f < -10)[0]:
+        move = np.linalg.norm(v[:, k].reshape(n, 3), axis=1)
+        out_of_plane = float(((v[:, k].reshape(n, 3) @ normal) ** 2).sum() / (v[:, k] ** 2).sum())
+        top = ", ".join(f"{symbols[i]}{i} {move[i] / move.max():.2f}" for i in np.argsort(-move)[:4])
+        print(f"   mode {f[k]:.0f} cm-1: out-of-plane share {out_of_plane:.2f}; moves {top}")

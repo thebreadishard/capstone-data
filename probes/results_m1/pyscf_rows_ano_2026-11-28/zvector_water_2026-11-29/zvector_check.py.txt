@@ -1,0 +1,137 @@
+"""How much the DF-MP2 gradient moves when its z-vector equations are solved tighter (TASKS 341).
+
+pyscf's `grad/mp2.py::_response_dm1` solves the z-vector equations with `cphf.solve(fvind, mo_energy, mo_occ, Xvo,
+max_cycle=30)`: the tolerance is that function's default, 1e-9, and the Krylov solver below it ends with a true residual of
+6e-9 to 1.6e-8 (its warning, in every gradient of the row runs of 29 Nov 2026). This script computes one gradient as the
+draft makes it and one with that solve given a tighter tolerance, more cycles and more Krylov restarts, from the same SCF
+and the same MP2 amplitudes, and reports the largest change of the gradient. Nothing in the pyscf worktree is edited: the
+tighter solve is put in place of `pyscf.grad.mp2.cphf.solve` for the second gradient only.
+
+Runs in WSL with the draft's pyscf worktree first on PYTHONPATH (another pyscf is refused, draft_env.require_draft).
+
+    python zvector_check.py <geometry.json> <basis name or NWChem file> <jkfit set> <ri set> <frozen> <max_memory MB> <out.json>
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass
+from functools import partial
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+USAGE = "zvector_check.py <geometry.json> <basis name or NWChem file> <jkfit set> <ri set> <frozen> <max_memory MB> <out.json>"
+
+
+@dataclass(frozen=True)
+class TightSolve:
+    """The settings of the tighter z-vector solve."""
+
+    tol: float = 1e-12
+    max_cycle: int = 200
+    restart: int = 5
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """What the two gradients say."""
+
+    geometry: str
+    nao: int
+    commit: str
+    tight: dict[str, float]
+    max_change: float
+    rms_change: float
+    seconds_default: float
+    seconds_tight: float
+
+    def text(self) -> str:
+        """Return the one line a reader of the log needs."""
+        return (f"=== ZVECTOR CHECK DONE nao {self.nao}: gradient moves by at most {self.max_change:.3e} Eh/bohr "
+                f"(rms {self.rms_change:.3e}) with the z-vector solve at tol {self.tight['tol']:g}, "
+                f"{self.tight['max_cycle']:g} cycles, {self.tight['restart']:g} restarts; "
+                f"{self.seconds_default:.0f} s as is, {self.seconds_tight:.0f} s tight")
+
+
+def change(default: np.ndarray, tight: np.ndarray) -> tuple[float, float]:
+    """Return the largest and the rms difference of two gradients of one shape."""
+    if default.shape != tight.shape:
+        raise ValueError(f"gradients of shapes {default.shape} and {tight.shape} cannot be compared")
+    difference = np.asarray(tight, float) - np.asarray(default, float)
+    return float(np.abs(difference).max()), float(np.sqrt((difference ** 2).mean()))
+
+
+def tight_call(solve: Callable[..., Any], settings: TightSolve) -> Callable[..., Any]:
+    """Return `solve` with the tolerance and the cycle count of `settings`, whatever the caller passes for them."""
+    def call(*args: Any, **kwargs: Any) -> Any:
+        return solve(*args, **{**kwargs, "tol": settings.tol, "max_cycle": settings.max_cycle})
+    return call
+
+
+@contextmanager
+def tight_zvector(settings: TightSolve) -> Iterator[None]:
+    """Give the MP2 gradient's z-vector solve the tighter settings while the block runs, and put pyscf back after it."""
+    from pyscf.grad import mp2 as mp2_grad
+    from pyscf.scf import cphf
+
+    solve, krylov = mp2_grad.cphf.solve, cphf.lib.krylov
+    if mp2_grad.cphf is not cphf:
+        raise RuntimeError("pyscf.grad.mp2 no longer solves through pyscf.scf.cphf; this check would change nothing")
+    cphf.lib.krylov = partial(krylov, restart=settings.restart)
+    cphf.solve = tight_call(solve, settings)
+    try:
+        yield
+    finally:
+        cphf.solve, cphf.lib.krylov = solve, krylov
+
+
+def write_json(out: str, record: dict[str, Any]) -> None:
+    """Write the record through a temp file moved over the target."""
+    tmp = Path(out).with_name(Path(out).name + ".tmp")
+    tmp.write_text(json.dumps(record, indent=1), encoding="utf-8")
+    os.replace(tmp, out)
+
+
+def main(argv: list[str]) -> int:
+    """Compute the two gradients and write the outcome."""
+    if len(argv) != 7:
+        raise SystemExit(USAGE)
+    from draft_env import ROWS_SCF, converge, file_basis, require_draft
+    from pyscf import df, gto, mp, scf
+    from pyscf_grad import load_geometry
+
+    geometry, basis, jkfit, ri, frozen, max_memory, out = argv
+    draft = require_draft()
+    symbols, coords = load_geometry(Path(geometry))
+    if Path(basis).is_file():
+        basis = file_basis(basis, symbols)
+    mol = gto.M(atom=list(zip(symbols, coords, strict=True)), basis=basis, unit="Bohr", verbose=4, max_memory=float(max_memory))
+    mf = scf.RHF(mol).density_fit(auxbasis=jkfit)
+    converge(mf, ROWS_SCF)
+    pt = mp.dfmp2.DFMP2(mf, frozen=int(frozen))
+    pt.with_df = df.DF(mol, auxbasis=ri)
+    pt.kernel()
+    settings = TightSolve()
+    stamps = [time.time()]
+    print("=== ZVECTOR gradient as the draft makes it", flush=True)
+    default = pt.nuc_grad_method().kernel()
+    stamps.append(time.time())
+    print("=== ZVECTOR gradient with the tight solve", flush=True)
+    with tight_zvector(settings):
+        tight = pt.nuc_grad_method().kernel()
+    stamps.append(time.time())
+    largest, rms = change(default, tight)
+    outcome = Outcome(geometry, int(mol.nao), draft.commit, asdict(settings), largest, rms, stamps[1] - stamps[0], stamps[2] - stamps[1])
+    write_json(out, asdict(outcome))
+    print(outcome.text(), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

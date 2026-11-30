@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# For the three anchors whose CC/DZ Hessian is imaginary: fetch their two MP2 row files (checksums compared) into a trial folder
+# outside the registry and build the composite there by the collector's own call, to see whether the composite is a minimum.
+set -uo pipefail
+PLAN=/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline
+. "$PLAN/tools/hosts.sh"
+cd "$PLAN" || exit 1
+TRIAL=probes/results_m1/imaginary_anchors_2026-11-29
+for pair in anc5:A2_2ca281c2d5 anc5:B_10592ae395 anc4:B_00b4b3d757; do
+  host=${pair%%:*}; id=${pair##*:}
+  mkdir -p "$TRIAL/$id/mp2"
+  for f in dfmp2_rows_ccpvdz.npz dfmp2_rows_ccpvtz.npz; do
+    host_ssh "$host" "base64 -w0 /root/mp2b/rows/$id/$f" | base64 -d > "$TRIAL/$id/mp2/$f.incoming"
+    there=$(host_ssh "$host" "sha256sum /root/mp2b/rows/$id/$f" | cut -d' ' -f1)
+    here=$(sha256sum "$TRIAL/$id/mp2/$f.incoming" | cut -d' ' -f1)
+    [ "$there" = "$here" ] || { echo "CHECKSUM MISMATCH $id $f"; exit 1; }
+    mv "$TRIAL/$id/mp2/$f.incoming" "$TRIAL/$id/mp2/$f"
+  done
+  PYTHONUTF8=1 python probes/cc_composite_full_check.py build "probes/results_m1/new_anchors_2026-11/$id/cc/hessian_ccsd_t_IMAGINARY.npz" "$id" \
+    "$TRIAL/$id/mp2/dfmp2_rows_ccpvdz.npz" "$TRIAL/$id/mp2/dfmp2_rows_ccpvtz.npz" "$TRIAL/$id/composite_trial" > "$TRIAL/$id/build.log" 2>&1
+  echo "== $id build exit $?"
+  grep -i 'valid\|imag\|softest\|lowest\|status' "$TRIAL/$id/build.log" | cut -c1-200 | tail -n 4
+  grep -i 'lowest\|VALID\|status' "$TRIAL/$id/composite_trial.md" 2>/dev/null | cut -c1-200 | head -n 6
+done
