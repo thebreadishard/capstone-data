@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /root/ano2 || exit 1
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
+mkdir -p /root/ano2/rows_indole && R=/root/ano2/rows_indole && L='--like /root/ano3/like/dfmp2_rows_indole_ccpvdz.npz --symbols-from /root/ano3/geom/A_76e053ce6a/geometry.json --threads 8 --memory-gb 20' && export PSIPATH=/root/ano3/basis/psi PSI_SCRATCH=/root/psi4_scratch CAP_SCOPE=system && bash probes/wsl_capped.sh 28000 -- /root/miniforge3/envs/qc/bin/python probes/dfmp2_rows.py rows $L --out $R/rows_mp2_ccpvdz.npz && bash probes/wsl_capped.sh 28000 -- /root/miniforge3/envs/qc/bin/python probes/dfmp2_rows.py rows $L --other-basis cc-pvtz --out $R/rows_mp2_ccpvtz.npz && bash probes/wsl_capped.sh 28000 -- /root/miniforge3/envs/qc/bin/python probes/dfmp2_rows.py rows $L --other-basis ano-pvqz --df-basis-scf cc-pvqz-jkfit --df-basis-mp2 cc-pvqz-ri --out $R/rows_mp2_anopvqz.npz && echo '=== PILOT indole all rows done' "$@"
