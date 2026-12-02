@@ -1,0 +1,86 @@
+"""Regenerate the board's track index and its 'Waiting on the user' table from the rows as they stand (every open row exactly once)."""
+import re
+import sys
+import time
+from pathlib import Path
+
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+sys.path.insert(0, str(PLAN / "tools"))
+import patch_file  # noqa: E402
+import tasks_board  # noqa: E402
+
+STAMP = time.strftime("%d %b, %H:%M")
+TASKS = PLAN / "TASKS.md"
+text = TASKS.read_text(encoding="utf-8")
+rows = {row.number: row.text for row in tasks_board.desk_rows(text)}
+
+TRACKS = [
+    ("1 · Graduation (Udacity, with the Udacity supervisor)", [
+        ("the modules and the defence", [20, 223, 189, 262, 293, 76, 347]),
+    ]),
+    ("2 · The anchors (UvA, with the supervisor; the large runs wait for the Snellius application)", [
+        ("the proposal, the list and the compute", [339, 331, 93, 310, 311, 343, 306, 82, 191]),
+        ("the reference: its recipe, its checks against published and measured values, the cations", [300, 320, 352, 327, 319, 315, 302, 183, 299, 29, 354, 357, 98, 364, 363, 359, 356, 358, 360, 50, 336, 337, 303, 318, 314]),
+        ("the software the anchor runs use", [340, 341, 346, 342, 345, 205, 182, 158, 166, 233]),
+    ]),
+    ("3 · The network and the product (laptop; both tracks use them)", [
+        ("what trains next and what is read on it", [129, 349, 57, 296, 145, 203, 316, 317, 37]),
+        ("the corpus: cations, fills, large molecules", [350, 121, 85, 38, 215, 210, 200, 199, 49, 275]),
+        ("the spectrum: the anharmonic step and beyond", [53, 211, 218, 11, 179, 175]),
+        ("the pipeline and aromir", [73, 269, 248, 249, 236, 244, 118, 312, 301, 289, 351]),
+    ]),
+    ("4 · The paper (decision 68) and the literature", [("", [30, 114, 144, 308, 162])]),
+    ("5 · Other people's software: issues and pull requests", [("", [321, 361, 323, 326, 329, 217, 193, 202, 256, 164])]),
+    ("6 · Machines and tooling", [("", [313, 292, 353, 355, 362, 197, 276, 42])]),
+]
+assigned = [n for _, groups in TRACKS for _, numbers in groups for n in numbers]
+if sorted(assigned) != sorted(rows):
+    raise SystemExit(f"not every open row exactly once: missing {sorted(set(rows) - set(assigned))}, "
+                     f"unknown {sorted(set(assigned) - set(rows))}, twice {sorted({n for n in assigned if assigned.count(n) > 1})}")
+
+
+def state_of(number: int) -> str:
+    return re.match(r"\d+\. \*\*\[[A-Z]+\]\[[A-Za-z-]+\]\[([A-Za-z]+)\]", rows[number]).group(1)
+
+
+def shortened(value: str, limit: int) -> str:
+    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
+
+
+def index() -> str:
+    lines = []
+    for track, groups in TRACKS:
+        lines.append(f"**{track}** — {sum(len(numbers) for _, numbers in groups)} rows")
+        for label, numbers in groups:
+            by_state = {state: [str(n) for n in numbers if state_of(n) == state] for state in ("Now", "User", "Event")}
+            parts = "; ".join(f"{state.lower()} {', '.join(found)}" for state, found in by_state.items() if found)
+            lines.append(f"- {label + ': ' if label else ''}{parts}")
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def waiting_table() -> str:
+    out = ["| row | the decision | what it waits for |", "|---|---|---|"]
+    for number in sorted((n for n in rows if state_of(n) == "User"), key=assigned.index):
+        row = rows[number].replace("\n", " ")
+        title = re.match(r"\d+\. \*\*\[[^\]]+\]\[[^\]]+\]\[[^\]]+\] (.*?)\*\*", row).group(1).rstrip(". ")
+        waits = row.rsplit(tasks_board.WAIT_MARK, 1)[1].split(tasks_board.NEXT_MARK)[0].split(" | ")[0].strip()
+        out.append(f"| {number} | {shortened(title, 150).replace('|', '/')} | {shortened(waits, 260).replace('|', '/')} |")
+    return "\n".join(out) + "\n\n"
+
+
+def between(start: str, end: str) -> str:
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(end) < text.index(start):
+        raise SystemExit(f"{start!r} / {end!r} not found once, in order")
+    return text[text.index(start):text.index(end)]
+
+
+old_index = between("**1 · Graduation", "## Running (machines)")
+old_waiting = between("## Waiting on the user", "## Fixed appointments")
+new_waiting = ("## Waiting on the user\n\n"
+               f"*Regenerated {STAMP} from the rows whose state is User, in the order of the tracks above; the row holds the detail.*\n\n"
+               + waiting_table())
+patch_file.patch_many({str(TASKS): [(old_index, index()), (old_waiting, new_waiting)]})
+counts = {state: sum(state_of(n) == state for n in rows) for state in ("Now", "User", "Event")}
+print("regenerated", STAMP, len(rows), "rows", counts,
+      {track.split(" · ")[0]: sum(len(numbers) for _, numbers in groups) for track, groups in TRACKS})

@@ -1,0 +1,14 @@
+"""Print, for the given TASKS row numbers, the row's length and its last characters (where *Next:* / *Waits for:* stand)."""
+import re
+import sys
+from pathlib import Path
+
+TASKS = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline\TASKS.md")
+wanted = {int(n) for n in sys.argv[2:]}
+tail = int(sys.argv[1])
+for line in TASKS.read_text(encoding="utf-8").split("\n"):
+    m = re.match(r"(\d+)\. ", line)
+    if m and int(m.group(1)) in wanted:
+        marks = [mm.start() for mm in re.finditer(r"\*(Next|Waits for):\*", line)]
+        start = max(marks[-1] if marks else len(line) - tail, len(line) - tail)
+        print(f"--- {m.group(1)} ({len(line)} chars) …{line[start:]}")

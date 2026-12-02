@@ -1,0 +1,66 @@
+"""The user's answers to block 2 of the 'waiting on the user' rows (1 Dec 2026): the anchor track. A row keeps its whole text; its old
+waiting and next clauses are marked as past and the new state is appended with its date."""
+import re
+import sys
+import time
+from pathlib import Path
+
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+sys.path.insert(0, str(PLAN / "tools"))
+import patch_file  # noqa: E402
+import tasks_board  # noqa: E402
+
+STAMP = time.strftime("%d %b, %H:%M")
+TASKS = PLAN / "TASKS.md"
+rows = {row.number: row.text for row in tasks_board.desk_rows(TASKS.read_text(encoding="utf-8"))}
+WAIT, NEXT = tasks_board.WAIT_MARK, tasks_board.NEXT_MARK
+HEADER = re.compile(r"^(\d+\. \*\*)\[([A-Z]+)\]\[([A-Za-z-]+)\]\[([A-Za-z]+)\]")
+SUPERVISOR = "the supervisor's reaction to the mails of 30 Nov and the Snellius application's outcome (TASKS 339, 331)."
+
+
+def moved(number: int, state: str, note: str, waits: str | None, then: str) -> tuple[str, str]:
+    """The row in a new state: earlier waiting and next clauses become past tense, the new ones are appended with the date."""
+    old = rows[number]
+    m = HEADER.match(old)
+    text = f"{m.group(1)}[{m.group(2)}][{m.group(3)}][{state}]" + old[m.end():]
+    text = text.replace(WAIT, "Waited for (until 1 Dec):").replace(NEXT, "Planned then:")
+    wait_clause = f"{WAIT} {waits} " if waits else ""
+    return old, f"{text} **{STAMP}:** {note} {wait_clause}{NEXT} {then}"
+
+
+TO_SUPERVISOR = "the user: this row hangs on the supervisor's reaction ('Ja, alle zes')."
+edits = [
+    moved(320, "Now",
+          "the user: the ano-pVQZ MP2 step goes into the reference recipe ('Ja, in het recept'), after the accepted indole pilot "
+          "(out of plane 20.19 cm⁻¹ rms from the cc-pVTZ composite). TASKS 194 — the same kind of step on the out-of-plane block "
+          "alone — is merged into this row: benzene's CH-oop modes moved 5.40 cm⁻¹ rms with a QZ step on the block (10 Nov), and "
+          "the rule there holds here too: nothing is tuned on the anchors, a new anchor tier is a registered change of the anchor "
+          "standard (decision 62).",
+          None,
+          "the registration of the new recipe as an anchor tier — what is computed per anchor (through the pyscf DF-MP2 "
+          "gradient, TASKS 340), the checks, the price for the 35 carried anchors, the two open points of TASKS 300 — written "
+          "before any run; nothing is computed until it is read."),
+    moved(300, "Event", "the user put the ano-pVQZ step into the recipe (TASKS 320).", "TASKS 320's registration.",
+          "the two open points (the fitting sets on an out-of-plane row, Au 581) settled in that registration; then this row closes."),
+    moved(343, "Event", TO_SUPERVISOR, SUPERVISOR, "then the user's three choices — where the DFT of the 354 runs, the lines, the random arm."),
+    moved(82, "Event", TO_SUPERVISOR, SUPERVISOR, "then the anchor price under arm (c) against the list that is approved."),
+    moved(145, "Event", TO_SUPERVISOR, SUPERVISOR, "then the CC step's fit mode with the anchor set that decision makes."),
+    moved(306, "Event", TO_SUPERVISOR, SUPERVISOR, "then the scope worked out with her (graphene and fullerenes among it), and the set chosen again."),
+    moved(310, "Event", TO_SUPERVISOR + " The page `GoalGathering/notes/Composiet_Referentie_Voor_Supervisor_2026-11-25.md` is to be "
+          "brought up to the ano-pVQZ recipe (TASKS 320) before it is used again.", SUPERVISOR,
+          "then her judgement recorded here, or the page sent by the user if the mails did not ask it."),
+    moved(93, "Event", TO_SUPERVISOR, SUPERVISOR, "then the runbook rewritten for the environment that is granted."),
+    moved(50, "Now",
+          "the user: 'Script nu, run na training' — the runner is written and tested now, the run starts when the laptop is free "
+          "again (run `v14_final`, TASKS 129).",
+          None,
+          "`probes/cation_apt_field.py` on a branch — the field route on the label settings with the ion's sum rule and the "
+          "same-state check — with its water⁺ tests and a review; then the registered two-route check on five cations."),
+    moved(191, "Event", "not a decision of the user's yet: the quote follows the memory figure.", "TASKS 346's memory figure for a CC gradient.",
+          "then that figure into the spec note and the user's word on a quote."),
+    moved(327, "Event", "it follows the recipe: the residual is measured against the ano-pVQZ tier once that is registered, and its "
+          "second molecule needs the compute of the anchor track.", "TASKS 320's registration and " + SUPERVISOR,
+          "then the user's choice of the second molecule and a registration for the test."),
+]
+patch_file.patch_many({str(TASKS): edits})
+print("patched", STAMP, len(edits))

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs probes/watch.sh cycle after cycle; silent while every cycle is quiet. Ends with the watch's own lines at the first marker
+# (exit 2) or anomaly (exit 1), so the session is woken once and re-arms. Ends by itself after 16 h, so no loop is left behind.
+# no-set-e: the watch's exit code is the signal
+set -u
+cd /c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline || exit 9
+end=$(( $(date +%s) + 16 * 3600 ))
+while [ "$(date +%s)" -lt "$end" ]; do
+  out=$(bash probes/watch.sh 2>&1); rc=$?
+  if [ "$rc" -ne 0 ]; then echo "$out" | grep -v '^quiet cycle' | cut -c1-400; echo "WATCH exit $rc $(date '+%F %T')"; exit "$rc"; fi
+done
+echo "WATCH: 16 h ended without a marker or anomaly $(date '+%F %T') - re-arm"
+exit 0

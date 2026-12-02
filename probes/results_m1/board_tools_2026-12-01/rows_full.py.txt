@@ -1,0 +1,12 @@
+"""Print the given TASKS rows in full (continuation lines included), through tasks_board's own row reader."""
+import sys
+from pathlib import Path
+
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+sys.path.insert(0, str(PLAN / "tools"))
+import tasks_board  # noqa: E402
+
+wanted = [int(n) for n in sys.argv[1:]]
+rows = {row.number: row for row in tasks_board.desk_rows((PLAN / "TASKS.md").read_text(encoding="utf-8"))}
+for number in wanted:
+    print(f"=== {number} ({len(rows[number].text)} chars)\n{rows[number].text}\n")

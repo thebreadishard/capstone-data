@@ -1,0 +1,102 @@
+"""Read-only survey for a new cation list (1 Dec 2026): today's computed neutrals in the scope of 25 Nov, by the kinds of the list
+of 600, with what the manifest's cation layer already holds, and the size of a list of N per kind (cheapest first, under a memory
+cap). Writes nothing in the repository; with --csv it writes the proposed list where asked."""
+import argparse
+import csv
+import statistics
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+PLAN = Path(r"C:\Users\thebr\Documents\CapstonePlan\plans\05_delta-probed-ir-pipeline")
+sys.path.insert(0, str(PLAN / "probes"))
+import anchor_ideal_list as ail  # noqa: E402
+import anchor_plan as ap  # noqa: E402
+import compute_prices as cp  # noqa: E402
+from rdkit import Chem  # noqa: E402
+
+a = argparse.ArgumentParser()
+a.add_argument("--per-kind", type=int, default=30)
+a.add_argument("--cap-gb", type=float, default=16.0)
+a.add_argument("--max-atoms", type=int, default=30)
+a.add_argument("--csv", type=Path)
+a.add_argument("--pick", choices=["cheapest", "spread"], default="cheapest", help="within a kind: the cheapest, or evenly over the sizes")
+a.add_argument("--pah-max-atoms", type=int, help="a wider size cap for the kind 'aromatic hydrocarbon'")
+a.add_argument("--pah-cap-gb", type=float, help="a wider memory cap for the kind 'aromatic hydrocarbon'")
+args = a.parse_args()
+PAH = "aromatic hydrocarbon"
+
+
+def picked(fits: list[dict], want: int) -> list[dict]:
+    """`want` of the size-sorted candidates: the first ones, or evenly spaced over the whole range (both ends included)."""
+    if want >= len(fits) or args.pick == "cheapest":
+        return fits[:want]
+    return [fits[round(k * (len(fits) - 1) / (want - 1))] for k in range(want)] if want > 1 else fits[:1]
+
+src = cp.Sources()
+manifest = cp.read_manifest(src.manifest)
+runs = cp.cation_runs(src.cation_log)
+functions = {i: ap.basis_functions(manifest[i]["smiles"], ap.BASIS_FUNCTIONS_631GS) for i in runs}
+wall = ap.fit_power_law([(functions[i], w) for i, (_, w) in runs.items()])
+peak = ap.fit_power_law([(functions[i], g) for i, (g, _) in runs.items()])
+computed = ap.computed_ids(list(manifest.values()), src.corpus)
+cation_status = {i.split("_", 1)[1]: r["status"] for i, r in manifest.items() if r["layer"] == "P3c"}
+
+per_kind = defaultdict(lambda: Counter())
+candidates = defaultdict(list)
+halogen_pending = 0
+for i, r in manifest.items():
+    if r["layer"] in ail.SKIPPED_LAYERS or not r["smiles"]:
+        continue
+    mol = Chem.MolFromSmiles(r["smiles"])
+    sha = i.split("_", 1)[1]
+    if mol is None or not ail.in_scope(mol):
+        if cation_status.get(sha) == "pending":
+            halogen_pending += 1
+        continue
+    kind = ail.classify(mol) or "(no kind of the list)"
+    if i not in computed:
+        per_kind[kind]["neutral not computed"] += 1
+        continue
+    per_kind[kind]["neutrals computed"] += 1
+    state = cation_status.get(sha)
+    if state == "done":
+        per_kind[kind]["cations done"] += 1
+        continue
+    n = ap.basis_functions(r["smiles"], ap.BASIS_FUNCTIONS_631GS)
+    row = {"parent_id": i, "id": f"P3c_{sha}", "name": r["name"], "parent_smiles": r["smiles"], "kind": kind, "n_atoms": int(r["n_atoms"]),
+           "functions_631gs": n, "laptop_hours": cp.power(wall, n) / 3600, "peak_gb": cp.power(peak, n), "in_manifest": state or "no"}
+    per_kind[kind]["cations pending in manifest" if state == "pending" else "cation not listed"] += 1
+    candidates[kind].append(row)
+
+print(f"cation runs behind the fit: {len(runs)} ({min(functions.values())}-{max(functions.values())} functions); "
+      f"pending P3c rows whose parent is out of scope (a halogen): {halogen_pending}")
+columns = ["neutrals computed", "cations done", "cations pending in manifest", "cation not listed", "neutral not computed"]
+print(f"{'kind':34} " + " ".join(f"{c[:14]:>14}" for c in columns) + f" {'chosen':>7} {'hours':>7}")
+chosen_all = []
+for kind in sorted(per_kind, key=lambda k: -per_kind[k]["neutrals computed"]):
+    cap_gb = args.pah_cap_gb if kind == PAH and args.pah_cap_gb else args.cap_gb
+    max_atoms = args.pah_max_atoms if kind == PAH and args.pah_max_atoms else args.max_atoms
+    fits = sorted((c for c in candidates[kind] if c["peak_gb"] <= cap_gb and c["n_atoms"] <= max_atoms),
+                  key=lambda c: (c["laptop_hours"], c["parent_id"]))
+    want = max(0, args.per_kind - per_kind[kind]["cations done"])
+    chosen = picked(fits, want)
+    chosen_all += chosen
+    print(f"{kind:34} " + " ".join(f"{per_kind[kind][c]:>14}" for c in columns)
+          + f" {len(chosen):>7} {sum(c['laptop_hours'] for c in chosen):>7.0f}")
+hours = [c["laptop_hours"] for c in chosen_all]
+atoms = [c["n_atoms"] for c in chosen_all]
+print(f"\nlist at {args.per_kind} per kind, peak <= {args.cap_gb:g} GB, <= {args.max_atoms} atoms: {len(chosen_all)} cations; atoms "
+      f"{min(atoms)}-{max(atoms)} (median {statistics.median(atoms):g}); laptop hours {sum(hours):.0f} "
+      f"(per cation {min(hours):.1f}-{max(hours):.1f}, median {statistics.median(hours):.1f}); core-hours at 6 threads {6 * sum(hours):.0f}; "
+      f"largest peak {max(c['peak_gb'] for c in chosen_all):.1f} GB; already pending in the manifest: "
+      f"{sum(c['in_manifest'] == 'pending' for c in chosen_all)}")
+if args.csv:
+    fields = ["order", "id", "parent_id", "name", "parent_smiles", "kind", "charge", "multiplicity", "n_atoms", "functions_631gs",
+              "laptop_hours", "peak_gb", "in_manifest"]
+    with args.csv.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        for k, c in enumerate(chosen_all, 1):
+            w.writerow({**c, "order": k, "charge": 1, "multiplicity": 2, "laptop_hours": round(c["laptop_hours"], 1), "peak_gb": round(c["peak_gb"], 1)})
+    print("written", args.csv)

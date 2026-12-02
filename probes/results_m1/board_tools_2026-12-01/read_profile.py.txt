@@ -1,0 +1,21 @@
+"""Summarise memory.tsv: consecutive rows whose log line has the same shape become one stage with its time span and memory range."""
+import re
+import sys
+from pathlib import Path
+
+UNIT_KB = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0   # kB of one o·v³ array, to print memory in that unit
+rows = [line.split("\t") for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()[1:] if not line.startswith("#")]
+stages = []
+for seconds, rss, hwm, _n, lines, last in rows:
+    key = re.sub(r"[-+]?\d[\d.eE+-]*", "#", last)[:60]
+    if stages and stages[-1]["key"] == key:
+        stage = stages[-1]
+    else:
+        stage = {"key": key, "t0": float(seconds), "min": int(rss), "max": int(rss), "line0": int(lines)}
+        stages.append(stage)
+    stage["t1"], stage["min"], stage["max"], stage["hwm"] = float(seconds), min(stage["min"], int(rss)), max(stage["max"], int(rss)), int(hwm)
+print(f"{'from s':>7} {'to s':>7} {'rss min GB':>10} {'rss max GB':>10} {'max/unit':>8} {'hwm GB':>7}  log line")
+for s in stages:
+    if s["t1"] - s["t0"] < 10 and s["max"] < 0.8 * max(x["max"] for x in stages):
+        continue
+    print(f"{s['t0']:7.0f} {s['t1']:7.0f} {s['min'] / 1e6:10.2f} {s['max'] / 1e6:10.2f} {s['max'] / UNIT_KB:8.1f} {s['hwm'] / 1e6:7.2f}  {s['key']}")
