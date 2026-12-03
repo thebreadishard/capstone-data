@@ -1,0 +1,40 @@
+"""Deviation of the qmmm test as written, per thread count; SCF-level check of the reverse wrapping order."""
+import sys
+
+from pyscf import lib, mp, qmmm, scf
+from pyscf.df.test import test_df_mp2_grad as T
+
+MMC = [(0.5, 0.6, 0.1)]
+MMQ = [-0.1]
+
+
+def make_qmmm_mp(mol):
+    mf = scf.RHF(mol).density_fit(auxbasis=T.AUXBASIS)
+    mf = qmmm.add_mm_charges(mf, MMC, MMQ, unit="Angstrom")
+    mf.conv_tol = 1e-13
+    mf.kernel()
+    return mp.dfmp2.DFMP2(mf)
+
+
+def scf_reverse(mol):
+    mf = qmmm.add_mm_charges(scf.RHF(mol), MMC, MMQ, unit="Angstrom").density_fit(auxbasis=T.AUXBASIS)
+    mf.conv_tol = 1e-13
+    mf.kernel()
+    return mf
+
+
+def main():
+    mol = T.make_mol()
+    g1 = make_qmmm_mp(mol).run().nuc_grad_method().kernel()
+    ref = T.numeric_grad(lambda c: make_qmmm_mp(T.make_mol(c)).run().e_tot, mol)
+    print("threads %d  max dev %.4e  (limit 5e-7)" % (lib.num_threads(), abs(g1 - ref).max()))
+    if "--scf" in sys.argv:
+        mf = scf_reverse(mol)
+        g = mf.nuc_grad_method().kernel()
+        fd = T.numeric_grad(lambda c: scf_reverse(T.make_mol(c)).e_tot, mol)
+        print("SCF only, qmmm then density_fit: grad class %s, max |analytic - FD| %.3e" % (
+            type(mf.nuc_grad_method()).__module__, abs(g - fd).max()))
+
+
+if __name__ == "__main__":
+    main()

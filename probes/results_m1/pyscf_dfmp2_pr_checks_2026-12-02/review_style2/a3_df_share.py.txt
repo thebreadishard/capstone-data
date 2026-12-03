@@ -1,0 +1,28 @@
+"""Which shared object does the scanner mutate? Is it pyscf master behaviour?"""
+import numpy
+from pyscf import gto, scf, mp
+
+mol = gto.M(atom='O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6', basis='6-31g', verbose=0)
+mol2 = mol.set_geom_('O 0 0 0.05; H 0.1 -0.8 0.55; H 0 0.7 0.6', inplace=False)
+
+
+def coords_of(obj):
+    return 'mol2' if abs(obj.mol.atom_coords() - mol2.atom_coords()).max() < 1e-12 else 'mol'
+
+
+# 1. DF-HF scanner alone (pyscf master code only)
+mf = scf.RHF(mol).density_fit().run(conv_tol=1e-11)
+f0 = mf.get_fock()
+mf.as_scanner()(mol2)
+print('HF scanner: mf.with_df.mol ->', coords_of(mf.with_df),
+      ' |get_fock change| =', abs(mf.get_fock() - f0).max())
+
+# 2. DF-MP2 scanner (master code), with DF-HF reference
+mf = scf.RHF(mol).density_fit().run(conv_tol=1e-11)
+pt = mp.dfmp2.DFMP2(mf).run()
+print('pt.with_df is mf.with_df:', pt.with_df is mf.with_df)
+e0 = pt.e_corr
+pt.as_scanner()(mol2)
+print('MP2 scanner: mf.with_df.mol ->', coords_of(mf.with_df), ' pt.with_df.mol ->', coords_of(pt.with_df))
+pt.kernel()
+print('re-running pt.kernel() after scanner: |de_corr| =', abs(pt.e_corr - e0))

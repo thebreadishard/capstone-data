@@ -1,0 +1,96 @@
+"""Is 'scale lindep by r_norm**2 and leave the residual as it is' the same solver as the tree's '_scale'?
+
+Compares solutions, operator applications and warning texts on edge2.py's cases (4 rhs with x0), on single
+right-hand sides and on the two fallback tests' problems, and prints one warning of each for comparison."""
+import collections
+import warnings
+
+import numpy
+
+import trees
+from pyscf.lib import logger
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg % args if args else msg)
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+trees.REPL["lindepscale"] = [
+    ("        dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,\n"
+     "                    dot=dot, lindep=lindep, callback=callback, hermi=hermi,\n"
+     "                    max_memory=max_memory, verbose=verbose,\n"
+     "                    restart=restart-1, _scale=_scale*r_norm)\n"
+     "        x = x + dx * r_norm\n",
+     "        dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle,\n"
+     "                    dot=dot, lindep=lindep*r_norm**2, callback=callback, hermi=hermi,\n"
+     "                    max_memory=max_memory, verbose=verbose,\n"
+     "                    restart=restart-1)\n"
+     "        x = x + dx\n")]
+KS = {name: trees.krylov(name) for name in ("tree", "lindepscale")}
+
+
+def run(k, a, b, **kw):
+    count = [0]
+
+    def aop(v):
+        count[0] += numpy.atleast_2d(v).shape[0]
+        return v.dot(a.T)
+
+    WARNS.clear()
+    try:
+        x = k(aop, b, **kw)
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__, count[0], list(WARNS)
+    return x, count[0], list(WARNS)
+
+
+def main():
+    tab = collections.Counter()
+    shown = 0
+    worst = 0.
+    cases = []
+    for n in (40, 120):
+        for seed in range(25):
+            rng = numpy.random.default_rng(seed)
+            a = rng.random((n, n)) * (1.2 / n)
+            a = a + a.T
+            b = rng.standard_normal((4, n))
+            ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+            for pert in (1e-3, 1e-6, 1e-8):
+                x0 = ref + pert * rng.standard_normal(ref.shape)
+                for mc in (3, 5, 8, 20):
+                    for tol in (1e-9, 1e-12):
+                        cases.append((a, b, dict(x0=x0, tol=tol, lindep=max(tol**2, EPS), max_cycle=mc, verbose=0)))
+            for tol in (1e-9, 1e-10, 1e-12):
+                for restart in (1, 3):
+                    cases.append((a, b[0], dict(tol=tol, lindep=max(tol**2, EPS), restart=restart, verbose=0)))
+                    cases.append((a, b * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None],
+                                  dict(tol=tol, lindep=max(tol**2, EPS), restart=restart, verbose=0)))
+            # slow, non-symmetric: restarts that run out of cycles
+            a2 = rng.standard_normal((n, n))
+            a2 *= .97 / abs(numpy.linalg.eigvals(a2)).max()
+            for mc in (10, 20, 30):
+                cases.append((a2, b[0], dict(tol=1e-10, lindep=EPS, max_cycle=mc, restart=2, verbose=0)))
+                cases.append((a2, b, dict(tol=1e-10, lindep=EPS, max_cycle=mc, restart=2, verbose=0)))
+    for a, b, kw in cases:
+        xt, nt, wt = run(KS["tree"], a, b, **kw)
+        xl, nl, wl = run(KS["lindepscale"], a, b, **kw)
+        if isinstance(xt, str) or isinstance(xl, str):
+            tab["raise both" if xt == xl else "raise differs: %s / %s" % (
+                xt if isinstance(xt, str) else "returns", xl if isinstance(xl, str) else "returns")] += 1
+            continue
+        d = abs(xt - xl).max() / max(abs(xt).max(), 1e-300)
+        worst = max(worst, d)
+        tab["same to 1e-10 relative" if d < 1e-10 else "solutions differ"] += 1
+        tab["matvecs equal" if nt == nl else "matvecs differ"] += 1
+        tab["warnings equal" if wt == wl else "warnings differ"] += 1
+        if wt != wl and shown < 4:
+            shown += 1
+            print("tree       :", [w[60:150] for w in wt])
+            print("lindepscale:", [w[60:150] for w in wl])
+    print("cases", len(cases), "worst relative difference of the solutions %.2e" % worst)
+    for key in sorted(tab):
+        print("  ", key, tab[key])
+
+
+if __name__ == "__main__":
+    main()

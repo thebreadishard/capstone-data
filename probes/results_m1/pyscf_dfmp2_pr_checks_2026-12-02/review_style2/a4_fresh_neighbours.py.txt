@@ -1,0 +1,21 @@
+"""Fresh interpreter: what .Gradients is on neighbours; does test_gradients_alias guard the regression?"""
+import sys
+from pyscf import gto, scf, mp, cc
+
+mol = gto.M(atom='O 0 0 0; H 0 0.76 0.59; H 0 -0.76 0.59', basis='sto-3g', verbose=0)
+mf = scf.RHF(mol).run()
+dfmf = scf.RHF(mol).density_fit().run()
+for label, obj in (('mp.MP2(RHF)', mp.MP2(mf)), ('cc.CCSD(DF-RHF) (dfccsd)', cc.CCSD(dfmf)),
+                   ('DF-RHF', dfmf), ('RHF', mf)):
+    try:
+        print(label, '.Gradients() ->', type(obj.Gradients()).__module__)
+    except Exception as err:
+        print(label, '.Gradients() raised', type(err).__name__, err)
+
+# Simulate the pushed commit's class attribute, then import the module as the test file does
+mp.dfmp2.DFRMP2.Gradients = NotImplemented
+print('df.grad.mp2 loaded before:', 'pyscf.df.grad.mp2' in sys.modules)
+from pyscf.df.grad import mp2 as dfmp2_grad
+pt = mp.dfmp2.DFMP2(dfmf).run()
+print('with Gradients = NotImplemented + module import: isinstance ->',
+      isinstance(pt.Gradients(), dfmp2_grad.Gradients))

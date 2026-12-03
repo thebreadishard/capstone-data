@@ -1,0 +1,16 @@
+"""adv.py's sweep with a variant of krylov installed: run_variant.py <variant> <out.jsonl>."""
+import sys
+
+sys.path.insert(0, sys.path[0] + "/../review_krylov")
+import adv  # noqa: E402
+import variants  # noqa: E402
+
+
+def main():
+    variants.install(sys.argv[1])
+    sys.argv = [sys.argv[0], sys.argv[2]]
+    adv.main()
+
+
+if __name__ == "__main__":
+    main()

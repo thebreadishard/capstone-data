@@ -1,0 +1,22 @@
+"""Check whether DFRMP2.Gradients() works in a fresh interpreter, before and after nuc_grad_method()."""
+from pyscf import gto, scf, mp
+
+mol = gto.M(atom='O 0 0 0; H 0 -0.757 0.587; H 0 0.757 0.587', basis='sto-3g', verbose=0)
+mf = scf.RHF(mol).density_fit().run()
+pt = mp.MP2(mf).run()
+print('class', type(pt).__name__, 'Gradients attr before import:', type(pt).Gradients)
+try:
+    g = pt.Gradients()
+    print('pt.Gradients() before import ->', type(g))
+except Exception as err:
+    print('pt.Gradients() before import FAILS:', type(err).__name__, err)
+pt.nuc_grad_method()
+print('Gradients attr after nuc_grad_method:', type(pt).Gradients)
+g = pt.Gradients()
+print('pt.Gradients() after ->', type(g).__module__, type(g).__name__)
+# mol.MP2() with a DF mean field? mf.MP2() path
+pt2 = mf.MP2()
+print('mf.MP2() ->', type(pt2).__module__, type(pt2).__name__)
+# to_gpu present?
+print('to_gpu on Gradients:', hasattr(g, 'to_gpu'))
+print('reset/as_scanner:', hasattr(g, 'as_scanner'))

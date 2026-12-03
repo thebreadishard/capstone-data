@@ -1,0 +1,75 @@
+"""Water, DF-MP2 gradient: the z-vector solve's true residual with cphf's default `lindep` and with 1e-30.
+
+TASKS 341: the conventional gradient's residual floor (about 1e-8 against the 1e-9 asked) comes from
+`lindep = max(tol**2, eps)` in `cphf.solve_nos1`; this shows whether the density-fitted gradient's floor is the same one.
+"""
+import json
+import sys
+
+import numpy
+import pyscf
+from pyscf import gto, lib, mp, scf
+from pyscf.scf import cphf
+
+GEOMETRY = "O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6"
+ORIGINAL_KRYLOV = lib.krylov
+
+
+def measured_krylov(records, lindep):
+    def krylov(aop, b, *args, **kwargs):
+        asked = kwargs.get("lindep")
+        if lindep is not None:
+            kwargs["lindep"] = lindep
+        calls = [0]
+
+        def counted(x):
+            calls[0] += 1
+            return aop(x)
+
+        x = ORIGINAL_KRYLOV(counted, b, *args, **kwargs)
+        applications = calls[0]
+        residual = aop(x) + x - b
+        records.append({"lindep_asked_by_cphf": asked, "lindep_used": kwargs.get("lindep"), "tol": kwargs.get("tol"),
+                        "operator_applications": applications, "residual_norm": float(numpy.linalg.norm(residual)),
+                        "rhs_norm": float(numpy.linalg.norm(b))})
+        return x
+    return krylov
+
+
+def gradient(basis, auxbasis, fitted, lindep):
+    mol = gto.M(atom=GEOMETRY, basis=basis, verbose=0)
+    mf = scf.RHF(mol)
+    if fitted:
+        mf = mf.density_fit(auxbasis=auxbasis)
+    mf.conv_tol, mf.conv_tol_grad = 1e-12, 1e-9
+    mf.kernel()
+    pt = (mp.dfmp2.DFMP2(mf) if fitted else mp.MP2(mf)).run()
+    records = []
+    cphf.lib.krylov = measured_krylov(records, lindep)
+    try:
+        de = pt.nuc_grad_method().kernel()
+    finally:
+        cphf.lib.krylov = ORIGINAL_KRYLOV
+    return de, records
+
+
+def main(out_path):
+    result = {"pyscf": pyscf.__version__, "geometry_angstrom": GEOMETRY, "cases": []}
+    for basis, auxbasis in (("6-31g", "ccpvdz-jkfit"), ("cc-pvtz", "cc-pvtz-jkfit")):
+        for fitted in (True, False):
+            default, default_records = gradient(basis, auxbasis, fitted, None)
+            tight, tight_records = gradient(basis, auxbasis, fitted, 1e-30)
+            case = {"basis": basis, "density_fitted": fitted, "default": default_records, "lindep_1e-30": tight_records,
+                    "max_gradient_change": float(abs(default - tight).max())}
+            result["cases"].append(case)
+            print(f"{basis} {'DF-MP2' if fitted else 'MP2'}: residual {default_records[0]['residual_norm']:.3e} "
+                  f"({default_records[0]['operator_applications']} applications, lindep "
+                  f"{default_records[0]['lindep_asked_by_cphf']:.1e}) -> {tight_records[0]['residual_norm']:.3e} "
+                  f"({tight_records[0]['operator_applications']} applications, lindep 1e-30); "
+                  f"gradient moves {case['max_gradient_change']:.1e} Eh/bohr", flush=True)
+    with open(out_path, "w", encoding="utf-8") as handle:
+        json.dump(result, handle, indent=1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

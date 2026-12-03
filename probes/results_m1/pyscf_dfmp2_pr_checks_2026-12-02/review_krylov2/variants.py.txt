@@ -1,0 +1,74 @@
+"""In-memory variants of the changed linalg_helper.krylov (the worktree is not touched).
+
+variant(name) returns a krylov function:
+  'tree'      the tree on PYTHONPATH as it is
+  'A'         scaled restart, absolute first-direction test in _per_rhs_refine (master's)
+  'B'         master's unscaled restart, relative first-direction test
+  'master'    both reverted
+  'fallback'  tree + the restart keeps the pre-restart solution when the restarted solve raises RuntimeError
+"""
+import sys
+import types
+
+from pyscf.lib import linalg_helper
+
+SCALED = """        dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,
+                    dot=dot, lindep=lindep, callback=callback, hermi=hermi,
+                    max_memory=max_memory, verbose=verbose,
+                    restart=restart-1)
+        x = x + dx * r_norm
+"""
+UNSCALED = """        dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle,
+                    dot=dot, lindep=lindep, callback=callback, hermi=hermi,
+                    max_memory=max_memory, verbose=verbose,
+                    restart=restart-1)
+        x = x + dx
+"""
+FALLBACK = """        try:
+            dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,
+                        dot=dot, lindep=lindep, callback=callback, hermi=hermi,
+                        max_memory=max_memory, verbose=verbose,
+                        restart=restart-1)
+            x = x + dx * r_norm
+        except RuntimeError:
+            log.warn('restart failed; residual %.3e tol %.1e', r_norm, tol)
+"""
+REL = "if nsq > lindep * rnorm**2:"
+ABS = "if nsq > lindep:\n            x /= nsq ** .5\n            dir1[k].append(x)"
+REL_FULL = "if nsq > lindep * rnorm**2:\n            x /= nsq ** .5\n            dir1[k].append(x)"
+
+
+def variant(name):
+    if name == "tree":
+        return linalg_helper.krylov
+    with open(linalg_helper.__file__) as f:
+        src = f.read()
+    if SCALED not in src or REL_FULL not in src:
+        raise RuntimeError("anchors not found in " + linalg_helper.__file__)
+    if name in ("B", "master"):
+        src = src.replace(SCALED, UNSCALED)
+    if name in ("A", "master"):
+        src = src.replace(REL_FULL, ABS)
+    if name == "fallback":
+        src = src.replace(SCALED, FALLBACK)
+    if name == "C":
+        # tree + a singular projected system in _per_rhs_refine leaves the root to the fresh single-RHS solve
+        plain = "            ck = numpy.linalg.solve(h_k, g_k)\n"
+        if plain not in src:
+            raise RuntimeError("solve anchor not found")
+        src = src.replace(plain, "            try:\n                ck = numpy.linalg.solve(h_k, g_k)\n"
+                                 "            except numpy.linalg.LinAlgError:\n"
+                                 "                new_dir1[k] = []\n                continue\n")
+    mod = types.ModuleType("pyscf.lib.linalg_helper_" + name)
+    mod.__file__ = linalg_helper.__file__
+    mod.__package__ = "pyscf.lib"
+    sys.modules[mod.__name__] = mod
+    exec(compile(src, linalg_helper.__file__ + ":" + name, "exec"), mod.__dict__)
+    return mod.krylov
+
+
+def install(name):
+    import pyscf.lib
+    k = variant(name)
+    pyscf.lib.krylov = k
+    return k

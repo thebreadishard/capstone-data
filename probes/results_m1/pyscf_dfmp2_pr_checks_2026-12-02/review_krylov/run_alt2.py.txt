@@ -1,0 +1,33 @@
+"""Reviewer's sketch 2 of a fix inside lib.krylov, cphf's lindep left at eps: the restart solves for the
+residual scaled to unit norm (so lindep and the overlap cut act relative to it), and the per-rhs fallback takes
+its first direction relative to the residual's norm.  Usage: run_alt2.py script.py args...
+Patches the functions in memory only; no file of the tree is touched."""
+import inspect
+import runpy
+import sys
+
+from pyscf import lib
+from pyscf.lib import linalg_helper
+
+
+def patched(func, pairs):
+    src = inspect.getsource(func)
+    for old, new in pairs:
+        if src.count(old) != 1:
+            raise RuntimeError("anchor not found: " + old)
+        src = src.replace(old, new)
+    exec(compile(src, func.__name__ + "_alt", "exec"), linalg_helper.__dict__)  # noqa: S102  in-memory experiment
+
+
+patched(linalg_helper.krylov, [
+    ("dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle, dot=dot,",
+     "dx = r_norm * krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle, dot=dot,"),
+])
+patched(linalg_helper._per_rhs_refine, [
+    ("        nsq = abs(dot(x.conj(), x).real)\n        if nsq > lindep:\n            x /= nsq ** .5\n            dir1[k].append(x)",
+     "        nsq = abs(dot(x.conj(), x).real)\n        if nsq > lindep * rnorm**2:\n            x /= nsq ** .5\n            dir1[k].append(x)"),
+])
+lib.krylov = linalg_helper.krylov
+
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")

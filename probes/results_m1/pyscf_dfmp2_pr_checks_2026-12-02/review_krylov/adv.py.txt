@@ -1,0 +1,126 @@
+"""Adversarial synthetic problems through cphf.solve / ucphf.solve; one JSON line per case."""
+import json
+import sys
+import warnings
+
+import numpy
+import pyscf
+from pyscf.lib import logger
+from pyscf.scf import cphf, ucphf
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg % args if args else msg)
+warnings.simplefilter("ignore")
+
+
+def operator(kind, n, rng):
+    a = rng.random((n, n)) * (1.2 / n)
+    if kind == "sym":
+        a = a + a.T
+    elif kind == "nonsym":
+        a = a + .3 * rng.standard_normal((n, n)) / n
+    elif kind == "illcond":
+        # symmetric, one eigenvalue of 1+a at 1e-4, like a near-instability
+        q, _ = numpy.linalg.qr(rng.standard_normal((n, n)))
+        ev = numpy.linspace(-.5, 2., n)
+        ev[0] = -1 + 1e-4
+        a = (q * ev).dot(q.T)
+    elif kind == "clustered":
+        q, _ = numpy.linalg.qr(rng.standard_normal((n, n)))
+        ev = numpy.repeat([.1, .5, 1.5], n // 3 + 1)[:n] + 1e-9 * rng.standard_normal(n)
+        a = (q * ev).dot(q.T)
+    return a
+
+
+def rhs(kind, n, a, rng):
+    base = rng.standard_normal((4, n))
+    mix = rng.standard_normal((2, 4))
+    if kind.startswith("near"):
+        noise = float(kind[4:])
+        return numpy.vstack([base, mix.dot(base) + noise * rng.standard_normal((2, n))])
+    if kind == "dup":
+        return numpy.vstack([base, base[:2]])
+    if kind == "zero":
+        return numpy.vstack([base, numpy.zeros((1, n))])
+    if kind == "allzero":
+        return numpy.zeros((3, n))
+    if kind == "eigvec":
+        w, v = numpy.linalg.eig(a)
+        return numpy.vstack([v.real[:, 0], v.real[:, 0] + 1e-9 * base[0], base[1]])
+    if kind == "single_eigvec":
+        w, v = numpy.linalg.eig(a)
+        return v.real[:, :1].T.copy()
+    if kind == "single":
+        return base[:1]
+    if kind == "big":
+        return 1e5 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+    if kind == "small":
+        return 1e-6 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+    if kind == "mixedscale":
+        return numpy.vstack([1e4 * base[0], base[1], 1e-5 * base[2], 1e-8 * base[3]])
+    if kind == "trans":
+        # 3N-like: 9 rhs whose three "translation" sums vanish up to 1e-6
+        full = rng.standard_normal((9, n))
+        for x in range(3):
+            full[6 + x] = -full[x] - full[3 + x] + 1e-6 * rng.standard_normal(n)
+        return full
+    raise ValueError(kind)
+
+
+def run_case(solver, opk, rk, n, seed, tol, max_cycle):
+    rng = numpy.random.default_rng(seed)
+    a = operator(opk, n, rng)
+    h1 = rhs(rk, n, a, rng)
+    ref = -numpy.linalg.solve(numpy.eye(n) + a, h1.T).T
+    count = [0]
+
+    def fvind(mo1):
+        x = numpy.asarray(mo1).reshape(-1, n)
+        count[0] += len(x)
+        return x.dot(a.T)
+
+    WARNS.clear()
+    nocc = 3
+    nvir = n // 3
+    err = None
+    try:
+        if solver == "rhf":
+            mo_energy = numpy.array([-.5] * nocc + [.5] * nvir)
+            mo_occ = numpy.array([2.] * nocc + [0.] * nvir)
+            mo1 = cphf.solve(lambda x: fvind(x).reshape(-1, nvir, nocc), mo_energy, mo_occ,
+                             h1.reshape(-1, nvir, nocc), tol=tol, max_cycle=max_cycle)[0]
+            x = mo1.reshape(ref.shape)
+        else:
+            na = n // 2
+            mo_energy = (numpy.array([-.5] * 3 + [.5] * (na // 3)), numpy.array([-.5] * (na // 3) + [.5] * 3))
+            mo_occ = (numpy.array([1.] * 3 + [0.] * (na // 3)), numpy.array([1.] * (na // 3) + [0.] * 3))
+            hh = (h1[:, :na].reshape(-1, na // 3, 3), h1[:, na:].reshape(-1, 3, na // 3))
+            mo1a, mo1b = ucphf.solve(fvind, mo_energy, mo_occ, hh, tol=tol, max_cycle=max_cycle)[0]
+            x = numpy.hstack([numpy.asarray(mo1a).reshape(len(h1), -1), numpy.asarray(mo1b).reshape(len(h1), -1)])
+        res = float(numpy.linalg.norm(x + x.dot(a.T) + h1, axis=1).max())
+        dx = float(abs(x - ref).max())
+    except Exception as e:  # noqa: BLE001  the review wants every failure recorded
+        err = f"{type(e).__name__}: {e}"
+        res = dx = float("nan")
+    return dict(key=f"{solver}|{opk}|{rk}|n{n}|s{seed}|tol{tol:g}|mc{max_cycle}", res=res, dx=dx, tol=tol,
+                nmv=count[0], nwarn=len(WARNS), err=err, refnorm=float(abs(ref).max()))
+
+
+def main():
+    out = sys.argv[1]
+    with open(out, "w") as f:
+        f.write(json.dumps(dict(pyscf=pyscf.__file__)) + "\n")
+        for solver in ("rhf", "uhf"):
+            for opk in ("sym", "nonsym", "illcond", "clustered"):
+                for rk in ("near1e-7", "near1e-10", "near1e-13", "near0", "dup", "zero", "allzero", "eigvec",
+                           "single_eigvec", "single", "big", "small", "mixedscale", "trans"):
+                    for n in (12, 60, 180):
+                        for seed in (0, 1, 2):
+                            for tol in (1e-8, 1e-9, 1e-10, 1e-12, 1e-14):
+                                for mc in (50,) if n != 60 else (50, 20):
+                                    f.write(json.dumps(run_case(solver, opk, rk, n, seed, tol, mc)) + "\n")
+    print("done", out)
+
+
+if __name__ == "__main__":
+    main()

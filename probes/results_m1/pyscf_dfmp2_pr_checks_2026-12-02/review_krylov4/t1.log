@@ -1,0 +1,225 @@
+######## threads 1, MASTER code
+pyscf code: /home/thebreadishard/pyscf-wt-qmmmdf/pyscf  threads: 1  OMP: 1
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08]
+    test_krylov_restart_small_residual            FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (]
+    test_krylov_restart_with_x0                   FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09]
+    test_krylov_fallback_after_max_cycle          FAIL[ValueError: operands could not be broadcast together with shapes (52,)]
+    test_krylov_fallback_dependent_trial_vectors  FAIL[numpy.linalg.LinAlgError: Singular matrix]
+    test_rhf_single_rhs_restart                   FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=2.060e-07 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 5.455e-09 (bound < 5e-10), |r| 7.428e-09
+    restart_with_x0: max|r|/tol = 5.977 (bound < tol)
+    fallback_after_max_cycle: RAISED ValueError: operands could not be broadcast together (bound < 10 tol)
+    fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+######## threads 1, COMMIT code
+pyscf code: /home/thebreadishard/pyscf-wt-krylovfloor/pyscf  threads: 1  OMP: 1
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  pass
+    test_krylov_restart_small_residual            pass
+    test_krylov_restart_with_x0                   pass
+    test_krylov_fallback_after_max_cycle          pass
+    test_krylov_fallback_dependent_trial_vectors  pass
+    test_rhf_single_rhs_restart                   pass
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=3.384e-09 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 4.156e-11 (bound < 5e-10), |r| 8.305e-11
+    restart_with_x0: max|r|/tol = 0.4787 (bound < tol)
+    fallback_after_max_cycle: max|r|/tol = 0.2371 (bound < 10 tol)
+    fallback_dependent_trial_vectors: max|r|/tol = 0.00239 (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant commit_src                   restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant count_c                      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+     except-branch hits (rhs, cycle) over the six tests: [(0, 0)]
+     except-branch hits in test_krylov_fallback_dependent_trial_vectors alone: [(0, 0)]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_c (hunk c reverted)       restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[numpy.linalg.LinAlgError: Singular matrix] rhf_single_rhs_restart=pass
+     fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_rel (dir1 test absolute)  restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_nd (innerprod whole)      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=FAIL[ValueError: operands could not be broadcast together with shapes (52,)] fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+  variant no_scale (restart unscaled)  restart_recovers=FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08] restart_small_residual=FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (] restart_with_x0=FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09] fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[AssertionError: np.float64(7.089748905011742e-09) not less than 1e-09] rhf_single_rhs_restart=FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]
+######## threads 2, MASTER code
+pyscf code: /home/thebreadishard/pyscf-wt-qmmmdf/pyscf  threads: 2  OMP: 2
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08]
+    test_krylov_restart_small_residual            FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (]
+    test_krylov_restart_with_x0                   FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09]
+    test_krylov_fallback_after_max_cycle          FAIL[ValueError: operands could not be broadcast together with shapes (52,)]
+    test_krylov_fallback_dependent_trial_vectors  FAIL[numpy.linalg.LinAlgError: Singular matrix]
+    test_rhf_single_rhs_restart                   FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=2.060e-07 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 5.455e-09 (bound < 5e-10), |r| 7.428e-09
+    restart_with_x0: max|r|/tol = 5.977 (bound < tol)
+    fallback_after_max_cycle: RAISED ValueError: operands could not be broadcast together (bound < 10 tol)
+    fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+######## threads 2, COMMIT code
+pyscf code: /home/thebreadishard/pyscf-wt-krylovfloor/pyscf  threads: 2  OMP: 2
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  pass
+    test_krylov_restart_small_residual            pass
+    test_krylov_restart_with_x0                   pass
+    test_krylov_fallback_after_max_cycle          pass
+    test_krylov_fallback_dependent_trial_vectors  pass
+    test_rhf_single_rhs_restart                   pass
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=3.384e-09 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 4.156e-11 (bound < 5e-10), |r| 8.305e-11
+    restart_with_x0: max|r|/tol = 0.4787 (bound < tol)
+    fallback_after_max_cycle: max|r|/tol = 0.2371 (bound < 10 tol)
+    fallback_dependent_trial_vectors: max|r|/tol = 0.00239 (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant commit_src                   restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant count_c                      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+     except-branch hits (rhs, cycle) over the six tests: [(0, 0)]
+     except-branch hits in test_krylov_fallback_dependent_trial_vectors alone: [(0, 0)]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_c (hunk c reverted)       restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[numpy.linalg.LinAlgError: Singular matrix] rhf_single_rhs_restart=pass
+     fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_rel (dir1 test absolute)  restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_nd (innerprod whole)      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=FAIL[ValueError: operands could not be broadcast together with shapes (52,)] fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+  variant no_scale (restart unscaled)  restart_recovers=FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08] restart_small_residual=FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (] restart_with_x0=FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09] fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[AssertionError: np.float64(7.089748905011742e-09) not less than 1e-09] rhf_single_rhs_restart=FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]
+######## threads 4, MASTER code
+pyscf code: /home/thebreadishard/pyscf-wt-qmmmdf/pyscf  threads: 4  OMP: 4
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08]
+    test_krylov_restart_small_residual            FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (]
+    test_krylov_restart_with_x0                   FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09]
+    test_krylov_fallback_after_max_cycle          FAIL[ValueError: operands could not be broadcast together with shapes (52,)]
+    test_krylov_fallback_dependent_trial_vectors  FAIL[numpy.linalg.LinAlgError: Singular matrix]
+    test_rhf_single_rhs_restart                   FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=2.060e-07 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 5.455e-09 (bound < 5e-10), |r| 7.428e-09
+    restart_with_x0: max|r|/tol = 5.977 (bound < tol)
+    fallback_after_max_cycle: RAISED ValueError: operands could not be broadcast together (bound < 10 tol)
+    fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+######## threads 4, COMMIT code
+pyscf code: /home/thebreadishard/pyscf-wt-krylovfloor/pyscf  threads: 4  OMP: 4
+  tests, code on PYTHONPATH:
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+    test_krylov_restart_recovers                  pass
+    test_krylov_restart_small_residual            pass
+    test_krylov_restart_with_x0                   pass
+    test_krylov_fallback_after_max_cycle          pass
+    test_krylov_fallback_dependent_trial_vectors  pass
+    test_rhf_single_rhs_restart                   pass
+  measured, code on PYTHONPATH:
+    restart_recovers: restart=0 RuntimeError; |r|=3.384e-09 (bound < 1e-8)
+    restart_small_residual: restart=0 err 5.455e-09 (bound > 1e-9), restart=1 err 4.156e-11 (bound < 5e-10), |r| 8.305e-11
+    restart_with_x0: max|r|/tol = 0.4787 (bound < tol)
+    fallback_after_max_cycle: max|r|/tol = 0.2371 (bound < 10 tol)
+    fallback_dependent_trial_vectors: max|r|/tol = 0.00239 (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant commit_src                   restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant count_c                      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+     except-branch hits (rhs, cycle) over the six tests: [(0, 0)]
+     except-branch hits in test_krylov_fallback_dependent_trial_vectors alone: [(0, 0)]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_c (hunk c reverted)       restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[numpy.linalg.LinAlgError: Singular matrix] rhf_single_rhs_restart=pass
+     fallback_dependent_trial_vectors: RAISED LinAlgError: Singular matrix (bound < tol); eigenvalue clusters [5, 5, 2]
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_rel (dir1 test absolute)  restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=pass fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+  variant no_nd (innerprod whole)      restart_recovers=pass restart_small_residual=pass restart_with_x0=pass fallback_after_max_cycle=FAIL[ValueError: operands could not be broadcast together with shapes (52,)] fallback_dependent_trial_vectors=pass rhf_single_rhs_restart=pass
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 1.562e-03 exceeds requested tolerance 1.0e-08. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 7.428e-09 exceeds requested tolerance 1.0e-10. The solution may be inaccurate.
+
+  variant no_scale (restart unscaled)  restart_recovers=FAIL[AssertionError: np.float64(2.059875670520331e-07) not less than 1e-08] restart_small_residual=FAIL[AssertionError: np.float64(5.4548776606822e-09) != 0 within 9 places (] restart_with_x0=FAIL[AssertionError: np.float64(5.97725108337985e-09) not less than 1e-09] fallback_after_max_cycle=pass fallback_dependent_trial_vectors=FAIL[AssertionError: np.float64(7.089748905011742e-09) not less than 1e-09] rhf_single_rhs_restart=FAIL[AssertionError: np.float64(5.454877771704503e-09) != 0 within 9 places]

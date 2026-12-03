@@ -1,0 +1,72 @@
+"""The true residual of every top-level `lib.krylov` call that cphf/ucphf make, in four small jobs.
+
+Run with PYTHONPATH on the pyscf tree to judge (master, or a branch with a fix): one line per call with the number of
+right-hand sides, the tolerance asked, the operator applications and the largest residual |aop(x) + x - b| over the
+right-hand sides.
+"""
+import sys
+
+import numpy
+import pyscf
+from pyscf import gto, lib, mp, scf
+from pyscf.scf import cphf, ucphf
+
+WATER = "O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6"
+ORIGINAL = lib.krylov
+CALLS = []
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    x = ORIGINAL(counted, b, *args, **kwargs)
+    used = count[0]
+    residual = numpy.atleast_2d(aop(x) + x - b)
+    CALLS.append((numpy.atleast_2d(b).shape[0], kwargs.get("tol"), used, float(numpy.linalg.norm(residual, axis=1).max())))
+    return x
+
+
+def run(name, job):
+    CALLS.clear()
+    cphf.lib.krylov = ucphf.lib.krylov = measured
+    try:
+        job()
+    finally:
+        cphf.lib.krylov = ucphf.lib.krylov = ORIGINAL
+    for nrhs, tol, used, residual in CALLS:
+        verdict = "ok" if residual <= tol else "ABOVE TOL"
+        print(f"{name}: {nrhs} rhs, tol {tol:.0e}, {used} applications, max residual {residual:.3e}  {verdict}", flush=True)
+
+
+def converged(mf):
+    mf.conv_tol, mf.conv_tol_grad = 1e-12, 1e-9
+    mf.kernel()
+    return mf
+
+
+def main():
+    print("pyscf", pyscf.__version__, pyscf.__file__)
+    mol = gto.M(atom=WATER, basis="cc-pvdz", verbose=0)
+    cation = gto.M(atom=WATER, basis="cc-pvdz", charge=1, spin=1, verbose=0)
+    run("RHF MP2 gradient (solve_nos1)", lambda: mp.MP2(converged(scf.RHF(mol))).run().nuc_grad_method().kernel())
+    run("UHF MP2 gradient (ucphf.solve_nos1)", lambda: mp.MP2(converged(scf.UHF(cation))).run().nuc_grad_method().kernel())
+    run("RHF Hessian (solve_withs1)", lambda: converged(scf.RHF(mol)).Hessian().kernel())
+    run("UHF Hessian (ucphf.solve_withs1)", lambda: converged(scf.UHF(cation)).Hessian().kernel())
+    run("RHF polarizability (solve_nos1, 3 rhs)", lambda: polarizability(converged(scf.RHF(mol))))
+
+
+def polarizability(mf):
+    from pyscf.prop.polarizability import rhf as pol  # noqa: PLC0415  optional module (pyscf-properties)
+    return pol.Polarizability(mf).polarizability()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except ImportError as err:
+        print("skipped the rest:", err)
+        sys.exit(0)

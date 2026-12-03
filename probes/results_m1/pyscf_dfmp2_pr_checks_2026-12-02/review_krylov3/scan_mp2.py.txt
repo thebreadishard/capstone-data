@@ -1,0 +1,95 @@
+"""MP2-gradient z-vector solves (RHF: scan.py's molecules; UHF: mol_cases.py's open shells) per krylov variant.
+
+One JSON line per (molecule, variant): size of the problem, residual, tolerance, operator applications, warnings.
+Usage: scan_mp2.py out.jsonl [rhf|uhf]
+"""
+import json
+import sys
+
+import numpy
+
+import trees
+
+sys.path.insert(1, sys.path[0] + "/../review_krylov")
+from pyscf import gto, lib, mp, scf  # noqa: E402
+from pyscf.lib import logger  # noqa: E402
+
+import scan  # noqa: E402  (for geoms; its own wrapper of lib.krylov is replaced below)
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg % args if args else msg)
+logger.warn = lambda rec, msg, *args: WARNS.append(msg % args if args else msg)
+NAMES = ("master", "tree", "restart2", "restart3", "tight2")
+KRYLOV = {name: trees.krylov(name) for name in NAMES}
+STATE = {"name": "master"}
+CALLS = []
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    x = KRYLOV[STATE["name"]](counted, b, *args, **kwargs)
+    res = numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1)
+    CALLS.append(dict(shape=list(numpy.atleast_2d(b).shape), tol=kwargs.get("tol"), mc=kwargs.get("max_cycle"),
+                      nmv=count[0], res=float(res.max()), bnorm=float(numpy.linalg.norm(b))))
+    return x
+
+
+lib.krylov = measured
+
+OPEN = {
+    "water+/dz": dict(atom="O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6", basis="cc-pvdz", charge=1, spin=1),
+    "water+/sto3g": dict(atom="O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6", basis="sto-3g", charge=1, spin=1),
+    "o2-triplet/dz": dict(atom="O 0 0 0; O 0 0 1.21", basis="cc-pvdz", spin=2),
+    "ch2-triplet/augdz": dict(atom="C 0 0 0; H 0 .99 .59; H 0 -.99 .59", basis="aug-cc-pvdz", spin=2),
+    "allyl/631g": dict(
+        atom="C 0 0 0; C 1.22 0 .68; C -1.22 0 .68; H 0 0 -1.09; H 2.15 0 .13; H 1.27 0 1.77; H -2.15 0 .13; H -1.27 0 1.77",
+        basis="6-31g", spin=1),
+    "nh2/631g": dict(atom="N 0 0 0; H 0 .8 .6; H 0 -.8 .6", basis="6-31g", spin=1),
+    "oh/dz": dict(atom="O 0 0 0; H 0 0 .97", basis="cc-pvdz", spin=1),
+    "no/631g": dict(atom="N 0 0 0; O 0 0 1.15", basis="6-31g", spin=1),
+    "cn/631g": dict(atom="C 0 0 0; N 0 0 1.17", basis="6-31g", spin=1),
+    "ch3/dz": dict(atom="C 0 0 0; H 0 1.08 0; H .935 -.54 0; H -.935 -.54 0", basis="cc-pvdz", spin=1),
+}
+
+
+def jobs(kind):
+    if kind == "rhf":
+        for basis in ("sto-3g", "3-21g", "6-31g"):
+            for name, atom in scan.geoms():
+                yield f"{basis}|{name}", scf.RHF(gto.M(atom=atom, basis=basis, verbose=0))
+    else:
+        for name, kw in OPEN.items():
+            yield name, scf.UHF(gto.M(verbose=0, **kw))
+
+
+def main():
+    kind = sys.argv[2] if len(sys.argv) > 2 else "rhf"
+    with open(sys.argv[1], "w") as f:
+        for key, mf in jobs(kind):
+            mf.conv_tol, mf.conv_tol_grad, mf.max_cycle = 1e-12, 1e-8, 300
+            mf.kernel()
+            if not mf.converged:
+                continue
+            for name in NAMES:
+                STATE["name"] = name
+                CALLS.clear()
+                WARNS.clear()
+                err = None
+                grad = None
+                try:
+                    grad = mp.MP2(mf).run().nuc_grad_method().kernel()
+                except Exception as e:  # noqa: BLE001
+                    err = f"{type(e).__name__}: {str(e)[:50]}"
+                f.write(json.dumps(dict(key=key, variant=name, err=err, nwarn=len(WARNS), calls=list(CALLS),
+                                        grad=None if grad is None else grad.ravel().tolist())) + "\n")
+                f.flush()
+    print("done")
+
+
+if __name__ == "__main__":
+    main()

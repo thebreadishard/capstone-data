@@ -1,0 +1,15 @@
+from pyscf import dft, mcscf, gto
+from pyscf.qmmm import itrf
+from common import water, COORDS, CHARGES
+
+del itrf.QMMMSCF.Hessian
+c = water().atom_coords().copy()
+mb = gto.M(atom=[(a, r) for a, r in zip(['O', 'H', 'H'], c)], unit='Bohr', basis='6-31g', verbose=0)
+for label, m in [('angstrom-built', water()), ('bohr-built', mb)]:
+    for rep in range(2):
+        mf = itrf.add_mm_charges(dft.UKS(m, xc='pbe'), COORDS, CHARGES)
+        mf.conv_tol = 1e-11
+        mf.kernel()
+        mc = mcscf.UCASCI(mf, 4, 4).run()
+        g = mc.nuc_grad_method().kernel()
+        print(label, rep, 'e_ks', mf.e_tot, 'e_mc', mc.e_tot, 'g02', g[0, 2], 'mm coords', mf.mm_mol.atom_coords()[0])

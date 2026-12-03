@@ -1,0 +1,78 @@
+"""DF-MP2 gradient against central differences of the energy on cases the PR's tests do not cover yet."""
+import sys
+import traceback
+
+import numpy
+from pyscf import gto, mp, qmmm, scf
+
+STEP = 1e-3
+
+
+def energy(build, coords):
+    return build(coords)[1].run().e_tot
+
+
+def numeric(build, coords):
+    de = numpy.zeros_like(coords)
+    for i in range(coords.shape[0]):
+        for x in range(3):
+            plus, minus = coords.copy(), coords.copy()
+            plus[i, x] += STEP
+            minus[i, x] -= STEP
+            de[i, x] = (energy(build, plus) - energy(build, minus)) / (2 * STEP)
+    return de
+
+
+def builder(symbols, *, basis, auxbasis=None, wrap=None, frozen=None, **mol_kw):
+    def build(coords):
+        mol = gto.M(atom=list(zip(symbols, coords)), unit="Bohr", basis=basis, verbose=0, **mol_kw)
+        mf = scf.RHF(mol).density_fit(auxbasis=auxbasis)
+        if wrap is not None:
+            mf = wrap(mf)
+        mf.conv_tol = 1e-13
+        mf.kernel()
+        return mol, mp.dfmp2.DFMP2(mf, frozen=frozen)
+    return build
+
+
+WATER = numpy.array([[0, 0, 0], [0.1, -0.8, 0.55], [0, 0.7, 0.6]]) / 0.52917721092
+WATER_C2V = numpy.array([[0, 0, 0.22], [0, 1.43, -0.88], [0, -1.43, -0.88]])
+N2 = numpy.array([[0, 0, 0], [0, 0, 2.27]])
+HBR = numpy.array([[0, 0, 0], [0.05, 0.02, 2.70]])
+CHARGES = (numpy.array([[1.5, 2.0, -3.0], [-2.5, 1.0, 2.0]]), numpy.array([0.4, -0.3]))
+
+CASES = {
+    "symmetry_n2": (builder(["N", "N"], basis="631g", auxbasis="ccpvdz-jkfit", symmetry=True), N2),
+    "symmetry_water_c2v": (builder(["O", "H", "H"], basis="631g", auxbasis="ccpvdz-jkfit", symmetry=True), WATER_C2V),
+    "cart": (builder(["O", "H", "H"], basis="ccpvdz", auxbasis="ccpvdz-jkfit", cart=True), WATER),
+    "ecp_hbr": (builder(["H", "Br"], basis="lanl2dz", ecp={"Br": "lanl2dz"}, auxbasis="def2-svp-jkfit"), HBR),
+    "ecp_default_aux": (builder(["H", "Br"], basis="lanl2dz", ecp={"Br": "lanl2dz"}), HBR),
+    "ghost": (builder(["O", "H", "H", "ghost-He"], basis="631g", auxbasis="ccpvdz-jkfit"),
+              numpy.vstack([WATER, [[3.0, 1.0, 2.0]]])),
+    "x2c": (builder(["O", "H", "H"], basis="631g", auxbasis="ccpvdz-jkfit", wrap=lambda mf: mf.x2c()), WATER),
+    "qmmm": (builder(["O", "H", "H"], basis="631g", auxbasis="ccpvdz-jkfit",
+                     wrap=lambda mf: qmmm.mm_charge(mf, CHARGES[0], CHARGES[1], unit="Bohr")), WATER),
+    "frozen_int": (builder(["O", "H", "H"], basis="631g", auxbasis="ccpvdz-jkfit", frozen=1), WATER),
+    "lindep": (builder(["O", "H", "H"], basis="augccpvdz", auxbasis="augccpvdz-jkfit",
+                       wrap=lambda mf: scf.addons.remove_linear_dep_(mf, threshold=1e-4, lindep=1e-4)), WATER),
+}
+
+
+def main(names):
+    for name in names or CASES:
+        build, coords = CASES[name]
+        try:
+            mol, pt = build(coords)
+            pt.run()
+            grad = pt.nuc_grad_method()
+            analytic = grad.kernel()
+            reference = numeric(build, coords)
+            nmo = pt.mo_coeff.shape[1]
+            print(f"{name}: max|analytic - numeric| = {abs(analytic - reference).max():.2e}"
+                  f"  (nao {mol.nao}, nmo {nmo}, |g|max {abs(analytic).max():.3f})", flush=True)
+        except Exception:  # noqa: BLE001  a probe: every case reports, none stops the others
+            print(f"{name}: RAISED\n{traceback.format_exc()}", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,53 @@
+"""Off-diagonal Fock size in mp.mo_coeff and whether the new guard trips, per case."""
+from functools import reduce
+import numpy
+from pyscf import gto, scf, mp
+from pyscf.df.grad import mp2 as dfmp2_grad
+
+ATOM = 'O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6'
+
+
+def offdiag(pt):
+    f = reduce(numpy.dot, (pt.mo_coeff.T, pt._scf.get_fock(), pt.mo_coeff))
+    return abs(f - numpy.diag(f.diagonal())).max()
+
+
+def run(label, mf, frozen=None, numeric=False):
+    mf.kernel()
+    pt = mp.dfmp2.DFMP2(mf, frozen=frozen).run()
+    print('%-38s scf.converged=%s nmo(mo_coeff)=%d offdiag=%.2e'
+          % (label, mf.converged, pt.mo_coeff.shape[1], offdiag(pt)), end=' ')
+    try:
+        g = dfmp2_grad.Gradients(pt).kernel()
+        print('-> gradient computed, |g|max=%.6f' % abs(g).max())
+        return pt, g
+    except RuntimeError as err:
+        print('-> raised:', err)
+        return pt, None
+
+
+mol = gto.M(atom=ATOM, basis='6-31g', verbose=0)
+run('DF-HF default conv_tol', scf.RHF(mol).density_fit())
+run('DF-HF frozen=1', scf.RHF(mol).density_fit(), frozen=1)
+run('DF-HF frozen=[0,12] (core + top virt)', scf.RHF(mol).density_fit(), frozen=[0, 12])
+run('DF-HF only_dfj', scf.RHF(mol).density_fit(only_dfj=True))
+run('conventional HF ref', scf.RHF(mol))
+mf = scf.RHF(mol).density_fit(); mf.conv_tol = 1e-4
+run('DF-HF conv_tol=1e-4', mf)
+mf = scf.RHF(mol).density_fit(); mf.conv_tol = 1e-3
+run('DF-HF conv_tol=1e-3', mf)
+for n in (1, 2, 3, 5, 8):
+    mf = scf.RHF(mol).density_fit(); mf.max_cycle = n
+    run('DF-HF max_cycle=%d (unconverged)' % n, mf)
+mf = scf.RHF(mol).density_fit(); mf.max_cycle = 1; mf.init_guess = 'atom'
+run('DF-HF max_cycle=1 init_guess=atom', mf)
+
+molsym = gto.M(atom='O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692',
+               basis='cc-pvdz', symmetry=True, verbose=0)
+run('C2v symmetry DF-HF frozen=1', scf.RHF(molsym).density_fit(), frozen=1)
+mf = scf.RHF(molsym).density_fit(); mf.irrep_nelec = {'A1': 4, 'B1': 2, 'B2': 2, 'A2': 2}
+run('C2v excited irrep_nelec (converged)', mf)
+
+# frozen-core, legit converged, larger molecule with several cores
+mol3 = gto.M(atom='C 0 0 0; O 0 0 1.2; H 0 0.94 -0.59; H 0 -0.94 -0.59', basis='cc-pvdz', verbose=0)
+run('formaldehyde DF-HF frozen=2', scf.RHF(mol3).density_fit(), frozen=2)

@@ -1,0 +1,45 @@
+"""Multi-RHS with x0 and a small max_cycle: outcomes per variant (the restart branch's inner multi-RHS call)."""
+import collections
+import warnings
+
+import numpy
+
+import variants
+from pyscf.lib import logger
+
+logger.Logger.warn = lambda self, msg, *args: None
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+
+
+def main():
+    ks = {name: variants.variant(name) for name in ("master", "tree", "C")}
+    tab = collections.Counter()
+    for n in (40, 120):
+        for seed in range(25):
+            rng = numpy.random.default_rng(seed)
+            a = rng.random((n, n)) * (1.2 / n)
+            a = a + a.T
+            b = rng.standard_normal((4, n))
+            ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+            for pert in (1e-3, 1e-6, 1e-8):
+                x0 = ref + pert * rng.standard_normal(ref.shape)
+                for mc in (3, 5, 8, 20):
+                    for tol in (1e-9, 1e-12):
+                        row = []
+                        for name, k in ks.items():
+                            try:
+                                x = k(lambda v: v.dot(a.T), b, x0=x0, tol=tol, lindep=max(tol**2, EPS), max_cycle=mc,
+                                      verbose=0)
+                                res = numpy.linalg.norm(x.dot(a.T) + x - b, axis=1).max()
+                                row.append("ok" if res <= tol else "res>tol")
+                            except Exception as e:  # noqa: BLE001
+                                row.append(type(e).__name__)
+                        tab[(mc, tol, pert) + tuple(row)] += 1
+    print("max_cycle, tol, x0 noise | master | tree | C | count")
+    for k in sorted(tab):
+        print(k, tab[k])
+
+
+if __name__ == "__main__":
+    main()

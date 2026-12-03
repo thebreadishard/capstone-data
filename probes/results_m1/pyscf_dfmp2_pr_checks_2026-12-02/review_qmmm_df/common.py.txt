@@ -1,0 +1,37 @@
+import numpy
+from pyscf import gto, scf, dft, lib
+from pyscf.qmmm import itrf
+
+ATOM = '''O 0.00000000 0.00000000 -0.11081188
+H -0.00000000 -0.84695236 0.59109389
+H -0.00000000 0.89830571 0.52404783'''
+COORDS = [(0.5, 0.6, 0.8)]
+CHARGES = [-0.5]
+
+
+def water(dz=0.0, charge=0, spin=0):
+    atom = ATOM.splitlines()
+    o = atom[0].split()
+    o[3] = repr(float(o[3]) + dz)
+    atom[0] = ' '.join(o)
+    return gto.M(atom='\n'.join(atom), basis='6-31g', verbose=0, charge=charge, spin=spin)
+
+
+def fd_g02(build, h=1e-3, **kw):
+    '''central difference of the energy along O z (Eh/bohr); build(mol) -> unconverged mf'''
+    es = []
+    for s in (+1, -1):
+        mf = build(water(s * h, **kw))
+        mf.conv_tol = 1e-11
+        mf.kernel()
+        assert mf.converged
+        es.append(mf.e_tot)
+    return (es[0] - es[1]) / (2 * h) * lib.param.BOHR
+
+
+def an_g02(build, **kw):
+    mf = build(water(**kw))
+    mf.conv_tol = 1e-11
+    mf.kernel()
+    g = mf.nuc_grad_method().kernel()
+    return mf, g

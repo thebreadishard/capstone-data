@@ -1,0 +1,114 @@
+"""Small-basis molecules scanned toward RHF instability: dipole CPHF (3 rhs, as polarizability does) and
+the MP2-gradient z-vector, at several tolerances.  One line per solve: key, residual, nmv, outcome."""
+import json
+import sys
+
+import numpy
+import pyscf
+from pyscf import gto, lib, mp, scf
+from pyscf.lib import logger
+from pyscf.scf import cphf
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg)
+logger.warn = lambda rec, msg, *args: WARNS.append(msg)
+ORIGINAL = lib.krylov
+LAST = {}
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    LAST.clear()
+    LAST.update(res=float("nan"), nmv=0, tol=kwargs.get("tol"))
+    try:
+        x = ORIGINAL(counted, b, *args, **kwargs)
+    finally:
+        LAST["nmv"] = count[0]
+    LAST["res"] = float(numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1).max())
+    return x
+
+
+cphf.lib.krylov = measured
+
+
+def geoms():
+    for r in (0.74, 1.5, 2.5):
+        yield f"h2 r={r}", f"H 0 0 0; H 0 0 {r}"
+    for f in (1.0, 1.02, 1.05, 1.1, 1.2, 1.5):
+        yield f"h4rect f={f}", f"H 0 0 0; H 1.0 0 0; H 0 {f} 0; H 1.0 {f} 0"
+    for r in (1.1, 1.3, 1.5, 1.7, 1.9, 2.2):
+        yield f"n2 r={r}", f"N 0 0 0; N 0 0 {r}"
+    for r in (1.6, 2.5, 3.5):
+        yield f"lih r={r}", f"Li 0 0 0; H 0 0 {r}"
+    for r in (0.96, 1.4, 1.8, 2.2):
+        yield f"water r={r}", f"O 0 0 0; H 0 {r * .79} {r * .61}; H 0 {-r * .79} {r * .61}"
+    for ang in (0, 60, 80, 85, 88, 89.5):
+        c, s = numpy.cos(numpy.radians(ang)), numpy.sin(numpy.radians(ang))
+        yield f"ethylene twist={ang}", (f"C 0 0 .67; C 0 0 -.67; H .92 0 1.24; H -.92 0 1.24; "
+                                        f"H {.92 * c} {.92 * s} -1.24; H {-.92 * c} {-.92 * s} -1.24")
+    for r in (1.0, 1.4, 1.8):
+        pts = [(r * numpy.cos(k * numpy.pi / 3), r * numpy.sin(k * numpy.pi / 3)) for k in range(6)]
+        yield f"h6ring r={r}", "; ".join(f"H {x} {y} 0" for x, y in pts)
+    for r in (1.2, 1.6, 2.0):
+        yield f"c2 r={r}", f"C 0 0 0; C 0 0 {r}"
+    for r in (1.13, 1.6, 2.0):
+        yield f"co r={r}", f"C 0 0 0; O 0 0 {r}"
+    yield "beh2", "Be 0 0 0; H 0 0 1.33; H 0 0 -1.33"
+    yield "nh3", "N 0 0 .1; H 0 .94 -.27; H .81 -.47 -.27; H -.81 -.47 -.27"
+    yield "ch4", "C 0 0 0; H .63 .63 .63; H -.63 -.63 .63; H -.63 .63 -.63; H .63 -.63 -.63"
+    yield "ozone", "O 0 0 0; O 0 1.09 0.67; O 0 -1.09 0.67"
+
+
+def record(f, key, job):
+    WARNS.clear()
+    LAST.clear()
+    err = None
+    try:
+        job()
+    except Exception as e:  # noqa: BLE001
+        err = f"{type(e).__name__}: {str(e)[:50]}"
+    f.write(json.dumps(dict(key=key, err=err, nwarn=len(WARNS), **LAST)) + "\n")
+    f.flush()
+
+
+def main():
+    with open(sys.argv[1], "w") as f:
+        f.write(json.dumps(dict(pyscf=pyscf.__file__)) + "\n")
+        for basis in ("sto-3g", "3-21g", "6-31g"):
+            for name, atom in geoms():
+                mol = gto.M(atom=atom, basis=basis, verbose=0)
+                mf = scf.RHF(mol)
+                mf.conv_tol, mf.conv_tol_grad, mf.max_cycle = 1e-12, 1e-8, 300
+                mf.kernel()
+                if not mf.converged:
+                    continue
+                occ = mf.mo_occ > 0
+                orbv, orbo = mf.mo_coeff[:, ~occ], mf.mo_coeff[:, occ]
+                if orbv.shape[1] == 0:
+                    continue
+                with mol.with_common_orig((0, 0, 0)):
+                    dip = mol.intor_symmetric("int1e_r", comp=3)
+                h1 = lib.einsum("xpq,pa,qi->xai", dip, orbv, orbo)
+                vresp = mf.gen_response(hermi=1)
+                nvir, nocc = h1.shape[1:]
+
+                def vind(mo1):
+                    dm1 = lib.einsum("xai,pa,qi->xpq", mo1.reshape(-1, nvir, nocc) * 2, orbv, orbo)
+                    v1 = vresp(dm1 + dm1.transpose(0, 2, 1))
+                    return lib.einsum("xpq,pa,qi->xai", v1, orbv, orbo).ravel()
+
+                for tol in (1e-9, 1e-10, 1e-12):
+                    for mc in (20, 50):
+                        record(f, f"{basis}|{name}|dip3|tol{tol:g}|mc{mc}",
+                               lambda: cphf.solve(vind, mf.mo_energy, mf.mo_occ, h1, max_cycle=mc, tol=tol))
+                record(f, f"{basis}|{name}|mp2grad|tol1e-09|mc30", lambda: mp.MP2(mf).run().nuc_grad_method().kernel())
+    print("done")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,61 @@
+"""Step 3, periodic: the synthetic problems of pyscf/pbc/scf/test/test_cphf.py through pyscf/pbc/scf/cphf.py,
+residual of the lib.krylov call measured from outside.
+
+usage: pbc.py <commit tree>   (PYTHONPATH = the tree whose code is judged)
+"""
+import os
+import sys
+import warnings
+
+import numpy as np
+import pyscf
+from pyscf import lib
+from pyscf.pbc.scf import cphf
+
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.join(sys.argv[1], "pyscf/pbc/scf/test"))
+import test_cphf as T  # noqa: E402
+
+ORIGINAL = lib.krylov
+CALLS = []
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += np.atleast_2d(x).shape[0]
+        return aop(x)
+
+    x = ORIGINAL(counted, b, *args, **kwargs)
+    used = count[0]
+    r = np.atleast_2d(np.asarray(aop(x)).reshape(np.shape(x)) + x - b)
+    CALLS.append((np.atleast_2d(b).shape, b.dtype, kwargs.get("tol"), kwargs.get("lindep", "default 1e-13"), used,
+                  float(np.linalg.norm(r, axis=1).max())))
+    return x
+
+
+def main():
+    print("pyscf code:", os.path.dirname(pyscf.__file__))
+    case = T.KnownValues("test_field_independent")
+    case.setUp()
+    lib.krylov = measured
+    for tol in (1e-12, 1e-9):
+        for complex_ in (False, True):
+            for with_s1 in (False, True):
+                shapes = [(2, 4, 2), (2, 3, 1)] if with_s1 else [(2, 2, 2), (2, 2, 1)]
+                matrix, unpack, response, h1 = case.make_response(shapes, complex_)
+                CALLS.clear()
+                if with_s1:
+                    cphf.solve(response, case.energy, case.occ, unpack(h1.copy()), unpack(.03 * h1[::-1].copy()), tol=tol, verbose=0)
+                else:
+                    cphf.solve(response, case.energy, case.occ, unpack(h1.copy()), tol=tol, verbose=0)
+                for shape, dtype, t, lindep, used, res in CALLS:
+                    print("  %s %s rhs %s tol %.0e lindep %s: %d applications, residual %.3e  %s" % (
+                        "solve_withs1" if with_s1 else "solve_nos1 ", dtype, shape, t, lindep, used, res,
+                        "ok" if res <= t else "ABOVE TOL (%.0f x)" % (res / t)))
+    lib.krylov = ORIGINAL
+
+
+if __name__ == "__main__":
+    main()

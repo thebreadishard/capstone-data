@@ -1,0 +1,12 @@
+"""Largest change of the MP2 gradient between master and the commit, per case."""
+import os
+import sys
+
+import numpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for case in sys.argv[1:]:
+    m = numpy.load(os.path.join(HERE, "grad_%s_master.npy" % case))
+    c = numpy.load(os.path.join(HERE, "grad_%s_commit.npy" % case))
+    print("%s: max |g_commit - g_master| = %.3e Eh/bohr; max |g| %.3e; sum of forces master %.1e commit %.1e" % (
+        case, abs(c - m).max(), abs(m).max(), abs(m.sum(0)).max(), abs(c.sum(0)).max()))

@@ -1,0 +1,44 @@
+import os
+import sys
+import numpy
+from pyscf import scf, dft, lib, df, sgx
+from pyscf.df import df_jk
+from pyscf.qmmm import itrf
+from common import water, fd_g02, an_g02, COORDS, CHARGES
+
+if os.environ.get('MASTER'):
+    del itrf.QMMMSCF.density_fit
+    del itrf.QMMMSCF.Hessian
+    print('*** master behaviour (new methods removed)')
+
+
+def q(mf):
+    return itrf.add_mm_charges(mf, COORDS, CHARGES)
+
+
+cases = {
+    'RHF q': lambda m: q(scf.RHF(m)),
+    'RHF q.df': lambda m: q(scf.RHF(m)).density_fit(),
+    'RHF df.q': lambda m: q(scf.RHF(m).density_fit()),
+    'RHF newton.q': lambda m: q(scf.RHF(m).newton()),
+    'RHF q.newton': lambda m: q(scf.RHF(m)).newton(),
+    'RHF newton.q.df': lambda m: q(scf.RHF(m).newton()).density_fit(),
+    'RHF q.newton.df': lambda m: q(scf.RHF(m)).newton().density_fit(),
+    'RHF q.df.newton': lambda m: q(scf.RHF(m)).density_fit().newton(),
+    'RHF df.newton.q': lambda m: q(scf.RHF(m).density_fit().newton()),
+    'RHF newton.df.q': lambda m: q(scf.RHF(m).newton().density_fit()),
+    'RHF plain newton.df': lambda m: scf.RHF(m).newton().density_fit(),
+    'RHF plain sgx': lambda m: sgx.sgx_fit(scf.RHF(m)),
+    'RHF q(sgx)': lambda m: q(sgx.sgx_fit(scf.RHF(m))),
+    'RHF sgx(q)': lambda m: sgx.sgx_fit(q(scf.RHF(m))),
+    'RHF q.as_scanner.df': lambda m: q(scf.RHF(m)).as_scanner().density_fit(),
+}
+for name, build in cases.items():
+    try:
+        mf, g = an_g02(build)
+        fd = fd_g02(build)
+        print(f'{name:22s} {mf.__class__.__name__:26s} e={mf.e_tot:.9f} grad={mf.nuc_grad_method().__class__.__name__:16s}'
+              f' g02={g[0,2]:+.7f} fd={fd:+.7f} d={g[0,2]-fd:+.2e}')
+    except Exception as ex:
+        print(f'{name:22s} EXC {type(ex).__name__}: {str(ex)[:150]}')
+    sys.stdout.flush()

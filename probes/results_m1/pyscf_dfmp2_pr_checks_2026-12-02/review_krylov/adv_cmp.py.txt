@@ -1,0 +1,59 @@
+"""Compare two adv.py outputs: master vs changed."""
+import collections
+import json
+import math
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        lines = [json.loads(x) for x in f]
+    print(lines[0])
+    return {d["key"]: d for d in lines[1:]}
+
+
+def main():
+    m, c = load(sys.argv[1]), load(sys.argv[2])
+    stats = collections.Counter()
+    worse = []
+    for k, dm in m.items():
+        dc = c[k]
+        tol = dm["tol"]
+        stats["cases"] += 1
+        for name, d in (("master", dm), ("changed", dc)):
+            if d["err"]:
+                stats[name + " raises"] += 1
+            elif d["res"] > tol:
+                stats[name + " res>tol"] += 1
+            if d["nwarn"]:
+                stats[name + " warns"] += 1
+        if dc["err"] and not dm["err"]:
+            worse.append(("RAISE-NEW", k, dm, dc))
+        elif dm["err"] and not dc["err"]:
+            stats["raise fixed"] += 1
+        elif not dc["err"]:
+            if dc["res"] > tol and (dm["res"] <= tol or dc["res"] > 3 * dm["res"]):
+                worse.append(("RES-WORSE", k, dm, dc))
+            elif dc["dx"] > 10 * max(dm["dx"], 1e-13 * max(dm["refnorm"], 1)) and dc["dx"] > tol * max(1, dm["refnorm"]):
+                worse.append(("DX-WORSE", k, dm, dc))
+            if dc["nwarn"] and not dm["nwarn"]:
+                worse.append(("WARN-NEW", k, dm, dc))
+            if dc["nmv"] > 2 * dm["nmv"] + 10:
+                stats["changed >2x matvecs"] += 1
+            if dc["nmv"] < dm["nmv"]:
+                stats["changed fewer matvecs"] += 1
+            if not math.isnan(dm["res"]) and dc["res"] < dm["res"] / 3:
+                stats["changed res 3x better"] += 1
+    for k, v in sorted(stats.items()):
+        print(f"{k}: {v}")
+    print("worse:", len(worse))
+    kinds = collections.Counter(w[0] for w in worse)
+    print(kinds)
+    for tag, k, dm, dc in worse[: int(sys.argv[3]) if len(sys.argv) > 3 else 60]:
+        print(tag, k)
+        print("   master : res %.2e dx %.2e nmv %d warn %d err %s" % (dm["res"], dm["dx"], dm["nmv"], dm["nwarn"], dm["err"]))
+        print("   changed: res %.2e dx %.2e nmv %d warn %d err %s" % (dc["res"], dc["dx"], dc["nmv"], dc["nwarn"], dc["err"]))
+
+
+if __name__ == "__main__":
+    main()

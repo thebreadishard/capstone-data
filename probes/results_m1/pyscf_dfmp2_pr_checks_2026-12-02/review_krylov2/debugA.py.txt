@@ -1,0 +1,58 @@
+"""Why does variant A (absolute first-direction test) end above tol on a 3-rhs molecule case where the tree does not?"""
+import json
+import sys
+
+import numpy
+
+import variants
+from pyscf import gto, lib, scf
+from pyscf.scf import cphf
+
+
+def main():
+    rows = [json.loads(x) for x in open("scan2.jsonl")]
+    by = {r["key"]: r for r in rows}
+    picks = [k[:-2] for k, r in by.items() if k.endswith("|mc20|A") and "dip3" in k and "tol1e-09" in k
+             and r["res"] > 1e-9 and by[k[:-1] + "tree"]["res"] <= 1e-9]
+    print(len(picks), picks[:20])
+    for k in picks[:20]:
+        print(k, "A res %.2e nmv %d | tree res %.2e nmv %d | master %.2e nmv %d" % (
+            by[k + "|A"]["res"], by[k + "|A"]["nmv"], by[k + "|tree"]["res"], by[k + "|tree"]["nmv"],
+            by[k + "|master"]["res"], by[k + "|master"]["nmv"]))
+    if len(sys.argv) < 2:
+        return
+    atom = sys.argv[1]
+    mol = gto.M(atom=atom, basis=sys.argv[2], verbose=0)
+    mf = scf.RHF(mol)
+    mf.conv_tol, mf.conv_tol_grad, mf.max_cycle = 1e-12, 1e-8, 300
+    mf.kernel()
+    occ = mf.mo_occ > 0
+    orbv, orbo = mf.mo_coeff[:, ~occ], mf.mo_coeff[:, occ]
+    with mol.with_common_orig((0, 0, 0)):
+        dip = mol.intor_symmetric("int1e_r", comp=3)
+    h1 = lib.einsum("xpq,pa,qi->xai", dip, orbv, orbo)
+    vresp = mf.gen_response(hermi=1)
+    nvir, nocc = h1.shape[1:]
+
+    def vind(mo1):
+        dm1 = lib.einsum("xai,pa,qi->xpq", mo1.reshape(-1, nvir, nocc) * 2, orbv, orbo)
+        v1 = vresp(dm1 + dm1.transpose(0, 2, 1))
+        return lib.einsum("xpq,pa,qi->xai", v1, orbv, orbo).ravel()
+
+    for name in ("A", "tree"):
+        k = variants.variant(name)
+        print("=====", name)
+
+        def wrapped(aop, b, *args, **kwargs):
+            kwargs["verbose"] = 5
+            x = k(aop, b, *args, **kwargs)
+            print("rhs norms", numpy.linalg.norm(b, axis=1))
+            print("final residuals per root", numpy.linalg.norm(aop(x) + x - b, axis=1))
+            return x
+
+        cphf.lib.krylov = wrapped
+        cphf.solve(vind, mf.mo_energy, mf.mo_occ, h1, max_cycle=20, tol=1e-9)
+
+
+if __name__ == "__main__":
+    main()

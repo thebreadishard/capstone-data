@@ -1,0 +1,26 @@
+"""A script of an earlier review with a krylov variant of trees.py installed: run_variant.py <variant> <script> args..."""
+import runpy
+import sys
+
+import trees
+
+trees.REPL["noraise"] = [("        if subspace_exhausted:\n            raise RuntimeError(\"Krylov solver failed to converge.\")",
+                          "        if subspace_exhausted:\n            pass")]
+# the restart without _scale: the residual is not scaled, lindep is scaled instead
+trees.REPL["lindepscale"] = [
+    ("        dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,\n"
+     "                    dot=dot, lindep=lindep, callback=callback, hermi=hermi,\n"
+     "                    max_memory=max_memory, verbose=verbose,\n"
+     "                    restart=restart-1, _scale=_scale*r_norm)\n"
+     "        x = x + dx * r_norm\n",
+     "        dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle,\n"
+     "                    dot=dot, lindep=lindep*r_norm**2, callback=callback, hermi=hermi,\n"
+     "                    max_memory=max_memory, verbose=verbose,\n"
+     "                    restart=restart-1)\n"
+     "        x = x + dx\n")]
+trees.REPL["restart2_noraise"] = trees.REPL["restart2"] + trees.REPL["noraise"]
+
+trees.install(sys.argv[1])
+sys.path.insert(1, sys.path[0] + "/../review_krylov")
+sys.argv = sys.argv[2:]
+runpy.run_path(sys.argv[0], run_name="__main__")

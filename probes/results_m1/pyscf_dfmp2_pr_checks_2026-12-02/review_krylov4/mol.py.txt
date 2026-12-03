@@ -1,0 +1,95 @@
+"""Step 3: conventional RHF MP2 gradient of one molecule; every top-level lib.krylov call of cphf measured from outside
+(residual |aop(x)+x-b|, operator applications), warnings counted, gradient saved for the comparison of the two trees.
+
+usage: mol.py <case> <label>   (PYTHONPATH = the tree; writes grad_<case>_<label>.npy beside this script)
+"""
+import os
+import sys
+import time
+
+import numpy
+import pyscf
+from pyscf import gto, lib, mp, scf
+from pyscf.lib import logger
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NAPHTHALENE = """
+C  0.0000  0.7170 0; C  0.0000 -0.7170 0
+C  1.2440  1.4022 0; C  2.4326  0.7083 0; C  2.4326 -0.7083 0; C  1.2440 -1.4022 0
+C -1.2440  1.4022 0; C -2.4326  0.7083 0; C -2.4326 -0.7083 0; C -1.2440 -1.4022 0
+H  1.2420  2.4895 0; H  3.3774  1.2453 0; H  3.3774 -1.2453 0; H  1.2420 -2.4895 0
+H -1.2420  2.4895 0; H -3.3774  1.2453 0; H -3.3774 -1.2453 0; H -1.2420 -2.4895 0
+"""
+BENZENE = """
+C 1.3915 0 0; C 0.69575 1.20507 0; C -0.69575 1.20507 0; C -1.3915 0 0; C -0.69575 -1.20507 0; C 0.69575 -1.20507 0
+H 2.4715 0 0; H 1.23575 2.14038 0; H -1.23575 2.14038 0; H -2.4715 0 0; H -1.23575 -2.14038 0; H 1.23575 -2.14038 0
+"""
+CASES = {
+    "naph_631gs": (NAPHTHALENE, "6-31g*"),
+    "naph_dz": (NAPHTHALENE, "cc-pvdz"),
+    "benz_tz": (BENZENE, "cc-pvtz"),
+    "benz_dz": (BENZENE, "cc-pvdz"),
+    "benz_augdz": (BENZENE, "aug-cc-pvdz"),
+}
+ORIGINAL = lib.krylov
+CALLS = []
+WARNS = []
+_warn = logger.Logger.warn
+
+
+def warn(self, msg, *args):
+    text = msg % args if args else msg
+    WARNS.append(text)
+    return _warn(self, msg, *args)
+
+
+logger.Logger.warn = warn
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    t0 = time.time()
+    x = ORIGINAL(counted, b, *args, **kwargs)
+    used = count[0]
+    residual = numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1).max()
+    CALLS.append((numpy.atleast_2d(b).shape, kwargs.get("tol"), kwargs.get("max_cycle"), kwargs.get("lindep"), used,
+                  float(residual), float(numpy.linalg.norm(b)), time.time() - t0))
+    return x
+
+
+def main():
+    case, label = sys.argv[1], sys.argv[2]
+    atom, basis = CASES[case]
+    print("pyscf", pyscf.__version__, os.path.dirname(pyscf.__file__), "threads", lib.num_threads(), flush=True)
+    t0 = time.time()
+    mol = gto.M(atom=atom, basis=basis, verbose=0)
+    mf = scf.RHF(mol)
+    mf.conv_tol, mf.conv_tol_grad = 1e-12, 1e-8
+    mf.kernel()
+    print("%s %s: %d basis functions, %d occupied, SCF converged %s E=%.10f [%.0f s]" % (
+        case, label, mol.nao, mol.nelectron // 2, mf.converged, mf.e_tot, time.time() - t0), flush=True)
+    pt = mp.MP2(mf).run()
+    print("  MP2 e_corr %.10f [%.0f s]" % (pt.e_corr, time.time() - t0), flush=True)
+    lib.krylov = measured
+    try:
+        g = pt.nuc_grad_method()
+        g.verbose = 3
+        grad = g.kernel()
+    finally:
+        lib.krylov = ORIGINAL
+    for shape, tol, mc, lindep, used, residual, bnorm, dt in CALLS:
+        verdict = "ok" if residual <= tol else "ABOVE TOL (%.1f x)" % (residual / tol)
+        print("  krylov: rhs %s |b| %.3e tol %.0e max_cycle %s lindep %s: %d applications, residual %.3e %s [%.0f s]" % (
+            shape, bnorm, tol, mc, lindep, used, residual, verdict, dt))
+    print("  warnings: %d %s" % (len(WARNS), [w[:150] for w in WARNS]))
+    numpy.save(os.path.join(HERE, "grad_%s_%s.npy" % (case, label)), grad)
+    print("  max |gradient| %.6f, total %.0f s" % (abs(grad).max(), time.time() - t0), flush=True)
+
+
+if __name__ == "__main__":
+    main()

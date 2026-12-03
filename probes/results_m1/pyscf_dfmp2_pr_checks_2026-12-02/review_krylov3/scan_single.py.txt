@@ -1,0 +1,106 @@
+"""Single right-hand side (dipole x and z) on scan.py's molecules through cphf.solve: per case the residual/tol and
+operator applications of master, the tree, and the tree with restart 2 and 3.  Prints where a restart made the
+residual larger, and the lowest eigenvalue of the RHF stability matrix proxy is not computed: the molecule names
+say how far the geometry is stretched."""
+import collections
+import json
+import sys
+
+import numpy
+
+import trees
+
+sys.path.insert(1, sys.path[0] + "/../review_krylov")
+from pyscf import gto, lib, scf  # noqa: E402
+from pyscf.lib import logger  # noqa: E402
+from pyscf.scf import cphf  # noqa: E402
+
+import scan  # noqa: E402
+
+logger.Logger.warn = lambda self, msg, *args: None
+logger.warn = lambda rec, msg, *args: None
+KS = {"master": trees.krylov("master"), "tree": trees.krylov("tree")}
+LABELS = (("master", "master", 1), ("tree r1", "tree", 1), ("tree r2", "tree", 2), ("tree r3", "tree", 3))
+STATE = {}
+LAST = {}
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    kwargs["restart"] = STATE["restart"]
+    x = KS[STATE["k"]](counted, b, *args, **kwargs)
+    LAST["nmv"] = count[0]
+    LAST["res"] = float(numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1).max())
+    return x
+
+
+lib.krylov = measured
+
+
+def main():
+    rows = []
+    for basis in ("sto-3g", "3-21g", "6-31g"):
+        for name, atom in scan.geoms():
+            mol = gto.M(atom=atom, basis=basis, verbose=0)
+            mf = scf.RHF(mol)
+            mf.conv_tol, mf.conv_tol_grad, mf.max_cycle = 1e-12, 1e-8, 300
+            mf.kernel()
+            if not mf.converged:
+                continue
+            occ = mf.mo_occ > 0
+            orbv, orbo = mf.mo_coeff[:, ~occ], mf.mo_coeff[:, occ]
+            if orbv.shape[1] == 0:
+                continue
+            with mol.with_common_orig((0, 0, 0)):
+                dip = mol.intor_symmetric("int1e_r", comp=3)
+            h1 = lib.einsum("xpq,pa,qi->xai", dip, orbv, orbo)
+            vresp = mf.gen_response(hermi=1)
+            nvir, nocc = h1.shape[1:]
+
+            def vind(mo1, nvir=nvir, nocc=nocc, orbv=orbv, orbo=orbo, vresp=vresp):
+                dm1 = lib.einsum("xai,pa,qi->xpq", mo1.reshape(-1, nvir, nocc) * 2, orbv, orbo)
+                v1 = vresp(dm1 + dm1.transpose(0, 2, 1))
+                return lib.einsum("xpq,pa,qi->xai", v1, orbv, orbo).ravel()
+
+            for comp in (0, 2):
+                if abs(h1[comp]).max() < 1e-8:
+                    continue
+                for tol in (1e-9, 1e-10, 1e-12):
+                    row = dict(key=f"{basis}|{name}|{comp}|tol{tol:g}", tol=tol, n=nvir * nocc)
+                    for label, k, restart in LABELS:
+                        STATE.update(k=k, restart=restart)
+                        try:
+                            cphf.solve(vind, mf.mo_energy, mf.mo_occ, h1[comp], tol=tol)
+                            row[label] = (LAST["res"] / tol, LAST["nmv"])
+                        except RuntimeError:
+                            row[label] = (float("inf"), LAST.get("nmv", 0))
+                    rows.append(row)
+    with open(sys.argv[1], "w") as f:
+        for row in rows:
+            f.write(json.dumps(row) + "\n")
+    for tol in (1e-9, 1e-10, 1e-12):
+        sel = [r for r in rows if r["tol"] == tol]
+        print("tol %g: %d solves" % (tol, len(sel)))
+        for label, _, _ in LABELS:
+            vals = sorted(r[label][0] for r in sel)
+            above = [v for v in vals if v > 1]
+            print("   %-8s above tol %3d (of these: <=2 tol %d, 2-10 tol %d, >10 tol %d) worst %.1f raised %d matvecs %d" % (
+                label, len(above), sum(v <= 2 for v in above), sum(2 < v <= 10 for v in above),
+                sum(10 < v < float("inf") for v in above), max(v for v in vals if v < float("inf")),
+                sum(v == float("inf") for v in vals), sum(r[label][1] for r in sel)))
+        worse = collections.Counter()
+        for r in sel:
+            for a, b in (("master", "tree r1"), ("tree r1", "tree r2"), ("tree r2", "tree r3")):
+                if r[b][0] > 1 and r[b][0] > 1.5 * r[a][0]:
+                    worse[(a, b)] += 1
+                    print("   WORSE %s -> %s: %s n=%d res/tol %.2f -> %.2f" % (a, b, r["key"], r["n"], r[a][0], r[b][0]))
+        print("   ", dict(worse))
+
+
+if __name__ == "__main__":
+    main()

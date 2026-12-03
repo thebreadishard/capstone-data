@@ -1,0 +1,26 @@
+"""What the list's largest molecules add to the Snellius request when they run on fat nodes (weight 1.5) instead of thin (1.0).
+
+Reads the list the application is priced from (pyscf_speed/ideal_list.tsv: core-hours per molecule, molecules still to make) and,
+for several function-count thresholds above which a job is taken not to fit 28 GiB, prints how many molecules, their core-hours
+and the extra SBU at weight 1.5. The memory model is ours and rough: 11.4 GB measured at 193 functions, scaled with the fourth power.
+"""
+import csv
+import sys
+from pathlib import Path
+
+LIST = Path(sys.argv[1])
+TO_MAKE = {"pending", "not in corpus", "done"}
+with LIST.open(encoding="utf-8", newline="") as handle:
+    rows = [r for r in csv.DictReader(handle, delimiter="\t") if r["state"] != "have or making"]
+total = sum(float(r["core_hours"]) for r in rows)
+print(f"molecules to make: {len(rows)}, core-hours {total:,.0f}")
+largest = sorted(rows, key=lambda r: int(r["ccpvdz_functions"]), reverse=True)
+print("the 16 largest:", ", ".join(f"{r['name']} ({r['ccpvdz_functions']}, {float(r['core_hours']):,.0f} h)" for r in largest[:16]))
+for threshold in (230, 246, 260, 274, 300):
+    big = [r for r in rows if int(r["ccpvdz_functions"]) >= threshold]
+    hours = sum(float(r["core_hours"]) for r in big)
+    gb = 11.4 * (threshold / 193) ** 4
+    print(f">= {threshold} functions (model {gb:.0f} GB): {len(big)} molecules, {hours:,.0f} core-hours "
+          f"({hours / total:.0%} of all), extra at weight 1.5: {0.5 * hours:,.0f} SBU")
+top16 = sum(float(r["core_hours"]) for r in largest[:16])
+print(f"the 16 largest: {top16:,.0f} core-hours ({top16 / total:.0%}), extra at 1.5: {0.5 * top16:,.0f} SBU")

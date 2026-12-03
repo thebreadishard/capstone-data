@@ -1,0 +1,27 @@
+import numpy as np
+import pyscf
+from pyscf.dft import rks
+from pyscf.qmmm.pbc import itrf as pitrf
+from pyscf.qmmm import itrf
+
+mol = pyscf.M(atom='''O 0 0 0.1174; H -0.757 0 -0.4696; H 0.757 0 -0.4696''', basis='3-21g', verbose=0)
+
+
+def q(mf):
+    return pitrf.add_mm_charges(mf, [[1, 2, -1], [3, 4, 5]], np.eye(3) * 15, [-5, 5], [0.8, 1.2],
+                                rcut_ewald=8, rcut_hcore=6)
+
+
+print('pbc QMMMSCF subclass of molecular QMMMSCF:', issubclass(pitrf.QMMMSCF, itrf.QMMMSCF),
+      ' has own density_fit:', 'density_fit' in vars(pitrf.QMMMSCF), ' own Hessian:', 'Hessian' in vars(pitrf.QMMMSCF))
+a = q(rks.RKS(mol, xc='pbe').density_fit(auxbasis='cc-pvdz-jkfit'))
+b = q(rks.RKS(mol, xc='pbe')).density_fit(auxbasis='cc-pvdz-jkfit')
+for name, mf in [('df.q', a), ('q.df', b)]:
+    mf.kernel()
+    gobj = mf.nuc_grad_method()
+    g = gobj.kernel()
+    try:
+        h = type(mf.Hessian()).__module__
+    except Exception as ex:
+        h = type(ex).__name__
+    print(name, mf.__class__.__name__, 'e', mf.e_tot, 'grad', type(gobj).__name__, 'g[0]', g[0], 'Hessian ->', h)

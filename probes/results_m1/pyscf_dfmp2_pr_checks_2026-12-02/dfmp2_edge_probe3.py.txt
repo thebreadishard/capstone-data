@@ -1,0 +1,29 @@
+"""Third round: N2's finite-difference error by step, and a basis from which linear dependencies were removed."""
+from pyscf import scf
+
+import dfmp2_edge_probe as probe
+
+
+def report(name, build, coords, steps=(1e-3,)):
+    mol, pt = build(coords)
+    pt.run()
+    analytic = pt.nuc_grad_method().kernel()
+    for step in steps:
+        probe.STEP = step
+        reference = probe.numeric(build, coords)
+        print(f"{name} step {step:g}: max|analytic - numeric| = {abs(analytic - reference).max():.2e}"
+              f"  (nao {mol.nao}, nmo {pt.mo_coeff.shape[1]})", flush=True)
+
+
+
+
+for threshold in ():
+    def drop(mf, threshold=threshold):
+        return scf.addons.remove_linear_dep_(mf, threshold=threshold, lindep=threshold)
+
+    build = probe.builder(["O", "H", "H"], basis="augccpvtz", auxbasis="augccpvtz-jkfit", wrap=drop)
+    mol, pt = build(probe.WATER)
+    print(f"threshold {threshold:g}: converged {pt._scf.converged}, nao {mol.nao}, nmo {pt._scf.mo_coeff.shape[1]}", flush=True)
+    if pt._scf.converged and pt._scf.mo_coeff.shape[1] < mol.nao:
+        report(f"lindep {threshold:g}", build, probe.WATER)
+        break

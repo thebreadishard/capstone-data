@@ -1,0 +1,40 @@
+"""Does the analytic Hessian of an SCF object with point charges contain the charges? Three columns against
+central differences of the (correct) QM/MM gradient, with and without density fitting, and the same without charges."""
+import numpy
+import pyscf
+from pyscf import gto, qmmm, scf
+
+COORDS = numpy.array([[0.0, 0.0, 0.0], [0.1, -0.8, 0.55], [0.0, 0.7, 0.6]])
+CHARGE_AT, CHARGE = [(0.5, 0.6, 0.1)], [-0.1]
+STEP = 1e-3
+BOHR = pyscf.lib.param.BOHR
+
+
+def build(coords, fitted, charged):
+    mol = gto.M(atom=list(zip("OHH", coords)), basis="6-31g", verbose=0)
+    mf = scf.RHF(mol)
+    if fitted:
+        mf = mf.density_fit()
+    if charged:
+        mf = qmmm.add_mm_charges(mf, CHARGE_AT, CHARGE, unit="Angstrom")
+    mf.conv_tol, mf.conv_tol_grad = 1e-12, 1e-9
+    mf.kernel()
+    return mf
+
+
+print("pyscf", pyscf.__version__)
+for fitted in (False, True):
+    for charged in (False, True):
+        mf = build(COORDS, fitted, charged)
+        hess_method = mf.Hessian()
+        hess = hess_method.kernel()
+        worst = 0.0
+        for atom, axis in ((0, 0), (1, 2), (2, 1)):
+            plus, minus = COORDS.copy(), COORDS.copy()
+            plus[atom, axis] += STEP
+            minus[atom, axis] -= STEP
+            column = (build(plus, fitted, charged).nuc_grad_method().kernel()
+                      - build(minus, fitted, charged).nuc_grad_method().kernel()) / (2 * STEP) * BOHR
+            worst = max(worst, abs(hess[atom, :, axis, :] - column).max())
+        print(f"density_fit {fitted}, charges {charged}: {type(mf).__name__}, Hessian {type(hess_method).__module__}."
+              f"{type(hess_method).__name__}, max|analytic - numeric| over 3 columns {worst:.1e} Eh/bohr^2", flush=True)

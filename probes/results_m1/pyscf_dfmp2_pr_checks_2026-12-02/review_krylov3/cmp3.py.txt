@@ -1,0 +1,72 @@
+"""Transitions master -> changed over adv.py records, with residual-worse and error-type detail."""
+import collections
+import json
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        return {d["key"]: d for d in [json.loads(x) for x in f][1:]}
+
+
+def cls(d):
+    if d["err"]:
+        return d["err"].split(":")[0]
+    return "ok" if d["res"] <= d["tol"] else "res>tol"
+
+
+def main():
+    m, c = load(sys.argv[1]), load(sys.argv[2])
+    tab = collections.Counter()
+    nmv = [0, 0]
+    worse = collections.Counter()
+    worse_ex = []
+    okbad = []
+    v2r = []
+    for k, dm in m.items():
+        dc = c[k]
+        tab[(cls(dm), cls(dc))] += 1
+        nmv[0] += dm["nmv"]
+        nmv[1] += dc["nmv"]
+        if cls(dm) == "ok" and cls(dc) != "ok":
+            okbad.append((k, dm["res"], dc["res"], dc["err"]))
+        if not dm["err"] and not dc["err"] and dc["res"] > dc["tol"]:
+            ratio = dc["res"] / max(dm["res"], 1e-300)
+            if ratio > 3:
+                parts = k.split("|")
+                worse[(parts[1], parts[5], "ratio>10" if ratio > 10 else "3-10x")] += 1
+                worse_ex.append((ratio, k, dm["res"], dc["res"], dm["dx"], dc["dx"], dm["nmv"], dc["nmv"]))
+        if cls(dm) == "ValueError" and dc["err"]:
+            v2r.append(k)
+    for key in sorted(tab):
+        print("%-14s -> %-14s %d" % (*key, tab[key]))
+    print("ok master", sum(v for (a, b), v in tab.items() if a == "ok"), "ok changed",
+          sum(v for (a, b), v in tab.items() if b == "ok"))
+    print("matvecs", nmv)
+    print("master ok -> changed not ok:", len(okbad))
+    for row in okbad:
+        print("   %s master %.3e changed %.3e %s" % row)
+    print("both finite, changed above tol and >3x master's residual:", len(worse_ex))
+    for key in sorted(worse):
+        print("   ", key, worse[key])
+    worse_ex.sort(reverse=True)
+    for row in worse_ex[:12]:
+        print("   x%.0f %s res %.2e -> %.2e dx %.2e -> %.2e nmv %d -> %d" % row)
+    # is dx (error against the direct solve) also worse there?
+    dxw = sum(1 for r in worse_ex if r[5] > 1.5 * r[4])
+    print("   of these, dx (error vs direct solve) worse by >1.5x:", dxw)
+    print("ValueError on master, raising in changed:", len(v2r))
+    kinds = collections.Counter(tuple(k.split("|")[i] for i in (0, 1, 2, 5, 6)) for k in v2r)
+    for key in sorted(kinds):
+        print("   ", key, kinds[key])
+    if len(sys.argv) > 3:
+        o = load(sys.argv[3])
+        diff = [k for k in c if cls(c[k]) != cls(o[k]) or (not c[k]["err"] and abs(c[k]["res"] - o[k]["res"]) >
+                                                           1e-3 * max(c[k]["res"], 1e-300))]
+        print("records differing between", sys.argv[2], "and", sys.argv[3], ":", len(diff))
+        for k in diff[:10]:
+            print("   ", k, c[k]["res"], o[k]["res"], c[k]["err"], o[k]["err"])
+
+
+if __name__ == "__main__":
+    main()

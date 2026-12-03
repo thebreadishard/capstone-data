@@ -1,0 +1,37 @@
+"""Tables: per tol and n, outcome classes in both trees."""
+import collections
+import json
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        return {d["key"]: d for d in [json.loads(x) for x in f][1:]}
+
+
+def cls(d):
+    if d["err"]:
+        return d["err"].split(":")[0] + ("/" + d["err"].split(":")[1].strip()[:22] if True else "")
+    if d["res"] > d["tol"]:
+        return "res>tol"
+    return "ok"
+
+
+def main():
+    m, c = load(sys.argv[1]), load(sys.argv[2])
+    tab = collections.Counter()
+    for k, dm in m.items():
+        parts = k.split("|")
+        tab[(parts[5], parts[3], cls(dm), cls(c[k]))] += 1
+    for key in sorted(tab):
+        print("%-9s %-5s master=%-38s changed=%-38s %d" % (*key, tab[key]))
+    print()
+    # at realistic tolerances: every case where changed is not ok and master was ok or merely res>tol
+    for k, dm in m.items():
+        dc = c[k]
+        if dm["tol"] >= 1e-10 and dc["err"] and not dm["err"]:
+            print(k, "| master res %.1e nmv %d | changed %s nmv %d" % (dm["res"], dm["nmv"], dc["err"][:40], dc["nmv"]))
+
+
+if __name__ == "__main__":
+    main()

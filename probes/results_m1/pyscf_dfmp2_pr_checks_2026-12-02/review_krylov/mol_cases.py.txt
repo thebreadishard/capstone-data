@@ -1,0 +1,136 @@
+"""Real molecules: every top-level lib.krylov call of cphf/ucphf, residual, warnings, exceptions."""
+import sys
+import time
+
+import numpy
+import pyscf
+from pyscf import dft, gto, lib, mp, scf
+from pyscf.lib import logger
+from pyscf.scf import cphf, ucphf
+
+ORIGINAL = lib.krylov
+CALLS = []
+WARNS = []
+_warn = logger.Logger.warn
+
+
+def warn(self, msg, *args):
+    WARNS.append((msg % args if args else msg)[:60])
+
+
+logger.Logger.warn = warn
+logger.warn = warn
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    b2 = numpy.atleast_2d(b)
+    rec = [b2.shape, kwargs.get("tol"), kwargs.get("max_cycle"), 0, float("nan"), kwargs.get("lindep")]
+    CALLS.append(rec)
+    x = ORIGINAL(counted, b, *args, **kwargs)
+    rec[3] = count[0]
+    rec[4] = float(numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1).max())
+    return x
+
+
+def run(name, job):
+    CALLS.clear()
+    WARNS.clear()
+    cphf.lib.krylov = ucphf.lib.krylov = measured
+    t0 = time.time()
+    err = ""
+    try:
+        job()
+    except Exception as e:  # noqa: BLE001
+        err = f"RAISED {type(e).__name__}: {str(e)[:70]}"
+    finally:
+        cphf.lib.krylov = ucphf.lib.krylov = ORIGINAL
+    for shape, tol, mc, used, residual, lindep in CALLS:
+        verdict = "ok" if residual <= tol else ("ABOVE TOL" if residual == residual else "no result")
+        print(f"{name}: rhs{shape} tol {tol:.0e} mc {mc} lindep {lindep:.1e} nmv {used} res {residual:.2e} {verdict}")
+    print(f"{name}: warns {len(WARNS)} {sorted(set(WARNS))} {err} [{time.time() - t0:.0f}s]", flush=True)
+
+
+def conv(mf):
+    mf.conv_tol, mf.conv_tol_grad = 1e-12, 1e-8
+    mf.max_cycle = 200
+    mf.kernel()
+    if not mf.converged:
+        print("   (SCF not converged)")
+    return mf
+
+
+def pol(mf):
+    if isinstance(mf, scf.uhf.UHF):
+        from pyscf.prop.polarizability import uhf as p
+    else:
+        from pyscf.prop.polarizability import rhf as p
+    return p.Polarizability(mf).polarizability()
+
+
+def nmr(mf):
+    from pyscf.prop.nmr import rhf as p
+    return p.NMR(mf).kernel()
+
+
+def hess_tight(mf):
+    mf.conv_tol_cpscf = 1e-10
+    return mf.Hessian().kernel()
+
+
+WATER = "O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6"
+MOLS = {
+    "h2/sto3g": dict(atom="H 0 0 0; H 0 0 .74", basis="sto-3g"),
+    "lih/sto3g": dict(atom="Li 0 0 0; H 0 0 1.6", basis="sto-3g"),
+    "water/sto3g": dict(atom=WATER, basis="sto-3g"),
+    "water/631g": dict(atom=WATER, basis="6-31g"),
+    "water/augdz": dict(atom=WATER, basis="aug-cc-pvdz"),
+    "water-stretched/dz": dict(atom="O 0 0 0; H 0 -1.5 1.1; H 0 1.5 1.1", basis="cc-pvdz"),
+    "ozone/dz": dict(atom="O 0 0 0; O 0 1.09 0.67; O 0 -1.09 0.67", basis="cc-pvdz"),
+    "ethylene-twist85/631g": dict(
+        atom="C 0 0 .67; C 0 0 -.67; H .92 0 1.24; H -.92 0 1.24; H .0802 .9165 -1.24; H -.0802 -.9165 -1.24",
+        basis="6-31g"),
+    "n2-stretched/dz": dict(atom="N 0 0 0; N 0 0 1.6", basis="cc-pvdz"),
+    "c2/631g": dict(atom="C 0 0 0; C 0 0 1.25", basis="6-31g"),
+}
+OPEN = {
+    "water+/dz": dict(atom=WATER, basis="cc-pvdz", charge=1, spin=1),
+    "water+/sto3g": dict(atom=WATER, basis="sto-3g", charge=1, spin=1),
+    "o2-triplet/dz": dict(atom="O 0 0 0; O 0 0 1.21", basis="cc-pvdz", spin=2),
+    "ch2-triplet/augdz": dict(atom="C 0 0 0; H 0 .99 .59; H 0 -.99 .59", basis="aug-cc-pvdz", spin=2),
+    "benzyl-like allyl/631g": dict(
+        atom="C 0 0 0; C 1.22 0 .68; C -1.22 0 .68; H 0 0 -1.09; H 2.15 0 .13; H 1.27 0 1.77; H -2.15 0 .13; H -1.27 0 1.77",
+        basis="6-31g", spin=1),
+}
+
+
+def main():
+    which = sys.argv[1:]
+    print("pyscf", pyscf.__file__)
+    for name, kw in MOLS.items():
+        if which and not any(w in name for w in which):
+            continue
+        mol = gto.M(verbose=0, **kw)
+        run(f"{name} RHF pol", lambda: pol(conv(scf.RHF(mol))))
+        run(f"{name} RHF MP2grad", lambda: mp.MP2(conv(scf.RHF(mol))).run().nuc_grad_method().kernel())
+        run(f"{name} RHF nmr", lambda: nmr(conv(scf.RHF(mol))))
+        if mol.nao < 30:
+            run(f"{name} RHF hess cpscf1e-10", lambda: hess_tight(conv(scf.RHF(mol))))
+            run(f"{name} B3LYP hess cpscf1e-10", lambda: hess_tight(conv(dft.RKS(mol, xc="b3lyp"))))
+    for name, kw in OPEN.items():
+        if which and not any(w in name for w in which):
+            continue
+        mol = gto.M(verbose=0, **kw)
+        run(f"{name} UHF pol", lambda: pol(conv(scf.UHF(mol))))
+        run(f"{name} UHF MP2grad", lambda: mp.MP2(conv(scf.UHF(mol))).run().nuc_grad_method().kernel())
+        if mol.nao < 30:
+            run(f"{name} UHF hess cpscf1e-10", lambda: hess_tight(conv(scf.UHF(mol))))
+
+
+if __name__ == "__main__":
+    main()

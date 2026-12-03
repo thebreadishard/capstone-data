@@ -1,0 +1,39 @@
+"""Compare two scan.py outputs."""
+import collections
+import json
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        return {d["key"]: d for d in [json.loads(x) for x in f][1:]}
+
+
+def cls(d):
+    if d["err"]:
+        return "RAISE " + d["err"][:34]
+    if d["res"] != d["res"]:
+        return "nan"
+    return "ok" if d["res"] <= d["tol"] else "res>tol"
+
+
+def main():
+    m, c = load(sys.argv[1]), load(sys.argv[2])
+    tab = collections.Counter()
+    for k in m:
+        if k not in c:
+            continue
+        cm, cc = cls(m[k]), cls(c[k])
+        tab[(k.split("|")[2], k.split("|")[3], cm, cc)] += 1
+        if cc.startswith("RAISE") or (cc != "ok" and cm == "ok") or c[k]["nwarn"] > m[k]["nwarn"] \
+                or c[k]["nmv"] > 1.5 * m[k]["nmv"] + 5:
+            print("%-48s master %-8s res %.1e nmv %3d w%d | changed %-30s res %.1e nmv %3d w%d" % (
+                k, cm[:8], m[k].get("res", 0), m[k]["nmv"], m[k]["nwarn"], cc[:30], c[k].get("res", 0), c[k]["nmv"],
+                c[k]["nwarn"]))
+    print()
+    for key in sorted(tab):
+        print("%-8s %-9s master=%-30s changed=%-30s %d" % (*key, tab[key]))
+
+
+if __name__ == "__main__":
+    main()

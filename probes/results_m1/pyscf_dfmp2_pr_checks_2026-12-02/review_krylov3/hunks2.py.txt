@@ -1,0 +1,87 @@
+"""Cases that need hunk (b) or hunk (c): the sweep's LinAlgError cases of master under the tree with (c) reverted
+and with a counter in the guarded branch; candidate problems for a test of (b)."""
+import json
+import sys
+import warnings
+
+import numpy
+
+import hunks  # noqa: F401  defines the variants in trees.REPL and loads the modules
+import trees
+
+sys.path.insert(1, sys.path[0] + "/../review_krylov")
+import adv  # noqa: E402
+import pyscf.lib  # noqa: E402
+
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+MODS = hunks.MODS
+
+
+def sweep_cases():
+    with open(sys.path[0] + "/../review_krylov/adv_master.jsonl") as f:
+        rows = [json.loads(x) for x in f][1:]
+    keys = [r["key"] for r in rows if r["err"] and r["err"].startswith("LinAlgError")]
+    keys += ["rhf|illcond|near1e-7|n12|s0|tol1e-12|mc50", "rhf|illcond|near1e-7|n12|s0|tol1e-14|mc50",
+             "rhf|illcond|near1e-7|n60|s2|tol1e-12|mc50", "rhf|clustered|trans|n180|s0|tol1e-14|mc50",
+             "rhf|illcond|near1e-7|n12|s0|tol1e-09|mc50", "rhf|illcond|near1e-7|n12|s0|tol1e-10|mc50"]
+    for key in keys:
+        solver, opk, rk, n, seed, tol, mc = key.split("|")
+        yield solver, opk, rk, int(n[1:]), int(seed[1:]), float(tol[3:]), int(mc[2:])
+
+
+def main():
+    hits = MODS["count_c"].HITS
+    n_hit = n_raise = total = 0
+    shown = 0
+    for case in sweep_cases():
+        if case[0] != "rhf":
+            continue
+        total += 1
+        pyscf.lib.krylov = MODS["count_c"].krylov
+        hits.clear()
+        d = adv.run_case(*case)
+        nh = len(hits)
+        pyscf.lib.krylov = MODS["no_c"].krylov
+        d2 = adv.run_case(*case)
+        n_hit += nh > 0
+        n_raise += bool(d2["err"] and "LinAlgError" in d2["err"])
+        if nh and shown < 8:
+            shown += 1
+            print("%s: guard taken %d times, tree res %.2e (tol %g) err %s | without (c): %s" % (
+                d["key"], nh, d["res"], d["tol"], d["err"], d2["err"] or "res %.2e" % d2["res"]))
+    print("rhf cases tried %d: guarded branch taken in %d; LinAlgError without hunk (c) in %d" % (total, n_hit, n_raise))
+
+    print("--- candidates for a test of hunk (b): res/tol tree / no_b / master, cphf's lindep, default max_cycle")
+    for label, make in (
+            ("near-dependent 6 rhs (test_cphf's problem)", lambda rng, n: numpy.vstack(
+                [(base := rng.standard_normal((4, n))), rng.standard_normal((2, 4)).dot(base) + 1e-7 * rng.standard_normal((2, n))])),
+            ("3 independent rhs", lambda rng, n: rng.standard_normal((3, n))),
+            ("translation-like 9 rhs", lambda rng, n: adv.rhs("trans", n, None, rng))):
+        for n in (12, 40):
+            for tol in (1e-9, 1e-10, 1e-12):
+                need = both = 0
+                first = None
+                for seed in range(30):
+                    rng = numpy.random.default_rng(seed)
+                    a = rng.random((n, n)) * (1.2 / n)
+                    a = a + a.T
+                    b = make(rng, n)
+                    out = {}
+                    for name in ("tree", "no_b", "master"):
+                        try:
+                            x = MODS[name].krylov(lambda v: v.dot(a.T), b, tol=tol, lindep=max(tol**2, EPS), verbose=0)
+                            out[name] = numpy.linalg.norm(x.dot(a.T) + x - b, axis=1).max() / tol
+                        except Exception:  # noqa: BLE001
+                            out[name] = float("inf")
+                    if out["tree"] <= 1 and out["no_b"] > 1:
+                        need += 1
+                        if first is None:
+                            first = (seed, out["tree"], out["no_b"], out["master"])
+                    both += out["tree"] <= 1
+                print("  %-44s n=%d tol %g: tree within tol %d/30; (b) needed in %d; first %s" % (
+                    label, n, tol, both, need, first and "seed %d: %.3f / %.3g / %.3g" % first))
+
+
+if __name__ == "__main__":
+    main()

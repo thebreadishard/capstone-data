@@ -1,0 +1,41 @@
+"""What the tree's raising cases would have returned (the sweep with the final raise switched off).
+
+noraise_tab.py master.jsonl tree.jsonl noraise.jsonl
+"""
+import collections
+import json
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        return {d["key"]: d for d in [json.loads(x) for x in f][1:]}
+
+
+def main():
+    m, t, nr = (load(p) for p in sys.argv[1:4])
+    tab = collections.Counter()
+    ratios = collections.defaultdict(list)
+    for k, dt in t.items():
+        if not dt["err"]:
+            continue
+        dn = nr[k]
+        group = (m[k]["err"] or "returned").split(":")[0]
+        if dn["err"]:
+            tab[(group, "noraise still raises " + dn["err"][:30])] += 1
+            continue
+        ratio = dn["res"] / dn["tol"]
+        ratios[group].append((ratio, k, dn["dx"], dn["refnorm"]))
+        tab[(group, "within tol" if ratio <= 1 else "1-10 tol" if ratio <= 10 else "10-1e3 tol" if ratio <= 1e3
+             else ">1e3 tol")] += 1
+    for key in sorted(tab):
+        print(key, tab[key])
+    for group, rows in ratios.items():
+        rows.sort()
+        print(group, "res/tol min %.3g median %.3g max %.3g" % (rows[0][0], rows[len(rows) // 2][0], rows[-1][0]))
+        for row in rows[:5]:
+            print("   res/tol %.3g %s dx %.2e (|x| %.1e)" % row)
+
+
+if __name__ == "__main__":
+    main()

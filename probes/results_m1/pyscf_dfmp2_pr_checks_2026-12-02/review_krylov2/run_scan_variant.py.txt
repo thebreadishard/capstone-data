@@ -1,0 +1,17 @@
+"""scan.py with a krylov variant installed first: run_scan_variant.py <variant> <out.jsonl>."""
+import sys
+
+import variants
+
+variants.install(sys.argv[1])
+sys.path.insert(0, sys.path[0] + "/../review_krylov")
+import scan  # noqa: E402
+
+
+def main():
+    sys.argv = [sys.argv[0], sys.argv[2]]
+    scan.main()
+
+
+if __name__ == "__main__":
+    main()

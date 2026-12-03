@@ -1,0 +1,91 @@
+"""Margins and seed dependence of the three tests, master variant against the tree."""
+import warnings
+
+import numpy
+
+import variants
+from pyscf.lib import logger
+from pyscf.scf import cphf
+
+logger.Logger.warn = lambda self, msg, *args: None
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+
+
+def small_residual(k, seed, tol=1e-10):
+    lindep = max(tol**2, EPS)
+    numpy.random.seed(seed)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    b = numpy.random.randn(n)
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b)
+    aop = lambda x: x.dot(a.T)  # noqa: E731
+    out = []
+    for restart in (0, 1):
+        try:
+            c = k(aop, b, tol=tol, lindep=lindep, restart=restart, verbose=0)
+            out.append(abs(ref - c).max())
+        except RuntimeError:
+            out.append(float("inf"))
+    return out
+
+
+def recovers(k, seed, restart, max_cycle=12, tol=1e-8):
+    rng = numpy.random.RandomState(seed)
+    n = 60
+    a = rng.randn(n, n) * .1 + numpy.diag(rng.randn(n) * .05)
+    b = rng.randn(n)
+    aop = lambda x: x.dot(a.T)  # noqa: E731
+    try:
+        c = k(aop, b, tol=tol, max_cycle=max_cycle, restart=restart, verbose=0)
+    except RuntimeError:
+        return "raise"
+    return "%.1e" % numpy.linalg.norm(aop(c) + c - b)
+
+
+def rhf_tol(k, seed):
+    numpy.random.seed(seed)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    base = numpy.random.randn(4, n)
+    mix = numpy.random.randn(2, 4)
+    h1 = numpy.vstack([base, mix.dot(base) + 1e-7 * numpy.random.randn(2, n)])
+    ref = -numpy.linalg.solve(numpy.eye(n) + a, h1.T).T
+    mo_energy = numpy.array([-.5] * 3 + [.5] * 4)
+    mo_occ = numpy.array([2.] * 3 + [0.] * 4)
+    cphf.lib.krylov = k
+    mo1 = cphf.solve(lambda x: x.reshape(-1, n).dot(a).reshape(-1, 4, 3), mo_energy, mo_occ,
+                     h1[0].reshape(4, 3), tol=1e-10)[0]
+    return abs(mo1.ravel() - ref[0]).max()
+
+
+def main():
+    ks = {name: variants.variant(name) for name in ("master", "tree")}
+    print("test_krylov_restart_small_residual, seed 3: [restart=0 err, restart=1 err]; needs r0 > 1e-9, r1 < 5e-10")
+    for name, k in ks.items():
+        print("  ", name, ["%.2e" % v for v in small_residual(k, 3)])
+    for name, k in ks.items():
+        r = [small_residual(k, s) for s in range(100)]
+        print("  ", name, "100 seeds: restart=0 err > 1e-9 in %d; restart=1 err < 5e-10 in %d; r1 max %.2e; r0 min %.2e" % (
+            sum(v[0] > 1e-9 for v in r), sum(v[1] < 5e-10 for v in r), max(v[1] for v in r), min(v[0] for v in r)))
+    print("test_rhf_tol, seed 3 (needs < 5e-10)")
+    for name, k in ks.items():
+        r = [rhf_tol(k, s) for s in range(100)]
+        print("  ", name, "seed 3: %.2e; 100 seeds: pass in %d, max %.2e, min %.2e" % (
+            rhf_tol(k, 3), sum(v < 5e-10 for v in r), max(r), min(r)))
+    print("test_krylov_restart_recovers, seed 0, tol 1e-8, max_cycle 12: restart -> residual")
+    for name, k in ks.items():
+        print("  ", name, {r: recovers(k, 0, r) for r in (0, 1, 2, 3, 4, 5, 6, 8)})
+    print("  seeds 0..19, restart=4 / restart=3")
+    for name, k in ks.items():
+        print("  ", name, "r4", [recovers(k, s, 4) for s in range(20)])
+        print("  ", name, "r3", [recovers(k, s, 3) for s in range(20)])
+    print("  the same with max_cycle 15, 20 and restart 3 (tree)")
+    for mc in (15, 20, 30):
+        print("   mc", mc, {name: [recovers(k, 0, r, max_cycle=mc) for r in (1, 2, 3)] for name, k in ks.items()})
+
+
+if __name__ == "__main__":
+    main()

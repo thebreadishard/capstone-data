@@ -1,0 +1,127 @@
+"""Edge cases of the scaled restart through lib.krylov directly: master variant against the tree."""
+import warnings
+
+import numpy
+
+import variants
+from pyscf.lib import logger
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg % args if args else msg)
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+
+
+def run(k, a, b, **kw):
+    count = [0]
+
+    def aop(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return x.dot(a.T)
+
+    WARNS.clear()
+    try:
+        x = k(aop, b, **kw)
+        res = numpy.linalg.norm(numpy.atleast_2d(x.dot(a.T) + x - b), axis=1)
+        out = "res max %.2e min %.2e" % (res.max(), res.min())
+    except Exception as e:  # noqa: BLE001
+        out = "RAISE %s: %s" % (type(e).__name__, str(e)[:50])
+    return "%-46s nmv %4d warn %d" % (out, count[0], len(WARNS)), list(WARNS)
+
+
+def both(label, a, b, show_warn=False, **kw):
+    for name in ("master", "tree"):
+        out, w = run(variants.variant(name), a, b, **kw)
+        print("%-58s %-6s %s" % (label, name, out))
+        if show_warn and name == "tree":
+            for line in w:
+                print("      WARN:", line[:210])
+
+
+def sym(n, rng, scale=.1):
+    a = rng.random((n, n)) * scale
+    return a + a.T
+
+
+def main():
+    rng = numpy.random.default_rng(7)
+    n = 40
+    a = sym(n, rng, .05)
+    for tol in (1e-9, 1e-10, 1e-12):
+        lindep = max(tol**2, EPS)
+        b = rng.standard_normal((4, n))
+        ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+        print("--- multi-RHS with x0, tol %g lindep %g" % (tol, lindep))
+        for pert in (1e-2, 1e-6, 1e-8, 3e-9, 1e-11):
+            x0 = ref + pert * rng.standard_normal(ref.shape)
+            both("x0 = exact + %g noise" % pert, a, b, x0=x0, tol=tol, lindep=lindep, verbose=0)
+        x0 = ref + numpy.array([1e-2, 1e-6, 3e-9, 0.])[:, None] * rng.standard_normal(ref.shape)
+        both("x0 rows off by 1e-2,1e-6,3e-9,0", a, b, x0=x0, tol=tol, lindep=lindep, verbose=0)
+        x0 = ref + numpy.array([3e-8, 0., 0., 0.])[:, None] * rng.standard_normal(ref.shape)
+        both("x0 rows off by 3e-8,0,0,0", a, b, x0=x0, tol=tol, lindep=lindep, verbose=0)
+        x0 = ref + 1e-7 * numpy.ones((4, 1)) * rng.standard_normal(n)
+        both("x0 rows off by the same vector 1e-7", a, b, x0=x0, tol=tol, lindep=lindep, verbose=0)
+        both("single with x0 off 1e-7", a, b[0], x0=ref[0] + 1e-7 * rng.standard_normal(n), tol=tol, lindep=lindep,
+             verbose=0)
+        both("single, restart=3", a, b[0], tol=tol, lindep=lindep, restart=3, verbose=0)
+        both("single, b*1e8", a, b[0] * 1e8, tol=tol, lindep=lindep, verbose=0)
+        both("single, b*1e-6", a, b[0] * 1e-6, tol=tol, lindep=lindep, verbose=0)
+        both("multi, b*1e-6", a, b * 1e-6, tol=tol, lindep=lindep, verbose=0)
+        both("multi, default lindep", a, b, tol=tol, verbose=0)
+        both("single, default lindep", a, b[0], tol=tol, verbose=0)
+    print("--- complex")
+    ac = sym(n, rng, .05) + 1j * sym(n, rng, .05)
+    ac = ac + ac.conj().T
+    bc = rng.standard_normal((3, n)) + 1j * rng.standard_normal((3, n))
+    for tol in (1e-9, 1e-12):
+        lindep = max(tol**2, EPS)
+        both("complex hermitian single tol %g" % tol, ac, bc[0], tol=tol, lindep=lindep, verbose=0)
+        both("complex hermitian multi tol %g" % tol, ac, bc, tol=tol, lindep=lindep, verbose=0)
+        refc = numpy.linalg.solve(numpy.eye(n) + ac, bc.T).T
+        both("complex multi x0 off 1e-7 tol %g" % tol, ac, bc, x0=refc + 1e-7 * bc, tol=tol, lindep=lindep, verbose=0)
+        both("real a, complex b single tol %g" % tol, a, bc[0], tol=tol, lindep=lindep, verbose=0)
+    print("--- tol extremes")
+    b = rng.standard_normal(n)
+    both("tol=0 single", a, b, tol=0., lindep=EPS, verbose=0)
+    both("tol=1e-300 single", a, b, tol=1e-300, lindep=EPS, verbose=0)
+    both("b*1e-300 tol 1e-310", a, b * 1e-300, tol=1e-310, lindep=EPS, verbose=0)
+    both("b*1e150 tol 1e-9", a, b * 1e150, tol=1e-9, lindep=EPS, verbose=0)
+    both("tol=1e-9 restart=6", a, b, tol=1e-9, lindep=EPS, restart=6, verbose=0)
+    print("--- warning text of a restarted call (tree), single rhs")
+    for seed in range(40):
+        r2 = numpy.random.default_rng(100 + seed)
+        a2 = sym(n, r2, .05)
+        b2 = r2.standard_normal(n)
+        out, w = run(variants.variant("tree"), a2, b2, tol=1e-9, lindep=EPS, verbose=0)
+        if w:
+            print("seed", seed, out)
+            print("      WARN:", w[0][:210])
+            break
+    print("--- single rhs, tol 1e-9/1e-10/1e-12, cphf lindep: fraction reaching tol over 200 seeds, by restart")
+    for tol in (1e-9, 1e-10, 1e-12):
+        lindep = max(tol**2, EPS)
+        for name in ("master", "tree"):
+            k = variants.variant(name)
+            for restart in (1, 2, 3):
+                ok = raised = warned = 0
+                worst = 0.
+                for seed in range(200):
+                    r2 = numpy.random.default_rng(1000 + seed)
+                    nn = (12, 40, 120)[seed % 3]
+                    a2 = sym(nn, r2, .6 / nn)
+                    b2 = r2.standard_normal(nn)
+                    WARNS.clear()
+                    try:
+                        x = k(lambda v: v.dot(a2.T), b2, tol=tol, lindep=lindep, restart=restart, verbose=0)
+                        res = numpy.linalg.norm(x.dot(a2.T) + x - b2)
+                        ok += res <= tol
+                        worst = max(worst, res / tol)
+                    except RuntimeError:
+                        raised += 1
+                    warned += bool(WARNS)
+                print("tol %g %-6s restart=%d ok %3d/200 raised %d warned %d worst res/tol %.2f" % (
+                    tol, name, restart, ok, raised, warned, worst))
+
+
+if __name__ == "__main__":
+    main()

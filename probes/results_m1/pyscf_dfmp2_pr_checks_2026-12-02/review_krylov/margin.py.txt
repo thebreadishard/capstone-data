@@ -1,0 +1,74 @@
+"""Margins of test_rhf_tol / test_uhf_tol (threshold: round(d, 9) == 0, i.e. d < 5e-10), and a
+slow-convergence single-rhs sweep at the callers' small max_cycle."""
+import importlib.util
+import sys
+
+import numpy
+import pyscf
+from pyscf.lib import logger
+from pyscf.scf import cphf, ucphf
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg)
+
+spec = importlib.util.spec_from_file_location("t", sys.argv[1])
+t = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(t)
+
+
+def rhf_err(seed, n=12, tol=1e-10):
+    fvind, h1, ref = t.near_dependent_problem(seed, n)
+    nv = n // 3
+    mo_energy = numpy.array([-.5] * 3 + [.5] * nv)
+    mo_occ = numpy.array([2.] * 3 + [0.] * nv)
+    mo1 = cphf.solve(lambda x: fvind(x).reshape(-1, nv, 3), mo_energy, mo_occ, h1[0].reshape(nv, 3), tol=tol)[0]
+    return abs(mo1.ravel() - ref[0]).max()
+
+
+def uhf_err(seed, tol=1e-10):
+    fvind, h1, ref = t.near_dependent_problem(seed)
+    mo_energy = (numpy.array([-.5] * 3 + [.5] * 2), numpy.array([-.5] * 2 + [.5] * 3))
+    mo_occ = (numpy.array([1.] * 3 + [0.] * 2), numpy.array([1.] * 2 + [0.] * 3))
+    h1 = (h1[0, :6].reshape(2, 3), h1[0, 6:].reshape(3, 2))
+    mo1a, mo1b = ucphf.solve(fvind, mo_energy, mo_occ, h1, tol=tol)[0]
+    return abs(numpy.hstack([mo1a.ravel(), mo1b.ravel()]) - ref[0]).max()
+
+
+def slow_sweep():
+    out = {}
+    for n in (300,):
+        for lo in (-.5, -.9, -.99, -.999):
+            for hi in (2., 10., 50.):
+                for mc in (20, 30):
+                    for seed in range(3):
+                        rng = numpy.random.default_rng(seed)
+                        q, _ = numpy.linalg.qr(rng.standard_normal((n, n)))
+                        a = (q * numpy.linspace(lo, hi, n)).dot(q.T)
+                        b = rng.standard_normal(n)
+                        nv = n // 3
+                        mo_energy = numpy.array([-.5] * 3 + [.5] * nv)
+                        mo_occ = numpy.array([2.] * 3 + [0.] * nv)
+                        WARNS.clear()
+                        try:
+                            x = cphf.solve(lambda m: m.reshape(-1, n).dot(a).reshape(-1, nv, 3), mo_energy, mo_occ,
+                                           b.reshape(nv, 3), tol=1e-9, max_cycle=mc)[0].ravel()
+                            res = numpy.linalg.norm(x + a.dot(x) + b)
+                            o = "ok" if res <= 1e-9 else "res %.0e%s" % (res, " warn" if WARNS else " SILENT")
+                        except Exception as e:  # noqa: BLE001
+                            o = "RAISE " + str(e)[:30]
+                        out[(lo, hi, mc, seed)] = o
+    return out
+
+
+def main():
+    print(pyscf.__file__)
+    print("rhf seed=3 (the test):", rhf_err(3), " uhf seed=3:", uhf_err(3))
+    print("repeat (determinism):", rhf_err(3), uhf_err(3))
+    print("rhf seeds 0-9:", " ".join("%.1e" % rhf_err(s) for s in range(10)))
+    print("uhf seeds 0-9:", " ".join("%.1e" % uhf_err(s) for s in range(10)))
+    for k, v in slow_sweep().items():
+        print("slow", k, v)
+
+
+if __name__ == "__main__":
+    main()

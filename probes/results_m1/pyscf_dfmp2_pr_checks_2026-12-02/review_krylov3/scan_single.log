@@ -1,0 +1,28 @@
+tol 1e-09: 210 solves
+   master   above tol 119 (of these: <=2 tol 10, 2-10 tol 74, >10 tol 35) worst 1884.9 raised 0 matvecs 1468
+   tree r1  above tol  42 (of these: <=2 tol 26, 2-10 tol 13, >10 tol 3) worst 72.1 raised 0 matvecs 1622
+   tree r2  above tol   8 (of these: <=2 tol 5, 2-10 tol 2, >10 tol 1) worst 11.6 raised 0 matvecs 1680
+   tree r3  above tol   5 (of these: <=2 tol 3, 2-10 tol 2, >10 tol 0) worst 6.2 raised 0 matvecs 1693
+    {}
+tol 1e-10: 210 solves
+   master   above tol 122 (of these: <=2 tol 1, 2-10 tol 2, >10 tol 119) worst 18849.5 raised 0 matvecs 1470
+   tree r1  above tol  61 (of these: <=2 tol 30, 2-10 tol 22, >10 tol 9) worst 79.0 raised 0 matvecs 1779
+   tree r2  above tol  14 (of these: <=2 tol 9, 2-10 tol 1, >10 tol 4) worst 96.2 raised 0 matvecs 1878
+   tree r3  above tol   6 (of these: <=2 tol 1, 2-10 tol 1, >10 tol 4) worst 115.8 raised 0 matvecs 1905
+   WORSE tree r2 -> tree r3: 3-21g|n2 r=1.9|2|tol1e-10 n=77 res/tol 1.06 -> 115.82
+   WORSE master -> tree r1: 6-31g|n2 r=1.7|0|tol1e-10 n=77 res/tol 13.59 -> 38.07
+   WORSE tree r1 -> tree r2: 6-31g|c2 r=1.2|0|tol1e-10 n=72 res/tol 4.14 -> 96.18
+    {('tree r2', 'tree r3'): 1, ('master', 'tree r1'): 1, ('tree r1', 'tree r2'): 1}
+tol 1e-12: 210 solves
+   master   above tol 131 (of these: <=2 tol 4, 2-10 tol 3, >10 tol 124) worst 1884947.2 raised 0 matvecs 1479
+   tree r1  above tol  82 (of these: <=2 tol 28, 2-10 tol 40, >10 tol 14) worst 263.3 raised 0 matvecs 2069
+   tree r2  above tol  14 (of these: <=2 tol 6, 2-10 tol 6, >10 tol 2) worst 48.5 raised 0 matvecs 2198
+   tree r3  above tol   8 (of these: <=2 tol 4, 2-10 tol 4, >10 tol 0) worst 6.9 raised 0 matvecs 2226
+   WORSE master -> tree r1: sto-3g|n2 r=1.7|0|tol1e-12 n=21 res/tol 2.64 -> 28.47
+   WORSE tree r2 -> tree r3: 3-21g|co r=2.0|0|tol1e-12 n=77 res/tol 2.20 -> 3.74
+   WORSE tree r1 -> tree r2: 6-31g|c2 r=1.2|0|tol1e-12 n=72 res/tol 21.12 -> 48.48
+    {('master', 'tree r1'): 1, ('tree r2', 'tree r3'): 1, ('tree r1', 'tree r2'): 1}
+
+real	0m16.331s
+user	0m27.394s
+sys	0m1.228s

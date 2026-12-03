@@ -1,0 +1,124 @@
+"""Which hunk does each new test need?  The tree with one hunk reverted at a time, on the tests' problems.
+
+  no_a  unscaled restart            no_b  absolute first-direction test
+  no_c  unguarded projected solve   no_d  innerprod not trimmed
+Also counts how often the LinAlgError branch of hunk (c) is taken."""
+import warnings
+
+import numpy
+
+import trees
+from pyscf.lib import logger
+from pyscf.scf import cphf
+
+logger.Logger.warn = lambda self, msg, *args: None
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+GUARD = ("            try:\n                ck = numpy.linalg.solve(h_k, g_k)\n"
+         "            except numpy.linalg.LinAlgError:\n"
+         "                # Linearly dependent trial vectors in the shared subspace.\n"
+         "                # Leave this RHS to the fresh single-RHS solve below.\n"
+         "                new_dir1[k] = []\n                continue\n")
+trees.REPL["no_a"] = [
+    ("        dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,",
+     "        dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle,"),
+    ("restart=restart-1, _scale=_scale*r_norm)\n        x = x + dx * r_norm", "restart=restart-1)\n        x = x + dx")]
+trees.REPL["no_b"] = [("        if nsq > lindep * rnorm**2:", "        if nsq > lindep:")]
+trees.REPL["no_c"] = [(GUARD, "            ck = numpy.linalg.solve(h_k, g_k)\n")]
+trees.REPL["no_d"] = [("x = _per_rhs_refine(aop, _b, xs, ax, innerprod[:nd], c,", "x = _per_rhs_refine(aop, _b, xs, ax, innerprod, c,")]
+trees.REPL["count_c"] = [(GUARD, GUARD.replace("                new_dir1[k] = []\n",
+                                               "                new_dir1[k] = []\n                HITS.append(k)\n"))]
+NAMES = ("tree", "no_a", "no_b", "no_c", "no_d")
+MODS = {name: trees.module(name) for name in NAMES + ("count_c", "master")}
+MODS["count_c"].HITS = []
+
+
+def guarded(job):
+    try:
+        return "%.3g" % job()
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__
+
+
+def t_recovers(k):
+    rng = numpy.random.RandomState(0)
+    n = 60
+    a = rng.randn(n, n) * .1 + numpy.diag(rng.randn(n) * .05)
+    b = rng.randn(n)
+    c = k(lambda x: x.dot(a.T), b, tol=1e-8, max_cycle=20, restart=3, verbose=0)
+    return numpy.linalg.norm(c.dot(a.T) + c - b) / 1e-8
+
+
+def t_small(k):
+    tol = 1e-10
+    numpy.random.seed(3)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    b = numpy.random.randn(n)
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b)
+    c = k(lambda x: x.dot(a.T), b, tol=tol, lindep=max(tol**2, EPS), restart=1, verbose=0)
+    return abs(ref - c).max() / 5e-10
+
+
+def problem(seed, kind):
+    rng = numpy.random.default_rng(seed)
+    n = 12
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    a = (q * numpy.repeat([.1, .5, 1.5], 4)).dot(q.T)
+    if kind == "max_cycle":
+        base = rng.standard_normal((4, n))
+        mix = rng.standard_normal((2, 4))
+        b = 1e5 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+    else:
+        b = rng.standard_normal((4, n)) * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    return a, b
+
+
+def t_fallback(k, kind, bound, seed=0):
+    tol = 1e-9
+    a, b = problem(seed, kind)
+    c = k(lambda x: x.dot(a.T), b, tol=tol, lindep=max(tol**2, EPS), verbose=0)
+    return numpy.linalg.norm(c.dot(a.T) + c - b, axis=1).max() / (bound * tol)
+
+
+def t_rhf_tol(k):
+    numpy.random.seed(3)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    base = numpy.random.randn(4, n)
+    mix = numpy.random.randn(2, 4)
+    h1 = numpy.vstack([base, mix.dot(base) + 1e-7 * numpy.random.randn(2, n)])
+    ref = -numpy.linalg.solve(numpy.eye(n) + a, h1.T).T
+    mo_energy = numpy.array([-.5] * 3 + [.5] * 4)
+    mo_occ = numpy.array([2.] * 3 + [0.] * 4)
+    cphf.lib.krylov = k
+    mo1 = cphf.solve(lambda x: x.reshape(-1, n).dot(a).reshape(-1, 4, 3), mo_energy, mo_occ,
+                     h1[0].reshape(4, 3), tol=1e-10)[0]
+    return abs(mo1.ravel() - ref[0]).max() / 5e-10
+
+
+def main():
+    tests = (("restart_recovers", t_recovers), ("restart_small_residual", t_small),
+             ("fallback_after_max_cycle", lambda k: t_fallback(k, "max_cycle", 10)),
+             ("fallback_dependent_trial_vectors", lambda k: t_fallback(k, "dependent", 1)),
+             ("cphf test_rhf_tol", t_rhf_tol))
+    print("value / bound of the assertion (passes below 1), per variant")
+    for label, f in tests:
+        print("  %-34s" % label, "  ".join("%s %s" % (n, guarded(lambda n=n: f(MODS[n].krylov))) for n in NAMES + ("master",)))
+    hits = MODS["count_c"].HITS
+    for kind in ("max_cycle", "dependent"):
+        per_seed = []
+        for seed in range(50):
+            hits.clear()
+            guarded(lambda seed=seed, kind=kind: t_fallback(MODS["count_c"].krylov, kind, 1, seed))
+            per_seed.append(len(hits))
+        print("LinAlgError branch taken, problem '%s': seed 0: %d times; seeds 0..49 with at least one: %d" % (
+            kind, per_seed[0], sum(h > 0 for h in per_seed)))
+        raises = [guarded(lambda seed=seed, kind=kind: t_fallback(MODS["no_c"].krylov, kind, 1, seed)) for seed in range(50)]
+        print("   without hunk (c): LinAlgError in %d of 50 seeds" % raises.count("LinAlgError"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+import os
+import sys
+import numpy
+from pyscf import scf, dft, lib, mcscf, gto
+from pyscf.qmmm import itrf
+from common import water, COORDS, CHARGES
+
+del itrf.QMMMSCF.Hessian  # master behaviour for the Hessian refusal
+ch = [-0.05]
+
+
+def geom(h):
+    c = water().atom_coords().copy()
+    c[0, 2] += h
+    return gto.M(atom=[(a, r) for a, r in zip(['O', 'H', 'H'], c)], unit='Bohr', basis='6-31g', verbose=0)
+
+
+for label, wrap in [('vacuum', lambda mf: mf), ('QMMM q=-0.05', lambda mf: itrf.add_mm_charges(mf, COORDS, ch))]:
+    def run(m):
+        mf = wrap(dft.UKS(m, xc='pbe'))
+        mf.conv_tol = 1e-11
+        mf.kernel()
+        mc = mcscf.UCASCI(mf, 4, 4)
+        mc.fcisolver.conv_tol = 1e-12
+        mc.kernel()
+        return mf, mc
+    mf, mc = run(geom(0))
+    gobj = mc.nuc_grad_method()
+    g = gobj.kernel()
+    ep = run(geom(1e-3))[1].e_tot
+    em = run(geom(-1e-3))[1].e_tot
+    fd = (ep - em) / 2e-3
+    print(f'{label:14s} mc class {mc.__class__.__name__} grad {type(gobj).__module__}.{type(gobj).__name__} '
+          f'e={mc.e_tot:.8f} g02={g[0,2]:+.7f} fd={fd:+.7f} d={g[0,2]-fd:+.2e}')

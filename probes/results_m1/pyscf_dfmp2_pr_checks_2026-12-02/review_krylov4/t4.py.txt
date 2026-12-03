@@ -1,0 +1,68 @@
+"""Step 4 side checks on the commit: (1) test_krylov_restart_recovers at the old max_cycle=12; (2) does hunk (b)
+(relative test of the fallback's first direction) change anything observable: near-dependent right-hand sides at
+several scales, residual and operator applications with and without the hunk.
+
+usage: t4.py <commit tree>  (PYTHONPATH = commit)
+"""
+import warnings
+
+import numpy
+from pyscf.lib import linalg_helper as LH
+
+import t1
+
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+
+
+def counted_solve(K, a, b, **kw):
+    n = [0]
+
+    def aop(x):
+        n[0] += numpy.atleast_2d(x).shape[0]
+        return x.dot(a.T)
+
+    try:
+        c = K(aop, b, verbose=0, **kw)
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__, n[0]
+    return numpy.linalg.norm(numpy.atleast_2d(c.dot(a.T) + c - b), axis=1).max(), n[0]
+
+
+def main():
+    rng = numpy.random.RandomState(0)
+    n = 60
+    a = rng.randn(n, n) * .1 + numpy.diag(rng.randn(n) * .05)
+    b = rng.randn(n)
+    for mc in (12, 20):
+        for restart in (1, 3, 6):
+            r, nmv = counted_solve(LH.krylov, a, b, tol=1e-8, max_cycle=mc, restart=restart)
+            print("restart_recovers problem, max_cycle %d restart %d: %s, %d applications" % (
+                mc, restart, r if isinstance(r, str) else "|r| %.3e" % r, nmv))
+    no_rel = t1.variant("no_rel", t1.VARIANTS["no_rel (dir1 test absolute)"]).krylov
+    print("near-dependent right-hand sides (the construction of test_krylov_near_dependent_rhs), b scaled:")
+    for scale in (1., 1e-3, 1e-5, 1e-7):
+        for tolrel in (1e-8, 1e-10):
+            diff = 0
+            worst = [0, 0]
+            nm = [0, 0]
+            for seed in range(100):
+                numpy.random.seed(seed)
+                n = 12
+                a = numpy.random.random((n, n)) * .1
+                a = a + a.T
+                base = numpy.random.randn(4, n)
+                mix = numpy.random.randn(2, 4)
+                b = scale * numpy.vstack([base, mix.dot(base) + 1e-7 * numpy.random.randn(2, n)])
+                tol = tolrel * scale
+                out = [counted_solve(K, a, b, tol=tol, lindep=max(tol**2, EPS)) for K in (LH.krylov, no_rel)]
+                for i, (r, nmv) in enumerate(out):
+                    worst[i] = max(worst[i], 1e9 if isinstance(r, str) else r / tol)
+                    nm[i] += nmv
+                diff += out[0] != out[1]
+            print("   scale %.0e tol %.0e: commit worst |r|/tol %.3g, %d applications; without hunk (b) %.3g, %d; "
+                  "seeds that differ %d of 100" % (scale, tol, worst[0], nm[0], worst[1], nm[1], diff))
+
+
+if __name__ == "__main__":
+    main()

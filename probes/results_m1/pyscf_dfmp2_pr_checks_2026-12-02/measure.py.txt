@@ -1,0 +1,132 @@
+"""Measure the margins of the three new DF-MP2 gradient tests (review only)."""
+import sys
+import time
+
+import numpy
+from pyscf import gto, lib
+from pyscf.df import addons
+from pyscf.grad import rhf as rhf_grad
+
+sys.path.insert(0, 'pyscf/df/test')
+import test_df_mp2_grad as T  # noqa: E402
+
+print('threads', lib.num_threads())
+
+
+def report(tag, g1, ref):
+    print('%-28s max|diff| = %.3e' % (tag, abs(g1 - ref).max()))
+
+
+# ---- symmetry
+t0 = time.time()
+coords = numpy.array([[0, 0, .22], [0, 1.43, -.88], [0, -1.43, -.88]])
+msym = T.make_mol(coords, symmetry=True)
+print('groupname', msym.groupname, 'topgroup', msym.topgroup, 'irreps', msym.irrep_name)
+print('coords kept by symmetry=True:', abs(msym.atom_coords() - coords).max())
+pts = T.make_mp(msym)
+print('scf class', type(pts._scf).__mro__[1].__module__, 'orbsym', getattr(pts._scf.mo_coeff, 'orbsym', None))
+pts.run()
+gs_obj = pts.nuc_grad_method()
+gsym = gs_obj.kernel()
+ptn = T.make_mp(T.make_mol(coords)).run()
+gref = ptn.nuc_grad_method().kernel()
+report('symmetry vs nosym', gsym, gref)
+print('E diff sym/nosym %.3e' % abs(pts.e_tot - ptn.e_tot))
+# is the gradient before symmetrisation already the same?
+raw = gs_obj.grad_elec(pts.t2, verbose=0) + gs_obj.grad_nuc()
+report('sym unsymmetrised vs nosym', raw, gref)
+report('nosym: asymmetry of ref', gref[1] * [1, -1, 1], gref[2])
+print(gsym)
+print('symmetry time %.1f s' % (time.time() - t0))
+
+# ---- cart
+t0 = time.time()
+mol = T.make_mol(basis='6-31g*', cart=True)
+msph = T.make_mol(basis='6-31g*')
+print('nao cart', mol.nao, 'nao sph', msph.nao)
+pt = T.make_mp(mol).run()
+auxmol = pt.with_df.auxmol if pt.with_df.auxmol is not None else addons.make_auxmol(mol, pt.with_df.auxbasis)
+print('auxmol.cart', auxmol.cart, 'naux', auxmol.nao)
+g1 = pt.nuc_grad_method().kernel()
+gsph = T.make_mp(msph).run().nuc_grad_method().kernel()
+report('cart vs sph analytic', g1, gsph)
+for step in (1e-3, 5e-4):
+    ref = T.numeric_grad(lambda c: T.make_mp(T.make_mol(c, basis='6-31g*', cart=True)).run().e_tot, mol, step=step)
+    report('cart vs FD step %g' % step, g1, ref)
+print('cart time %.1f s' % (time.time() - t0))
+
+# ---- ecp
+t0 = time.time()
+
+
+def make_hbr(coords):
+    return gto.M(atom=[('H', coords[0]), ('Br', coords[1])], basis='lanl2dz',
+                 ecp='lanl2dz', unit='Bohr', verbose=0)
+
+
+mol = make_hbr([[0, 0, 0], [.05, .02, 2.7]])
+print('has_ecp', mol.has_ecp(), 'nelec', mol.nelectron, 'nao', mol.nao)
+pt = T.make_mp(mol).run()
+print('scf auxbasis', pt._scf.with_df.auxbasis, 'mp with_df is scf with_df', pt.with_df is pt._scf.with_df)
+aux = pt._scf.with_df.auxmol
+print('aux nao', aux.nao, 'Br aux shells l:', sorted(set(aux.bas_angular(i) for i in range(aux.nbas) if aux.bas_atom(i) == 1)))
+print('aux Br exps max/min', max(aux.bas_exp(i).max() for i in range(aux.nbas) if aux.bas_atom(i) == 1),
+      min(aux.bas_exp(i).min() for i in range(aux.nbas) if aux.bas_atom(i) == 1))
+print('e_hf', pt._scf.e_tot, 'e_corr', pt.e_corr)
+g1 = pt.nuc_grad_method().kernel()
+print(g1)
+for step in (1e-3, 5e-4):
+    ref = T.numeric_grad(lambda c: T.make_mp(make_hbr(c)).run().e_tot, mol, step=step)
+    report('ecp vs FD step %g' % step, g1, ref)
+ref_ecp = ref
+
+# Disable the ECP derivative in hcore_generator and get_hcore (monkeypatch in this process only).
+orig_intor = gto.Mole.intor
+
+
+def intor_no_ecp_deriv(self, intor, *args, **kwargs):
+    out = orig_intor(self, intor, *args, **kwargs)
+    if intor.startswith('ECPscalar_ip'):
+        out = out * 0
+    return out
+
+
+gto.Mole.intor = intor_no_ecp_deriv
+try:
+    g_noecp = pt.nuc_grad_method().kernel()
+finally:
+    gto.Mole.intor = orig_intor
+report('ecp deriv disabled vs FD', g_noecp, ref_ecp)
+report('ecp deriv disabled vs analytic', g_noecp, g1)
+
+# only the iprinv part (the hcore_generator-specific piece)
+def intor_no_iprinv(self, intor, *args, **kwargs):
+    out = orig_intor(self, intor, *args, **kwargs)
+    if intor.startswith('ECPscalar_iprinv'):
+        out = out * 0
+    return out
+
+
+gto.Mole.intor = intor_no_iprinv
+try:
+    g_x = pt.nuc_grad_method().kernel()
+finally:
+    gto.Mole.intor = orig_intor
+report('ECP iprinv disabled vs FD', g_x, ref_ecp)
+
+
+def intor_no_ipnuc(self, intor, *args, **kwargs):
+    out = orig_intor(self, intor, *args, **kwargs)
+    if intor.startswith('ECPscalar_ipnuc'):
+        out = out * 0
+    return out
+
+
+gto.Mole.intor = intor_no_ipnuc
+try:
+    g_x = pt.nuc_grad_method().kernel()
+finally:
+    gto.Mole.intor = orig_intor
+report('ECP ipnuc disabled vs FD', g_x, ref_ecp)
+print('ecp time %.1f s' % (time.time() - t0))
+print('rhf_grad file', rhf_grad.__file__)

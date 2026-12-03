@@ -1,0 +1,58 @@
+"""A problem for test_krylov_fallback_dependent_trial_vectors that does reach the guarded solve of hunk (c):
+the test's construction with the sweep's 1e-9 spread of the clustered eigenvalues, per seed and tolerance."""
+import warnings
+
+import numpy
+
+import hunks
+
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+MODS = hunks.MODS
+
+
+def problem(seed, spread, order):
+    rng = numpy.random.default_rng(seed)
+    n = 12
+    if order == "sweep":
+        rng.random((n, n))
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    ev = numpy.repeat([.1, .5, 1.5], 5 if order == "sweep" else 4)[:n] + spread * rng.standard_normal(n)
+    a = (q * ev).dot(q.T)
+    if order == "sweep":
+        base = rng.standard_normal((4, n))
+        rng.standard_normal((2, 4))
+        b = base * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    else:
+        b = rng.standard_normal((4, n)) * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    return a, b
+
+
+def res(name, a, b, tol):
+    try:
+        x = MODS[name].krylov(lambda v: v.dot(a.T), b, tol=tol, lindep=max(tol**2, EPS), verbose=0)
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__
+    return "%.3f" % (numpy.linalg.norm(x.dot(a.T) + x - b, axis=1).max() / tol)
+
+
+def main():
+    hits = MODS["count_c"].HITS
+    for order in ("test", "sweep"):
+        for spread in (0., 1e-9):
+            for tol in (1e-9, 1e-10):
+                rows = []
+                for seed in range(12):
+                    a, b = problem(seed, spread, order)
+                    hits.clear()
+                    res("count_c", a, b, tol)
+                    rows.append("s%d:%d hits tree %s no_c %s master %s" % (
+                        seed, len(hits), res("tree", a, b, tol), res("no_c", a, b, tol), res("master", a, b, tol)))
+                print("draw order %s, eigenvalue spread %g, tol %g" % (order, spread, tol))
+                for row in rows:
+                    if not row.split(":")[1].startswith("0 "):
+                        print("    ", row)
+
+
+if __name__ == "__main__":
+    main()

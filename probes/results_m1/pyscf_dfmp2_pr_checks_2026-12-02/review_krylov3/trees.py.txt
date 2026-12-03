@@ -1,0 +1,46 @@
+"""krylov of the changed tree and of unmodified master, both loaded from their source files (no tree is touched)."""
+import sys
+import types
+
+HOME = "/home/thebreadishard/"
+FILES = {"master": HOME + "pyscf-wt-qmmmdf/pyscf/lib/linalg_helper.py",
+         "tree": HOME + "pyscf-wt-krylovfloor/pyscf/lib/linalg_helper.py"}
+REPL = {}
+
+
+def source(name):
+    with open(FILES["tree" if name not in FILES else name]) as f:
+        src = f.read()
+    for old, new in REPL.get(name, ()):
+        if src.count(old) != 1:
+            raise RuntimeError("anchor not found for %s: %s" % (name, old))
+        src = src.replace(old, new)
+    return src
+
+
+def module(name):
+    mod = types.ModuleType("pyscf.lib.linalg_helper_" + name)
+    mod.__file__ = FILES.get(name, FILES["tree"])
+    mod.__package__ = "pyscf.lib"
+    sys.modules[mod.__name__] = mod
+    exec(compile(source(name), mod.__file__ + ":" + name, "exec"), mod.__dict__)  # noqa: S102
+    return mod
+
+
+def krylov(name):
+    return module(name).krylov
+
+
+def install(name):
+    import pyscf.lib
+    k = krylov(name)
+    pyscf.lib.krylov = k
+    return k
+
+
+# variants of the tree for the recommendation (point 3)
+REPL["restart2"] = [("           restart=1, _scale=1.):", "           restart=2, _scale=1.):")]
+REPL["restart3"] = [("           restart=1, _scale=1.):", "           restart=3, _scale=1.):")]
+# inner tolerance 2x tighter in the restarted solve only
+REPL["tight2"] = [("dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,",
+                   "dx = krylov(aop, r/r_norm, x0=None, tol=.5*tol/r_norm, max_cycle=max_cycle,")]

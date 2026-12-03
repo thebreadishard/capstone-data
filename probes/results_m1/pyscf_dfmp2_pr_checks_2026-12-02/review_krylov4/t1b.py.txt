@@ -1,0 +1,122 @@
+"""Step 1, robustness of the rewritten dependent-vectors test and the other new tests against rounding:
+the test's problem with a relative 1e-15 perturbation of a and b (what another BLAS could do), on the commit,
+with hunk (c) reverted, and with a solve that never raises (LAPACK that does not flag the zero pivot).
+Also the cphf test's measured value and the periodic cphf test's residual.
+
+usage: t1b.py <commit tree>   (PYTHONPATH = tree whose code is judged)
+"""
+import os
+import sys
+import warnings
+
+import numpy
+import pyscf
+from pyscf.lib import linalg_helper as LH
+from pyscf.scf import cphf
+
+import t1
+
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+CODE_IS_COMMIT = "_scale" in LH.krylov.__code__.co_varnames
+
+
+def dep_problem(seed, pert, prng):
+    n = 12
+    rng = numpy.random.default_rng(seed)
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    ev = numpy.repeat([.1, .5, 1.5], 5)[:n] + 1e-9 * rng.standard_normal(n)
+    a = (q * ev).dot(q.T)
+    b = rng.standard_normal((4, n)) * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    if pert:
+        a = a * (1 + pert * prng.standard_normal(a.shape))
+        b = b * (1 + pert * prng.standard_normal(b.shape))
+    return a, b
+
+
+def x0_problem(seed):
+    rng = numpy.random.default_rng(seed)
+    n = 40
+    a = rng.random((n, n)) * (1.2 / n)
+    a = a + a.T
+    b = rng.standard_normal((4, n))
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+    return a, b, ref + 1e-6 * rng.standard_normal(ref.shape)
+
+
+def maxcycle_problem(seed):
+    rng = numpy.random.default_rng(seed)
+    n = 12
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    a = (q * numpy.repeat([.1, .5, 1.5], 4)).dot(q.T)
+    base = rng.standard_normal((4, n))
+    mix = rng.standard_normal((2, 4))
+    return a, 1e5 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+
+
+def ratio(K, a, b, tol=1e-9, **kw):
+    aop = lambda x: x.dot(a.T)
+    try:
+        c = K(aop, b, tol=tol, lindep=max(tol**2, EPS), verbose=0, **kw)
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__
+    return numpy.linalg.norm(aop(c) + c - b, axis=1).max() / tol
+
+
+def summary(vals):
+    nums = [v for v in vals if not isinstance(v, str)]
+    errs = [v for v in vals if isinstance(v, str)]
+    s = "n=%d" % len(vals)
+    if nums:
+        s += " max|r|/tol: max %.3g median %.3g, above 1: %d" % (max(nums), numpy.median(nums), sum(v >= 1 for v in nums))
+    if errs:
+        s += " raised: %d (%s)" % (len(errs), ",".join(sorted(set(errs))))
+    return s
+
+
+def main():
+    print("pyscf code:", os.path.dirname(pyscf.__file__), "commit code" if CODE_IS_COMMIT else "master code")
+    solvers = {"code on path": LH.krylov}
+    if CODE_IS_COMMIT:
+        count = t1.variant("count_c", t1.VARIANTS["count_c"])
+        solvers["no_c"] = t1.variant("no_c", t1.VARIANTS["no_c (hunk c reverted)"]).krylov
+        solvers["no_rel"] = t1.variant("no_rel", t1.VARIANTS["no_rel (dir1 test absolute)"]).krylov
+    prng = numpy.random.default_rng(99)
+    print("dependent-vectors problem (seed 12), 200 perturbations of relative size 1e-15:")
+    probs = [dep_problem(12, 1e-15, prng) for _ in range(200)]
+    for name, K in solvers.items():
+        print("   %-13s %s" % (name, summary([ratio(K, a, b) for a, b in probs])))
+    if CODE_IS_COMMIT:
+        nhit = 0
+        for a, b in probs:
+            count.HITS.clear()
+            ratio(count.krylov, a, b)
+            nhit += bool(count.HITS)
+        print("   problems in which the except branch is entered: %d of 200" % nhit)
+    print("dependent-vectors construction, seeds 0..199 (unperturbed):")
+    probs = [dep_problem(s, 0, None) for s in range(200)]
+    for name, K in solvers.items():
+        print("   %-13s %s" % (name, summary([ratio(K, a, b) for a, b in probs])))
+    print("restart_with_x0 construction, seeds 0..199:")
+    for name, K in solvers.items():
+        print("   %-13s %s" % (name, summary([ratio(K, a, b, x0=x0) for a, b, x0 in map(x0_problem, range(200))])))
+    print("fallback_after_max_cycle construction, seeds 0..199 (bound is 10):")
+    for name, K in solvers.items():
+        print("   %-13s %s" % (name, summary([ratio(K, a, b) for a, b in map(maxcycle_problem, range(200))])))
+    # the cphf test
+    sys.path.insert(0, os.path.join(sys.argv[1], "pyscf/scf/test"))
+    import test_cphf  # noqa: PLC0415
+    fvind, h1, ref = test_cphf.near_dependent_problem()
+    mo_energy = numpy.array([-.5] * 3 + [.5] * 4)
+    mo_occ = numpy.array([2.] * 3 + [0.] * 4)
+    mo1 = cphf.solve(lambda x: fvind(x).reshape(-1, 4, 3), mo_energy, mo_occ, h1[0].reshape(4, 3), tol=1e-10, verbose=0)[0]
+    print("test_rhf_single_rhs_restart: max error %.3e (bound < 5e-10)" % abs(mo1.ravel() - ref[0]).max())
+    numpy.random.seed(3)
+    a = numpy.random.random((12, 12)) * .1
+    b = numpy.random.randn(12)
+    print("   same right-hand side as test_krylov_restart_small_residual: %s; same matrix: %s" % (
+        numpy.array_equal(b, h1[0]), numpy.allclose(fvind(numpy.eye(12)), a + a.T, atol=0)))
+
+
+if __name__ == "__main__":
+    main()

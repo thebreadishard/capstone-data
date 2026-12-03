@@ -1,0 +1,19 @@
+"""Shim with the interface of review_krylov2/variants.py, on the two source trees (see trees.py)."""
+import trees
+
+_CACHE = {}
+
+
+def variant(name):
+    if name == "C":  # the guarded solve is now in the tree
+        name = "tree"
+    if name not in _CACHE:
+        _CACHE[name] = trees.krylov(name)
+    return _CACHE[name]
+
+
+def install(name):
+    import pyscf.lib
+    k = variant(name)
+    pyscf.lib.krylov = k
+    return k

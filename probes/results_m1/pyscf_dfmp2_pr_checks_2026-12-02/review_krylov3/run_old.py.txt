@@ -1,0 +1,7 @@
+"""Run a script of an earlier review with this directory's variants.py shim: run_old.py <script> args..."""
+import runpy
+import sys
+
+sys.path.insert(1, sys.path[0] + "/../review_krylov")
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")

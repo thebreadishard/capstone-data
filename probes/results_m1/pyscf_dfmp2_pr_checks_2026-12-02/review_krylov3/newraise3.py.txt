@@ -1,0 +1,68 @@
+"""Search for solves that return on master and raise on the tree: slowly converging operators at the callers'
+max_cycle (cphf's default 20, the gradients' 30, the Hessian's 50), single and several right-hand sides, with and
+without x0, small right-hand sides."""
+import collections
+import warnings
+
+import numpy
+
+import trees
+from pyscf.lib import logger
+
+logger.Logger.warn = lambda self, msg, *args: None
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+KS = {name: trees.krylov(name) for name in ("master", "tree")}
+
+
+def outcome(k, a, b, **kw):
+    try:
+        x = k(lambda v: v.dot(a.T), b, **kw)
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__, float("nan")
+    res = numpy.linalg.norm(numpy.atleast_2d(x.dot(a.T) + x - b), axis=1).max()
+    return ("ok" if res <= kw["tol"] else "res>tol"), res
+
+
+def main():
+    tab = collections.Counter()
+    shown = 0
+    for n in (40, 200):
+        for seed in range(6):
+            for rho in (.5, .9, .97, .995):
+                for kind in ("sym", "nonsym"):
+                    rng = numpy.random.default_rng(seed)
+                    a = rng.standard_normal((n, n))
+                    if kind == "sym":
+                        a = a + a.T
+                    a *= rho / abs(numpy.linalg.eigvals(a)).max()
+                    for nrhs in (1, 3):
+                        for bscale in (1., 1e-5):
+                            b = bscale * rng.standard_normal((nrhs, n))
+                            if nrhs == 1:
+                                b = b[0]
+                            ref = numpy.linalg.solve(numpy.eye(n) + a, numpy.atleast_2d(b).T).T.reshape(b.shape)
+                            for x0kind in ("none", "x0"):
+                                x0 = None if x0kind == "none" else ref + 1e-6 * bscale * rng.standard_normal(ref.shape)
+                                for mc in (10, 20, 30, 50):
+                                    for tol in (1e-9, 1e-10, 1e-12):
+                                        kw = dict(x0=x0, tol=tol, lindep=max(tol**2, EPS), max_cycle=mc, verbose=0)
+                                        om, rm = outcome(KS["master"], a, b, **kw)
+                                        ot, rt = outcome(KS["tree"], a, b, **kw)
+                                        tab[(om, ot)] += 1
+                                        new_raise = ot.endswith("Error") and not om.endswith("Error")
+                                        worse = ot == "res>tol" and (om == "ok" or rt > 3 * rm)
+                                        if new_raise or worse:
+                                            tab[("NEW-RAISE" if new_raise else "WORSE", kind, "rho%g" % rho, "nrhs%d" % nrhs,
+                                                 x0kind, "mc%d" % mc)] += 1
+                                            if shown < 25:
+                                                shown += 1
+                                                print("%s n%d s%d rho%g %s nrhs%d b%g %s mc%d tol%g: master %s %.2e -> tree %s %.2e" % (
+                                                    "NEW-RAISE" if new_raise else "WORSE", n, seed, rho, kind, nrhs, bscale,
+                                                    x0kind, mc, tol, om, rm, ot, rt))
+    for key in sorted(tab, key=str):
+        print(key, tab[key])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+"""Which errors remain in a sweep output, and which cases raise in the second file but not in the first."""
+import collections
+import json
+import sys
+
+
+def load(path):
+    with open(path, encoding="utf-8") as handle:
+        rows = [json.loads(line) for line in handle]
+    return {row["key"]: row for row in rows if "key" in row}
+
+
+master, changed = load(sys.argv[1]), load(sys.argv[2])
+for name, rows in (("master", master), ("changed", changed)):
+    kinds = collections.Counter(row["err"].split(":")[0] + ": " + row["err"].split(":", 1)[1].strip()[:50]
+                                for row in rows.values() if row["err"])
+    print(name, dict(kinds))
+new = [key for key, row in changed.items() if row["err"] and not master[key]["err"]]
+print("raise in changed, none in master:", len(new), new[:8])
+within = sum(1 for row in changed.values() if not row["err"] and row["res"] <= row["tol"])
+within_master = sum(1 for row in master.values() if not row["err"] and row["res"] <= row["tol"])
+print("within tol: master", within_master, "changed", within, "of", len(changed))
+lost = [key for key, row in changed.items()
+        if not master[key]["err"] and master[key]["res"] <= master[key]["tol"] and (row["err"] or row["res"] > row["tol"])]
+print("within tol on master, not in changed:", len(lost))
+for key in lost[:12]:
+    print("  ", key, f"master {master[key]['res']:.2e} changed {changed[key]['res']:.2e} err {changed[key]['err']}")
+print("applications: master", sum(r["nmv"] for r in master.values()), "changed", sum(r["nmv"] for r in changed.values()))

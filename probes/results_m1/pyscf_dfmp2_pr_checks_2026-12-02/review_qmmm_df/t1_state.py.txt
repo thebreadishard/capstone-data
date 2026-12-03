@@ -1,0 +1,118 @@
+import tempfile
+import numpy
+from pyscf import scf, dft, lib, df
+from pyscf.qmmm import itrf
+from common import water, COORDS, CHARGES
+
+mol = water()
+print('itrf file', itrf.__file__)
+
+
+def cb(envs):
+    pass
+
+
+mf0 = itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES)
+mf0.conv_tol = 3e-8
+mf0.max_cycle = 17
+mf0.verbose = 0
+mf0.chkfile = tempfile.NamedTemporaryFile().name
+mf0.callback = cb
+mf0.level_shift = 0.1
+mf0.init_guess = 'atom'
+mf0.direct_scf_tol = 1e-12
+mf0.max_memory = 1234
+mf0.kernel()
+cls0 = mf0.__class__
+d0 = dict(mf0.__dict__)
+mfd = mf0.density_fit()
+print('orig class same', mf0.__class__ is cls0, mf0.__class__.__mro__[:3])
+print('orig has mm_mol', hasattr(mf0, 'mm_mol'), 'dict keys same', set(d0) == set(mf0.__dict__))
+print('orig dict identical values', all(d0[k] is mf0.__dict__[k] for k in d0))
+print('new class', mfd.__class__.__name__, [c.__name__ for c in mfd.__class__.__mro__[:5]])
+print('mm_mol alias', mfd.mm_mol is mf0.mm_mol)
+
+# what plain SCF.density_fit carries
+p0 = scf.RHF(mol)
+for k in ('conv_tol', 'max_cycle', 'verbose', 'chkfile', 'callback', 'level_shift', 'init_guess',
+          'direct_scf_tol', 'max_memory'):
+    setattr(p0, k, getattr(mf0, k))
+p0.kernel()
+pd = p0.density_fit()
+keys = sorted(set(pd.__dict__) | set(mfd.__dict__))
+for k in keys:
+    a = mfd.__dict__.get(k, '<missing>')
+    b = pd.__dict__.get(k, '<missing>')
+    o = mf0.__dict__.get(k, '<missing>')
+    same_as_orig = a is o
+    plain_same_as_orig = b is p0.__dict__.get(k, '<missing>')
+    flag = '' if same_as_orig == plain_same_as_orig else '   <-- DIFFERS from plain behaviour'
+    if k in ('mo_coeff', 'mo_energy', 'mo_occ', 'e_tot', 'converged', 'conv_tol', 'max_cycle', 'chkfile',
+             'callback', 'verbose', 'direct_scf', 'direct_scf_tol', '_eri', 'with_df', 'only_dfj', 'mm_mol',
+             'level_shift', 'init_guess', 'max_memory', 'scf_summary', '_opt', 'stdout', 'mol', 'diis',
+             '_chkfile', 'cycles') or flag:
+        print(f'{k:16s} qmmm-df is-orig={same_as_orig}  plain-df is-orig={plain_same_as_orig}{flag}')
+print('with_df.max_memory', mfd.with_df.max_memory, 'verbose', mfd.with_df.verbose, 'direct_scf', mfd.direct_scf,
+      pd.direct_scf)
+print('_keys has mm_mol/with_df', 'mm_mol' in mfd._keys, 'with_df' in mfd._keys)
+
+# original still usable
+e0 = mf0.e_tot
+mf0.kernel()
+print('orig rerun e diff', mf0.e_tot - e0, 'orig grad ok', abs(mf0.nuc_grad_method().kernel()).max())
+# mutation of mm_mol on the result leaks to original?
+mfd.mm_mol.atom_coords()
+
+# density_fit of an already DF object (either order), args
+a = itrf.add_mm_charges(scf.RHF(mol).density_fit(), COORDS, CHARGES)
+b = a.density_fit(auxbasis='weigend')
+print('DF then QMMM then DF again:', b.__class__.__name__, b.with_df.auxbasis, 'orig auxbasis', a.with_df.auxbasis,
+      'with_df distinct', a.with_df is not b.with_df)
+c = df.density_fit(itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES))
+print('function form df.density_fit(mf):', c.__class__.__name__, [k.__name__ for k in c.__class__.__mro__[:4]])
+c2 = scf.density_fit(itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES))
+print('function form scf.density_fit(mf):', c2.__class__.__name__)
+c3 = c.density_fit()
+print('method on wrongly ordered object repairs:', c3.__class__.__name__)
+wd = df.DF(mol, 'weigend')
+e = itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES).density_fit(with_df=wd)
+print('with_df passed', e.with_df is wd)
+# positional args
+f = itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES).density_fit('weigend', None, True)
+print('positional', f.with_df.auxbasis, f.only_dfj)
+
+# variants classes
+for name, base in [('UHF', scf.UHF(mol)), ('ROHF', scf.ROHF(mol)), ('RKS', dft.RKS(mol, xc='b3lyp')),
+                   ('UKS', dft.UKS(mol, xc='pbe')), ('GHF', scf.GHF(mol)), ('RHFsym', scf.RHF(mol).newton())]:
+    try:
+        q = itrf.add_mm_charges(base, COORDS, CHARGES)
+        r = q.density_fit()
+        print(name, q.__class__.__name__, '->', r.__class__.__name__, 'auxbasis', r.with_df.auxbasis)
+    except Exception as ex:
+        print(name, 'EXC', type(ex).__name__, ex)
+
+# scanner
+s = itrf.add_mm_charges(scf.RHF(mol), COORDS, CHARGES).as_scanner()
+try:
+    sd = s.density_fit()
+    print('scanner.density_fit ->', sd.__class__.__name__, [k.__name__ for k in sd.__class__.__mro__[:5]])
+    print('   call', sd(mol))
+except Exception as ex:
+    print('scanner.density_fit EXC', type(ex).__name__, ex)
+ps = scf.RHF(mol).as_scanner()
+try:
+    psd = ps.density_fit()
+    print('plain scanner.density_fit ->', psd.__class__.__name__, psd(mol))
+except Exception as ex:
+    print('plain scanner.density_fit EXC', type(ex).__name__, ex)
+
+# pickling / copy
+import copy
+g = copy.copy(mfd)
+print('copy class', g.__class__.__name__, hasattr(g, 'mm_mol'))
+h = mfd.copy()
+print('.copy class', h.__class__.__name__, h.mm_mol is mfd.mm_mol)
+u = mfd.undo_qmmm()
+print('undo_qmmm of result', u.__class__.__name__, hasattr(mfd, 'mm_mol'))
+u2 = mfd.undo_df()
+print('undo_df of result', u2.__class__.__name__, [k.__name__ for k in u2.__class__.__mro__[:4]], hasattr(u2, 'mm_mol'))

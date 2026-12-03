@@ -1,0 +1,41 @@
+"""Fewer orbitals than basis functions (pyscf drops near-zero overlap eigenvalues): DF-MP2 and conventional MP2 gradients."""
+import traceback
+
+import numpy
+from pyscf import gto, mp, scf
+
+import dfmp2_edge_probe as probe
+
+SYMBOLS = ["O", "H", "H", "ghost-O"]
+COORDS = numpy.vstack([probe.WATER, [[0.02, 0.01, 0.015]]])
+STEP = 1e-3
+
+
+def build(coords, fitted):
+    mol = gto.M(atom=list(zip(SYMBOLS, coords)), unit="Bohr", basis="augccpvdz", verbose=0)
+    mf = scf.RHF(mol)
+    if fitted:
+        mf = mf.density_fit(auxbasis="augccpvdz-jkfit")
+    mf.conv_tol = 1e-13
+    mf.conv_tol_grad = 1e-9
+    mf.kernel()
+    return mol, (mp.dfmp2.DFMP2(mf) if fitted else mp.MP2(mf))
+
+
+for fitted in (True, False):
+    name = "DF-MP2" if fitted else "conventional MP2"
+    try:
+        mol, pt = build(COORDS, fitted)
+        pt.run()
+        print(f"{name}: converged {pt._scf.converged}, nao {mol.nao}, nmo {pt.mo_coeff.shape[1]}", flush=True)
+        analytic = pt.nuc_grad_method().kernel()
+        worst = 0.0
+        for atom, axis in ((1, 0), (1, 2), (2, 1)):
+            plus, minus = COORDS.copy(), COORDS.copy()
+            plus[atom, axis] += STEP
+            minus[atom, axis] -= STEP
+            slope = (build(plus, fitted)[1].run().e_tot - build(minus, fitted)[1].run().e_tot) / (2 * STEP)
+            worst = max(worst, abs(analytic[atom, axis] - slope))
+        print(f"{name}: max|analytic - numeric| over three components = {worst:.2e}", flush=True)
+    except Exception:  # noqa: BLE001  a probe: both cases report
+        print(f"{name}: RAISED\n{traceback.format_exc()[-900:]}", flush=True)

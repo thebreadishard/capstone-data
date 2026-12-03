@@ -1,0 +1,51 @@
+import os
+import sys
+import time
+import unittest
+import importlib.util
+import numpy
+from pyscf import scf, lib, gto
+from pyscf.qmmm import itrf
+
+spec = importlib.util.spec_from_file_location(
+    'test_itrf_wt', '/home/thebreadishard/pyscf-wt-qmmmdf/pyscf/qmmm/test/test_itrf.py')
+tm = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tm)
+
+if 'measure' in sys.argv:
+    tm.setUpModule()
+    mol = tm.mol
+    coords = [(0.0, 0.1, 0.0)]
+    charges = [1.00]
+    for tol in (1e-10, 1e-12):
+        t0 = time.time()
+        mf = itrf.mm_charge(scf.RHF(mol).density_fit(), coords, charges).run(conv_tol=tol)
+        g_ref = mf.nuc_grad_method().kernel()
+        mf1 = itrf.mm_charge(scf.RHF(mol), coords, charges).density_fit().run(conv_tol=tol)
+        g1 = mf1.nuc_grad_method().kernel()
+        print(f'conv_tol {tol:g}: |de|={abs(mf1.e_tot-mf.e_tot):.2e} max|dg|={abs(g1-g_ref).max():.2e} '
+              f'cycles {mf.cycles} {mf1.cycles}  t={time.time()-t0:.2f}s')
+    geo = '''H 0 0 {}
+             H 0 0 1.
+             H 0 -0.82 0.
+             H -0.91 -0.02 0.'''
+    for h in (1e-3, 5e-4):
+        mfs = mf1.as_scanner()
+        e1 = mfs(geo.format(h))
+        e2 = mfs(geo.format(-h))
+        fd = (e1 - e2) / (2 * h) * lib.param.BOHR
+        print(f'h={h}: fd={fd:.8f} g1[0,2]={g1[0,2]:.8f} diff={fd-g1[0,2]:+.2e}')
+    # what the wrong (master) gradient gives: DF gradient without MM terms on the same density
+    wrong = mf1.undo_qmmm().nuc_grad_method().kernel()
+    print('g1[0,2] with MM terms dropped:', wrong[0, 2], ' change:', wrong[0, 2] - g1[0, 2],
+          ' max change over all comps:', abs(wrong - g1).max())
+    print('g1 =\n', g1)
+
+if 'master' in sys.argv:
+    del itrf.QMMMSCF.density_fit
+    del itrf.QMMMSCF.Hessian
+    suite = unittest.TestSuite()
+    suite.addTest(tm.KnowValues('test_density_fit'))
+    suite.addTest(tm.KnowValues('test_hessian_not_implemented'))
+    tm.setUpModule()
+    unittest.TextTestRunner(verbosity=2).run(suite)

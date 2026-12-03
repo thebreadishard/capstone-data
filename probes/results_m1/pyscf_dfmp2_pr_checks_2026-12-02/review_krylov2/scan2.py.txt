@@ -1,0 +1,104 @@
+"""Molecules of scan.py through cphf.solve with small max_cycle, per krylov variant.
+
+Usage: scan2.py out.jsonl  -> one line per (basis, molecule, rhs kind, tol, max_cycle, variant).
+rhs kinds: dip3 (3 rhs), dipz (single rhs), mp2grad (z-vector through the MP2 gradient, max_cycle as given
+through the gradient's own cphf settings, only the default).
+"""
+import collections
+import json
+import sys
+
+import numpy
+
+import variants
+
+sys.path.insert(0, sys.path[0] + "/../review_krylov")
+from pyscf import gto, lib, scf  # noqa: E402
+from pyscf.lib import logger  # noqa: E402
+from pyscf.scf import cphf  # noqa: E402
+
+WARNS = []
+logger.Logger.warn = lambda self, msg, *args: WARNS.append(msg)
+logger.warn = lambda rec, msg, *args: WARNS.append(msg)
+NAMES = ("master", "tree", "A", "fallback")
+KRYLOV = {name: variants.variant(name) for name in NAMES}
+CURRENT = ["master"]
+LAST = {}
+
+
+def measured(aop, b, *args, **kwargs):
+    count = [0]
+
+    def counted(x):
+        count[0] += numpy.atleast_2d(x).shape[0]
+        return aop(x)
+
+    LAST.clear()
+    LAST.update(res=float("nan"), nmv=0)
+    try:
+        x = KRYLOV[CURRENT[0]](counted, b, *args, **kwargs)
+    finally:
+        LAST["nmv"] = count[0]
+    LAST["res"] = float(numpy.linalg.norm(numpy.atleast_2d(aop(x) + x - b), axis=1).max())
+    return x
+
+
+cphf.lib.krylov = measured
+import scan  # noqa: E402  (its own patch of cphf.lib.krylov is replaced below)
+
+cphf.lib.krylov = measured
+
+
+def main():
+    tab = collections.Counter()
+    with open(sys.argv[1], "w") as f:
+        for basis in ("sto-3g", "6-31g"):
+            for name, atom in scan.geoms():
+                mol = gto.M(atom=atom, basis=basis, verbose=0)
+                mf = scf.RHF(mol)
+                mf.conv_tol, mf.conv_tol_grad, mf.max_cycle = 1e-12, 1e-8, 300
+                mf.kernel()
+                if not mf.converged:
+                    continue
+                occ = mf.mo_occ > 0
+                orbv, orbo = mf.mo_coeff[:, ~occ], mf.mo_coeff[:, occ]
+                if orbv.shape[1] == 0:
+                    continue
+                with mol.with_common_orig((0, 0, 0)):
+                    dip = mol.intor_symmetric("int1e_r", comp=3)
+                h1 = lib.einsum("xpq,pa,qi->xai", dip, orbv, orbo)
+                vresp = mf.gen_response(hermi=1)
+                nvir, nocc = h1.shape[1:]
+
+                def vind(mo1):
+                    dm1 = lib.einsum("xai,pa,qi->xpq", mo1.reshape(-1, nvir, nocc) * 2, orbv, orbo)
+                    v1 = vresp(dm1 + dm1.transpose(0, 2, 1))
+                    return lib.einsum("xpq,pa,qi->xai", v1, orbv, orbo).ravel()
+
+                for kind, rhs in (("dip3", h1), ("dipz", h1[2])):
+                    for tol in (1e-9, 1e-10, 1e-12):
+                        for mc in (3, 5, 8, 12, 20):
+                            row = {}
+                            for v in NAMES:
+                                CURRENT[0] = v
+                                WARNS.clear()
+                                LAST.clear()
+                                err = None
+                                try:
+                                    cphf.solve(vind, mf.mo_energy, mf.mo_occ, rhs, max_cycle=mc, tol=tol)
+                                except Exception as e:  # noqa: BLE001
+                                    err = f"{type(e).__name__}: {str(e)[:40]}"
+                                cls = "RAISE " + err[:12] if err else ("ok" if LAST["res"] <= tol else "res>tol")
+                                row[v] = cls
+                                f.write(json.dumps(dict(key=f"{basis}|{name}|{kind}|tol{tol:g}|mc{mc}|{v}", err=err,
+                                                        nwarn=len(WARNS), nov=nvir * nocc, **LAST)) + "\n")
+                            tab[(kind, mc, row["master"], row["tree"], row["A"], row["fallback"])] += 1
+                            if row["tree"].startswith("RAISE") and not row["master"].startswith("RAISE"):
+                                print("NEW RAISE", basis, name, kind, tol, mc, "nov", nvir * nocc, row)
+    print("kind mc | master | tree | A | fallback | count")
+    for k in sorted(tab):
+        print(k, tab[k])
+
+
+if __name__ == "__main__":
+    main()

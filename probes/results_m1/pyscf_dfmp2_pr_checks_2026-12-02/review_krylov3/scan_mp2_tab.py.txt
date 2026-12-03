@@ -1,0 +1,63 @@
+"""Table of scan_mp2.py's records: per variant, solves above tol, worst and median res/tol, matvecs, gradient change."""
+import collections
+import json
+import sys
+
+import numpy
+
+
+def main():
+    rows = collections.defaultdict(dict)
+    for p in sys.argv[1:]:
+        with open(p) as f:
+            for line in f:
+                d = json.loads(line)
+                rows[d["key"]][d["variant"]] = d
+    names = ("master", "tree", "restart2", "restart3", "tight2")
+    stat = {n: dict(n=0, above=0, nmv=0, ratios=[], err=0, warn=0, dgrad=[]) for n in names}
+    for key, by in rows.items():
+        for n in names:
+            d = by[n]
+            s = stat[n]
+            if d["err"]:
+                s["err"] += 1
+                continue
+            for c in d["calls"]:
+                s["n"] += 1
+                s["nmv"] += c["nmv"]
+                tol = c["tol"] if c["tol"] else 1e-9
+                if c["res"] > tol:
+                    s["above"] += 1
+                    s["ratios"].append(c["res"] / tol)
+            s["warn"] += bool(d["nwarn"])
+            if by["restart3"]["grad"] is not None and d["grad"] is not None:
+                s["dgrad"].append(float(abs(numpy.array(d["grad"]) - numpy.array(by["restart3"]["grad"])).max()))
+    for n in names:
+        s = stat[n]
+        r = sorted(s["ratios"])
+        print("%-9s solves %3d above tol %3d (res/tol median %.3f max %.3f) matvecs %5d raised %d warned %d "
+              "max |grad - grad(restart3)| %.1e" % (
+                  n, s["n"], s["above"], r[len(r) // 2] if r else 0, r[-1] if r else 0, s["nmv"], s["err"], s["warn"],
+                  max(s["dgrad"]) if s["dgrad"] else float("nan")))
+    print("--- solves above tol in the tree: key, size, |b|, tol, res/tol and matvecs per variant")
+    for key, by in rows.items():
+        d = by["tree"]
+        if d["err"]:
+            print(key, "tree raised", d["err"])
+            continue
+        for i, c in enumerate(d["calls"]):
+            tol = c["tol"] if c["tol"] else 1e-9
+            if c["res"] > tol:
+                cells = []
+                for n in names:
+                    o = by[n]
+                    if o["err"]:
+                        cells.append("%s RAISE" % n)
+                    else:
+                        cells.append("%s %.3f/%d" % (n, o["calls"][i]["res"] / tol, o["calls"][i]["nmv"]))
+                print("%-28s n=%-4d |b| %.1e tol %g mc %s | %s" % (key, c["shape"][1], c["bnorm"], tol, c["mc"],
+                                                                 "  ".join(cells)))
+
+
+if __name__ == "__main__":
+    main()

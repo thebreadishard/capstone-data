@@ -1,0 +1,14 @@
+"""N2: is the growth of the difference at small steps the SCF's orbital-gradient tolerance, and does symmetry matter?"""
+import dfmp2_edge_probe as probe
+from dfmp2_edge_probe3 import report
+
+
+def tight(mf):
+    mf.conv_tol_grad = 1e-10
+    return mf
+
+
+for symmetry in (True, False):
+    for name, wrap in (("default conv_tol_grad", None), ("conv_tol_grad 1e-10", tight)):
+        build = probe.builder(["N", "N"], basis="631g", auxbasis="ccpvdz-jkfit", symmetry=symmetry, wrap=wrap)
+        report(f"n2 symmetry={symmetry} {name}", build, probe.N2, steps=(1e-3, 2.5e-4))

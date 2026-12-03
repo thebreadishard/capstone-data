@@ -1,0 +1,38 @@
+"""Cost of the extra get_fock() against the DF-MP2 gradient, ~180 basis functions."""
+import time
+import numpy
+from pyscf import gto, scf, mp, lib
+from pyscf.df.grad import mp2 as dfmp2_grad
+
+mol = gto.M(atom='''
+C   0.0000   0.7076   0.0000
+C   0.0000  -0.7076   0.0000
+C   1.2406   1.3968   0.0000
+C   1.2406  -1.3968   0.0000
+C  -1.2406   1.3968   0.0000
+C  -1.2406  -1.3968   0.0000
+C   2.4237   0.7024   0.0000
+C   2.4237  -0.7024   0.0000
+C  -2.4237   0.7024   0.0000
+C  -2.4237  -0.7024   0.0000
+H   1.2391   2.4858   0.0000
+H   1.2391  -2.4858   0.0000
+H  -1.2391   2.4858   0.0000
+H  -1.2391  -2.4858   0.0000
+H   3.3737   1.2321   0.0000
+H   3.3737  -1.2321   0.0000
+H  -3.3737   1.2321   0.0000
+H  -3.3737  -1.2321   0.0000''', basis='cc-pvdz', verbose=0, max_memory=4000)
+print('nao', mol.nao, 'threads', lib.num_threads())
+
+for label, mf in (('DF-HF', scf.RHF(mol).density_fit()), ('conventional HF', scf.RHF(mol))):
+    mf.kernel()
+    t0 = time.perf_counter()
+    for _ in range(3):
+        mf.get_fock()
+    print('%s: get_fock() %.2f s each' % (label, (time.perf_counter() - t0) / 3))
+    if label == 'DF-HF':
+        pt = mp.dfmp2.DFMP2(mf).run()
+        t0 = time.perf_counter()
+        dfmp2_grad.Gradients(pt).kernel()
+        print('DF-MP2 gradient (t2 already available) %.2f s' % (time.perf_counter() - t0))

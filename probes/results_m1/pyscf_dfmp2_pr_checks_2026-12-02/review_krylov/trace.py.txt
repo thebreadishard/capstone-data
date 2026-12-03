@@ -1,0 +1,31 @@
+"""Trace one adv.py case at debug verbosity: trace.py solver op rhs n seed tol max_cycle"""
+import sys
+import traceback
+
+import numpy
+from pyscf.scf import cphf
+
+import adv
+
+
+def main():
+    opk, rk, n, seed, tol, mc = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), int(sys.argv[6])
+    rng = numpy.random.default_rng(seed)
+    a = adv.operator(opk, n, rng)
+    h1 = adv.rhs(rk, n, a, rng)
+    print("cond(1+a) = %.2e, |h1| rows:" % numpy.linalg.cond(numpy.eye(n) + a), numpy.linalg.norm(h1, axis=1))
+    ref = -numpy.linalg.solve(numpy.eye(n) + a, h1.T).T
+    nocc, nvir = 3, n // 3
+    mo_energy = numpy.array([-.5] * nocc + [.5] * nvir)
+    mo_occ = numpy.array([2.] * nocc + [0.] * nvir)
+    try:
+        mo1 = cphf.solve(lambda x: x.reshape(-1, n).dot(a.T).reshape(-1, nvir, nocc), mo_energy, mo_occ,
+                         h1.reshape(-1, nvir, nocc), tol=tol, max_cycle=mc, verbose=5)[0]
+        x = mo1.reshape(ref.shape)
+        print("res", numpy.linalg.norm(x + x.dot(a.T) + h1, axis=1).max(), "dx", abs(x - ref).max())
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,48 @@
+"""The sweep's new raises, per variant, with the raising line."""
+import sys
+import traceback
+
+sys.path.insert(0, sys.path[0] + "/../review_krylov")
+import adv  # noqa: E402
+import variants  # noqa: E402
+from pyscf.scf import cphf  # noqa: E402
+
+CASES = [
+    ("rhf", "illcond", "near1e-7", 12, 0, 1e-12, 50),
+    ("rhf", "illcond", "near1e-7", 12, 0, 1e-14, 50),
+    ("rhf", "illcond", "near1e-7", 60, 2, 1e-12, 50),
+    ("rhf", "clustered", "trans", 180, 0, 1e-14, 50),
+    ("rhf", "illcond", "near1e-7", 12, 0, 1e-9, 50),
+    ("rhf", "illcond", "near1e-7", 12, 0, 1e-10, 50),
+]
+
+
+def main():
+    for name in ("tree", "A", "B", "master"):
+        variants.install(name)
+        for case in CASES:
+            d = adv.run_case(*case)
+            print(name, d["key"], "res %.2e nmv %d warn %d err %s" % (d["res"], d["nmv"], d["nwarn"], d["err"]))
+    variants.install("tree")
+    orig = adv.run_case
+
+    import numpy
+    real = numpy.linalg.solve
+
+    def loud(a, b):
+        try:
+            return real(a, b)
+        except numpy.linalg.LinAlgError:
+            tb = traceback.extract_stack()
+            for fr in tb[-6:-1]:
+                print("    at", fr.filename.split("/")[-1], fr.lineno, fr.name)
+            print("    cond-ish: shape", a.shape, "svals min/max", numpy.linalg.svd(a, compute_uv=False)[[-1, 0]])
+            raise
+
+    numpy.linalg.solve = loud
+    orig(*CASES[0])
+    orig(*CASES[3])
+
+
+if __name__ == "__main__":
+    main()

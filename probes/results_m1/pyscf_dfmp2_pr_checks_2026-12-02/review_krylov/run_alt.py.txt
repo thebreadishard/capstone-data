@@ -1,0 +1,23 @@
+"""Reviewer's sketch of the alternative: leave cphf's lindep at eps, make lib.krylov's loop stop on linear
+dependence relative to the right-hand side's squared norm, so that the existing restart (which starts from a
+residual of norm ~1e-8) is not ended after one cycle.  Usage: run_alt.py script.py args...
+Patches the function in memory only; no file of the tree is touched."""
+import inspect
+import runpy
+import sys
+
+from pyscf import lib
+from pyscf.lib import linalg_helper
+
+src = inspect.getsource(linalg_helper.krylov)
+old1 = "    if max_innerprod < tol**2:\n        # The right-hand side is below"
+old2 = "        if max_innerprod < lindep:\n            log.debug('krylov iteration stopped for linear dependence.')"
+if src.count(old1) != 1 or src.count(old2) != 1:
+    raise RuntimeError("anchors not found")
+src = src.replace(old1, "    lindep_stop = lindep * max_innerprod\n" + old1)
+src = src.replace(old2, old2.replace("< lindep:", "< lindep_stop:"))
+exec(compile(src, "krylov_alt", "exec"), linalg_helper.__dict__)  # noqa: S102  in-memory experiment
+lib.krylov = linalg_helper.krylov
+
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")

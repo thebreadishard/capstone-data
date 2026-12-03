@@ -1,0 +1,47 @@
+"""Outcome transitions master -> X on the keys present in every file, per tolerance."""
+import collections
+import json
+import sys
+
+
+def load(p):
+    out = {}
+    with open(p) as f:
+        for line in list(f)[1:]:
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            out[d["key"]] = d
+    return out
+
+
+def cls(d):
+    if d["err"]:
+        return "raise"
+    return "ok" if d["res"] <= d["tol"] else "res>tol"
+
+
+def main():
+    files = [load(p) for p in sys.argv[1:]]
+    common = set(files[0])
+    for f in files[1:]:
+        common &= set(f)
+    print("common cases:", len(common))
+    for name, f in zip(sys.argv[2:], files[1:]):
+        tab = collections.Counter()
+        nmv = [0, 0]
+        for k in common:
+            m, c = files[0][k], f[k]
+            tab[(k.split("|")[5], cls(m), cls(c))] += 1
+            if not m["err"] and not c["err"]:
+                nmv[0] += m["nmv"]
+                nmv[1] += c["nmv"]
+        print("==", name, " matvecs where neither raises: master %d, this %d" % tuple(nmv))
+        for key in sorted(tab):
+            flag = "   <-- worse" if key[1] != "raise" and key[2] == "raise" or (key[1] == "ok" and key[2] != "ok") else ""
+            print("  %-9s master=%-8s -> %-8s %5d%s" % (*key, tab[key], flag))
+
+
+if __name__ == "__main__":
+    main()

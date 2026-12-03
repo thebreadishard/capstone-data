@@ -1,0 +1,56 @@
+"""Tabulate master vs changed adv outputs: error types, new raises, res-worse by tolerance."""
+import collections
+import json
+import sys
+
+
+def load(p):
+    with open(p) as f:
+        return {d["key"]: d for d in [json.loads(x) for x in f][1:]}
+
+
+def main():
+    m, c = load(sys.argv[1]), load(sys.argv[2])
+    errs = collections.Counter()
+    for k in m:
+        em = (m[k]["err"] or "ok")[:45]
+        ec = (c[k]["err"] or "ok")[:45]
+        errs[(em, ec)] += 1
+    for k, v in sorted(errs.items()):
+        print(v, k)
+    print("--- new raises")
+    for k in m:
+        if c[k]["err"] and not m[k]["err"]:
+            print(k, "| master res %.2e w%d nmv %d | %s nmv %d" % (
+                m[k]["res"], m[k]["nwarn"], m[k]["nmv"], c[k]["err"][:60], c[k]["nmv"]))
+    print("--- master ok (res<=tol), changed not")
+    n = 0
+    for k in m:
+        if not m[k]["err"] and m[k]["res"] <= m[k]["tol"] and (c[k]["err"] or c[k]["res"] > c[k]["tol"]):
+            n += 1
+            print(k, "| master %.2e | changed %.2e %s" % (m[k]["res"], c[k]["res"], c[k]["err"]))
+    print(n)
+    print("--- res worse by >3x and above tol, grouped (op, tol)")
+    g = collections.Counter()
+    ratio = collections.defaultdict(list)
+    for k in m:
+        if m[k]["err"] or c[k]["err"]:
+            continue
+        if c[k]["res"] > c[k]["tol"] and c[k]["res"] > 3 * m[k]["res"]:
+            key = (k.split("|")[0], k.split("|")[1], k.split("|")[5])
+            g[key] += 1
+            ratio[key].append(c[k]["res"] / m[k]["res"])
+    for key, v in sorted(g.items()):
+        print(v, key, "max ratio %.1f" % max(ratio[key]))
+    print("--- master not ok, changed ok:", sum(
+        1 for k in m if (m[k]["err"] or m[k]["res"] > m[k]["tol"]) and not c[k]["err"] and c[k]["res"] <= c[k]["tol"]))
+    print("--- matvecs total master %d changed %d" % (sum(d["nmv"] for d in m.values()), sum(d["nmv"] for d in c.values())))
+    worse_mv = [(c[k]["nmv"] / max(m[k]["nmv"], 1), k, m[k]["nmv"], c[k]["nmv"], m[k]["res"], c[k]["res"]) for k in m
+                if not c[k]["err"] and not m[k]["err"]]
+    worse_mv.sort(reverse=True)
+    for w in worse_mv[:12]:
+        print("nmv x%.1f %s %d->%d res %.1e->%.1e" % w)
+
+
+if __name__ == "__main__":
+    main()

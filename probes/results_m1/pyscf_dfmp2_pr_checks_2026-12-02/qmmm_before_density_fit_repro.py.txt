@@ -1,0 +1,43 @@
+"""Point charges added before density_fit(): same energy as the other order, but the gradient loses the charges' terms."""
+import numpy
+import pyscf
+from pyscf import gto, qmmm, scf
+
+ATOMS = ["O", "H", "H"]
+COORDS = numpy.array([[0.0, 0.0, 0.0], [0.1, -0.8, 0.55], [0.0, 0.7, 0.6]])
+CHARGE_AT, CHARGE = [(0.5, 0.6, 0.1)], [-0.1]
+STEP = 1e-3
+
+
+def qmmm_then_df(mol):
+    return qmmm.add_mm_charges(scf.RHF(mol), CHARGE_AT, CHARGE, unit="Angstrom").density_fit()
+
+
+def df_then_qmmm(mol):
+    return qmmm.add_mm_charges(scf.RHF(mol).density_fit(), CHARGE_AT, CHARGE, unit="Angstrom")
+
+
+def converged(build, coords):
+    mol = gto.M(atom=list(zip(ATOMS, coords)), basis="6-31g", verbose=0)
+    return build(mol).run(conv_tol=1e-12)
+
+
+def numeric_gradient(build):
+    grad = numpy.zeros_like(COORDS)
+    for atom in range(len(ATOMS)):
+        for axis in range(3):
+            plus, minus = COORDS.copy(), COORDS.copy()
+            plus[atom, axis] += STEP
+            minus[atom, axis] -= STEP
+            slope = (converged(build, plus).e_tot - converged(build, minus).e_tot) / (2 * STEP)
+            grad[atom, axis] = slope * pyscf.lib.param.BOHR
+    return grad
+
+
+print("pyscf", pyscf.__version__)
+for build in (df_then_qmmm, qmmm_then_df):
+    mf = converged(build, COORDS)
+    grad = mf.nuc_grad_method()
+    error = abs(grad.kernel() - numeric_gradient(build)).max()
+    print(f"{build.__name__}: {type(mf).__name__}, E = {mf.e_tot:.10f}, gradient class {type(grad).__name__} "
+          f"in {type(grad).__module__}, max|analytic - numeric| = {error:.1e} Eh/bohr")

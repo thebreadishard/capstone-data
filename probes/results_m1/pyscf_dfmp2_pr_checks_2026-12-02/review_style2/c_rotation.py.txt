@@ -1,0 +1,44 @@
+"""test_requires_canonical_orbitals: old vs new grad_elec, energy invariance, off-diagonal size."""
+import sys
+import importlib.util
+from functools import reduce
+import numpy
+from pyscf import gto, scf, mp
+from pyscf.df.grad import mp2 as new_mod
+
+spec = importlib.util.spec_from_file_location('old_dfmp2_grad', sys.argv[1])
+old_mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(old_mod)
+# the old module re-installs its class on DFRMP2 at import; restore the new one
+mp.dfmp2.DFRMP2.Gradients = mp.dfmp2.DFRMP2.nuc_grad_method
+
+mol = gto.M(atom='O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6', basis='6-31g', verbose=0)
+mf = scf.RHF(mol).density_fit(auxbasis='ccpvdz-jkfit')
+mf.conv_tol = 1e-13
+mf.kernel()
+mo_coeff = mf.mo_coeff.copy()
+c, s = numpy.cos(.3), numpy.sin(.3)
+mo_coeff[:,[3,4]] = mf.mo_coeff[:,[3,4]].dot([[c, -s], [s, c]])
+print('mo_energy[3,4] =', mf.mo_energy[3:5], ' nocc =', mol.nelectron // 2)
+
+ref = mp.dfmp2.DFMP2(mf).run()
+pt = mp.dfmp2.DFMP2(mf, mo_coeff=mo_coeff).run()
+print('E_corr canonical %.10f rotated %.10f diff %.2e' % (ref.e_corr, pt.e_corr, pt.e_corr - ref.e_corr))
+f = reduce(numpy.dot, (mo_coeff.T, mf.get_fock(), mo_coeff))
+print('off-diagonal max in rotated basis: %.3e' % abs(f - numpy.diag(f.diagonal())).max())
+
+g_ref = new_mod.Gradients(ref).kernel()
+try:
+    g_old = old_mod.Gradients(pt).kernel()
+    print('OLD code: no error, |g_old - g_canonical| = %.3e' % abs(g_old - g_ref).max())
+except RuntimeError as err:
+    print('OLD code raised:', err)
+try:
+    new_mod.Gradients(pt).kernel()
+    print('NEW code: no error')
+except RuntimeError as err:
+    print('NEW code raised:', err)
+
+# What MP2 energy does the rotated run report, and the semicanonical MP2 energy from DFMP2's
+# energy() with the rotated mo_energy diagonal? (is the test state a valid MP2?)
+print('rotated-run mo_energy used:', pt.mo_energy[3:5] if pt.mo_energy is not None else None)

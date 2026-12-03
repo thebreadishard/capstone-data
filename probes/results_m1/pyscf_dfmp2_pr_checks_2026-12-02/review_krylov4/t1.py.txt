@@ -1,0 +1,193 @@
+"""Step 1: the six tests of the commit's test files, run against the pyscf on PYTHONPATH and against in-memory variants
+of the commit's linalg_helper.py; plus the measured value behind each assertion.
+
+usage: t1.py <tree whose TEST FILES are used (the commit)>
+"""
+import importlib.util
+import io
+import os
+import sys
+import types
+import unittest
+import warnings
+
+import numpy
+import pyscf
+from pyscf import lib
+from pyscf.lib import linalg_helper as LH
+
+warnings.simplefilter("ignore")
+TESTTREE = sys.argv[1]
+COMMIT_SRC = open(os.path.join(TESTTREE, "pyscf/lib/linalg_helper.py")).read()
+EPS = numpy.finfo(float).eps
+TESTS_LH = ["test_krylov_restart_recovers", "test_krylov_restart_small_residual", "test_krylov_restart_with_x0",
+            "test_krylov_fallback_after_max_cycle", "test_krylov_fallback_dependent_trial_vectors"]
+TESTS_CPHF = ["test_rhf_single_rhs_restart"]
+
+
+def variant(name, edits):
+    src = COMMIT_SRC
+    for old, new in edits:
+        if src.count(old) != 1:
+            raise RuntimeError("anchor not unique in %s: %r (%d)" % (name, old[:50], src.count(old)))
+        src = src.replace(old, new)
+    mod = types.ModuleType("pyscf.lib._lh_" + name)
+    mod.__package__ = "pyscf.lib"
+    mod.__file__ = "<variant %s>" % name
+    mod.HITS = []
+    exec(compile(src, mod.__file__, "exec"), mod.__dict__)
+    return mod
+
+
+EXC = """            try:
+                ck = numpy.linalg.solve(h_k, g_k)
+            except numpy.linalg.LinAlgError:
+                # Linearly dependent trial vectors in the shared subspace.
+                # Leave this RHS to the fresh single-RHS solve below.
+                new_dir1[k] = []
+                continue
+"""
+VARIANTS = {
+    "commit_src": [],
+    "count_c": [(EXC, EXC.replace("                new_dir1[k] = []\n", "                HITS.append((k, cycle))\n                new_dir1[k] = []\n"))],
+    "no_c (hunk c reverted)": [(EXC, "            ck = numpy.linalg.solve(h_k, g_k)\n")],
+    "no_rel (dir1 test absolute)": [("if nsq > lindep * rnorm**2:", "if nsq > lindep:")],
+    "no_nd (innerprod whole)": [("_per_rhs_refine(aop, _b, xs, ax, innerprod[:nd], c,", "_per_rhs_refine(aop, _b, xs, ax, innerprod, c,")],
+    "no_scale (restart unscaled)": [
+        ("dx = krylov(aop, r/r_norm, x0=None, tol=tol/r_norm, max_cycle=max_cycle,", "dx = krylov(aop, r, x0=None, tol=tol, max_cycle=max_cycle,"),
+        ("restart=restart-1, _scale=_scale*r_norm)\n        x = x + dx * r_norm", "restart=restart-1, _scale=_scale)\n        x = x + dx"),
+    ],
+}
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_tests(mod, names):
+    out = []
+    for n in names:
+        suite = unittest.TestSuite([mod.KnownValues(n)])
+        res = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+        if res.wasSuccessful():
+            out.append("pass")
+        else:
+            tb = (res.failures + res.errors)[0][1].strip().splitlines()[-1]
+            out.append("FAIL[" + tb[:70] + "]")
+    return out
+
+
+def measured(K):
+    """The quantity each assertion bounds, with the solver K."""
+    rows = []
+    # restart_recovers
+    rng = numpy.random.RandomState(0)
+    n = 60
+    a = rng.randn(n, n) * .1 + numpy.diag(rng.randn(n) * .05)
+    b = rng.randn(n)
+    aop = lambda x: x.dot(a.T)
+    try:
+        K(aop, b, tol=1e-8, max_cycle=20, restart=0, verbose=0)
+        first = "no raise"
+    except RuntimeError:
+        first = "RuntimeError"
+    try:
+        c = K(aop, b, tol=1e-8, max_cycle=20, restart=3, verbose=0)
+        rows.append("restart_recovers: restart=0 %s; |r|=%.3e (bound < 1e-8)" % (first, numpy.linalg.norm(aop(c) + c - b)))
+    except Exception as e:  # noqa: BLE001
+        rows.append("restart_recovers: restart=0 %s; restart=3 %s" % (first, type(e).__name__))
+    # restart_small_residual
+    tol = 1e-10
+    lindep = max(tol**2, EPS)
+    numpy.random.seed(3)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    b = numpy.random.randn(n)
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b)
+    aop = lambda x: x.dot(a.T)
+    c0 = K(aop, b, tol=tol, lindep=lindep, restart=0, verbose=0)
+    c1 = K(aop, b, tol=tol, lindep=lindep, restart=1, verbose=0)
+    rows.append("restart_small_residual: restart=0 err %.3e (bound > 1e-9), restart=1 err %.3e (bound < 5e-10), |r| %.3e" % (
+        abs(ref - c0).max(), abs(ref - c1).max(), numpy.linalg.norm(aop(c1) + c1 - b)))
+    # with x0
+    tol = 1e-9
+    lindep = max(tol**2, EPS)
+    rng = numpy.random.default_rng(0)
+    n = 40
+    a = rng.random((n, n)) * (1.2 / n)
+    a = a + a.T
+    b = rng.standard_normal((4, n))
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+    x0 = ref + 1e-6 * rng.standard_normal(ref.shape)
+    aop = lambda x: x.dot(a.T)
+    rows.append("restart_with_x0: " + resid(K, aop, b, tol, lindep, x0=x0) + " (bound < tol)")
+    # fallback after max_cycle
+    rng = numpy.random.default_rng(0)
+    n = 12
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    a = (q * numpy.repeat([.1, .5, 1.5], 4)).dot(q.T)
+    base = rng.standard_normal((4, n))
+    mix = rng.standard_normal((2, 4))
+    b = 1e5 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+    aop = lambda x: x.dot(a.T)
+    rows.append("fallback_after_max_cycle: " + resid(K, aop, b, tol, lindep) + " (bound < 10 tol)")
+    # dependent trial vectors
+    rng = numpy.random.default_rng(12)
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    ev = numpy.repeat([.1, .5, 1.5], 5)[:n] + 1e-9 * rng.standard_normal(n)
+    a = (q * ev).dot(q.T)
+    b = rng.standard_normal((4, n)) * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    aop = lambda x: x.dot(a.T)
+    rows.append("fallback_dependent_trial_vectors: " + resid(K, aop, b, tol, lindep) + " (bound < tol); eigenvalue clusters "
+                + str([int(numpy.sum(abs(ev - v) < 1e-6)) for v in (.1, .5, 1.5)]))
+    return rows
+
+
+def resid(K, aop, b, tol, lindep, **kw):
+    try:
+        c = K(aop, b, tol=tol, lindep=lindep, verbose=0, **kw)
+    except Exception as e:  # noqa: BLE001
+        return "RAISED " + type(e).__name__ + ": " + str(e)[:40]
+    return "max|r|/tol = %.4g" % (numpy.linalg.norm(aop(c) + c - b, axis=1).max() / tol)
+
+
+def main():
+    print("pyscf code:", os.path.dirname(pyscf.__file__), " threads:", lib.num_threads(), " OMP:", os.environ.get("OMP_NUM_THREADS"))
+    tlh = load(os.path.join(TESTTREE, "pyscf/lib/test/test_linalg_helper.py"), "t_lh")
+    tcp = load(os.path.join(TESTTREE, "pyscf/scf/test/test_cphf.py"), "t_cphf")
+    print("  tests, code on PYTHONPATH:")
+    for n, r in zip(TESTS_LH + TESTS_CPHF, run_tests(tlh, TESTS_LH) + run_tests(tcp, TESTS_CPHF)):
+        print("    %-45s %s" % (n, r))
+    print("  measured, code on PYTHONPATH:")
+    for row in measured(LH.krylov):
+        print("    " + row)
+    if "--variants" not in sys.argv:
+        return
+    saved = lib.krylov
+    for name, edits in VARIANTS.items():
+        mod = variant(name, edits)
+        tlh.linalg_helper = mod
+        lib.krylov = mod.krylov
+        r = run_tests(tlh, TESTS_LH) + run_tests(tcp, TESTS_CPHF)
+        hits = list(mod.HITS)
+        lib.krylov = saved
+        print("  variant %-28s %s" % (name, " ".join("%s=%s" % (t.replace("test_krylov_", "").replace("test_", ""), x) for t, x in zip(TESTS_LH + TESTS_CPHF, r))))
+        if name == "count_c":
+            print("     except-branch hits (rhs, cycle) over the six tests:", hits)
+            mod.HITS.clear()
+            tlh.linalg_helper = mod
+            run_tests(tlh, ["test_krylov_fallback_dependent_trial_vectors"])
+            print("     except-branch hits in test_krylov_fallback_dependent_trial_vectors alone:", list(mod.HITS))
+        if name.startswith("no_c"):
+            for row in measured(mod.krylov):
+                if row.startswith("fallback_dep"):
+                    print("     " + row)
+    tlh.linalg_helper = LH
+
+
+if __name__ == "__main__":
+    main()

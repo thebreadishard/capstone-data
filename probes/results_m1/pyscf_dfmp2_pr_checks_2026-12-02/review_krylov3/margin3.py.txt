@@ -1,0 +1,105 @@
+"""Margins and seed dependence of the five new/changed tests, master against the tree; and an x0 case."""
+import warnings
+
+import numpy
+
+import trees
+from pyscf.lib import logger
+
+logger.Logger.warn = lambda self, msg, *args: None
+warnings.simplefilter("ignore")
+EPS = numpy.finfo(float).eps
+KS = {name: trees.krylov(name) for name in ("master", "tree")}
+
+
+def guarded(job):
+    try:
+        return job()
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__
+
+
+def recovers(k, seed, restart, max_cycle=20, tol=1e-8):
+    rng = numpy.random.RandomState(seed)
+    n = 60
+    a = rng.randn(n, n) * .1 + numpy.diag(rng.randn(n) * .05)
+    b = rng.randn(n)
+    aop = lambda x: x.dot(a.T)  # noqa: E731
+    c = k(aop, b, tol=tol, max_cycle=max_cycle, restart=restart, verbose=0)
+    return numpy.linalg.norm(aop(c) + c - b) / tol
+
+
+def small_residual(k, seed, restart, tol=1e-10):
+    lindep = max(tol**2, EPS)
+    numpy.random.seed(seed)
+    n = 12
+    a = numpy.random.random((n, n)) * .1
+    a = a + a.T
+    b = numpy.random.randn(n)
+    ref = numpy.linalg.solve(numpy.eye(n) + a, b)
+    c = k(lambda x: x.dot(a.T), b, tol=tol, lindep=lindep, restart=restart, verbose=0)
+    return abs(ref - c).max()
+
+
+def problem(seed, kind):
+    rng = numpy.random.default_rng(seed)
+    n = 12
+    q = numpy.linalg.qr(rng.standard_normal((n, n)))[0]
+    a = (q * numpy.repeat([.1, .5, 1.5], 4)).dot(q.T)
+    if kind == "max_cycle":
+        base = rng.standard_normal((4, n))
+        mix = rng.standard_normal((2, 4))
+        b = 1e5 * numpy.vstack([base, mix.dot(base) + 1e-7 * rng.standard_normal((2, n))])
+    else:
+        b = rng.standard_normal((4, n)) * numpy.array([1e4, 1., 1e-5, 1e-8])[:, None]
+    return a, b
+
+
+def fallback(k, seed, kind, tol=1e-9):
+    a, b = problem(seed, kind)
+    c = k(lambda x: x.dot(a.T), b, tol=tol, lindep=max(tol**2, EPS), verbose=0)
+    return numpy.linalg.norm(c.dot(a.T) + c - b, axis=1).max() / tol
+
+
+def show(label, f, seeds, bound, fmt="%.2e"):
+    for name, k in KS.items():
+        vals = [guarded(lambda s=s: f(k, s)) for s in seeds]
+        nums = [v for v in vals if not isinstance(v, str)]
+        raises = [v for v in vals if isinstance(v, str)]
+        print("  %-6s %s: first seeds %s | of %d: pass(<%g) %d, raise %s, max %s" % (
+            name, label, [v if isinstance(v, str) else fmt % v for v in vals[:6]], len(vals), bound,
+            sum(v < bound for v in nums), dict((r, raises.count(r)) for r in set(raises)),
+            fmt % max(nums) if nums else "-"))
+
+
+def main():
+    print("test_krylov_restart_recovers: residual/tol at seed 0 (max_cycle 20, restart 0..4); bound 1")
+    for name, k in KS.items():
+        print("  ", name, [guarded(lambda r=r: "%.3f" % recovers(k, 0, r)) for r in range(5)])
+    show("recovers restart=3 res/tol", lambda k, s: recovers(k, s, 3), range(50), 1., "%.3f")
+    show("recovers restart=0 (must raise)", lambda k, s: recovers(k, s, 0), range(50), 1., "%.3f")
+    print("test_krylov_restart_small_residual (seed 3): restart=0 error must be > 1e-9, restart=1 error < 5e-10")
+    show("restart=0 err", lambda k, s: small_residual(k, s, 0), [3] + list(range(50)), 1e-9)
+    show("restart=1 err", lambda k, s: small_residual(k, s, 1), [3] + list(range(50)), 5e-10)
+    print("test_krylov_fallback_after_max_cycle (seed 0): res/tol, bound 10")
+    show("max_cycle", lambda k, s: fallback(k, s, "max_cycle"), range(50), 10., "%.3f")
+    show("max_cycle (bound 1)", lambda k, s: fallback(k, s, "max_cycle"), range(50), 1., "%.3f")
+    print("test_krylov_fallback_dependent_trial_vectors (seed 0): res/tol, bound 1")
+    show("dependent", lambda k, s: fallback(k, s, "dependent"), range(50), 1., "%.3f")
+    print("candidate x0 test: 4 rhs, x0 = exact + 1e-6 noise, max_cycle 3 and 20, tol 1e-9: res/tol")
+    for mc in (3, 20):
+        def x0case(k, seed, mc=mc, tol=1e-9):
+            rng = numpy.random.default_rng(seed)
+            n = 40
+            a = rng.random((n, n)) * (1.2 / n)
+            a = a + a.T
+            b = rng.standard_normal((4, n))
+            ref = numpy.linalg.solve(numpy.eye(n) + a, b.T).T
+            x0 = ref + 1e-6 * rng.standard_normal(ref.shape)
+            x = k(lambda v: v.dot(a.T), b, x0=x0, tol=tol, lindep=max(tol**2, EPS), max_cycle=mc, verbose=0)
+            return numpy.linalg.norm(x.dot(a.T) + x - b, axis=1).max() / tol
+        show("x0 mc=%d" % mc, x0case, range(50), 1., "%.3f")
+
+
+if __name__ == "__main__":
+    main()

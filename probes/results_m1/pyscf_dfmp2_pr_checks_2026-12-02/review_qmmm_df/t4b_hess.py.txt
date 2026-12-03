@@ -1,0 +1,129 @@
+import os
+import sys
+import numpy
+from pyscf import scf, dft, lib, df, sgx, mcscf, gto
+from pyscf.df import df_jk
+from pyscf.qmmm import itrf
+from pyscf.hessian import rhf as rhf_hess
+from common import water, COORDS, CHARGES, ATOM
+
+MASTER = bool(os.environ.get('MASTER'))
+if MASTER:
+    del itrf.QMMMSCF.density_fit
+    del itrf.QMMMSCF.Hessian
+    print('*** master behaviour (new methods removed)')
+
+
+def q(mf):
+    return itrf.add_mm_charges(mf, COORDS, CHARGES, unit="Angstrom")
+
+
+def geom(ia, x, h):
+    c = water().atom_coords()  # bohr
+    c = c.copy()
+    c[ia, x] += h
+    return gto.M(atom=[(a, r) for a, r in zip(['O', 'H', 'H'], c)], unit='Bohr', basis='6-31g', verbose=0)
+
+
+def grad_at(build, m):
+    mf = build(m)
+    mf.conv_tol = 1e-12
+    mf.kernel()
+    return mf.nuc_grad_method().kernel()
+
+
+if 'fd' in sys.argv:
+    # plain Hessian (constructed directly, bypassing mf.Hessian) vs FD of QM/MM gradient
+    build = lambda m: q(scf.RHF(m))
+    mf = build(water())
+    mf.conv_tol = 1e-12
+    mf.kernel()
+    h_plain = rhf_hess.Hessian(mf).kernel()  # (natm,natm,3,3)
+    mfv = scf.RHF(water()).run(conv_tol=1e-12)
+    h_vac = mfv.Hessian().kernel()
+    print('max|h_plain(on QMMM mf) - h_vacuum| =', abs(h_plain - h_vac).max())
+    step = 1e-3
+    for ia, x in [(0, 2), (1, 1), (2, 0)]:
+        gp = grad_at(build, geom(ia, x, +step))
+        gm = grad_at(build, geom(ia, x, -step))
+        col_fd = (gp - gm) / (2 * step)  # d g[jb,y] / d R[ia,x]
+        col_an = h_plain[ia, :, x, :]
+        print(f'column atom {ia} xyz {x}: max|plain - fd| = {abs(col_an - col_fd).max():.3e}   max|fd| = {abs(col_fd).max():.3f}')
+    # same thing, vacuum, as a control of the FD itself
+    buildv = lambda m: scf.RHF(m)
+    gp = grad_at(buildv, geom(0, 2, +step))
+    gm = grad_at(buildv, geom(0, 2, -step))
+    print('control vacuum column (0,z): max|an - fd| =', abs(h_vac[0, :, 2, :] - (gp - gm) / (2 * step)).max())
+
+if 'mro' in sys.argv:
+    m = water()
+    mo = water(charge=1, spin=1)
+    cases = {
+        'RHF q': lambda: q(scf.RHF(m)),
+        'RHF q.df': lambda: q(scf.RHF(m)).density_fit(),
+        'RHF df.q': lambda: q(scf.RHF(m).density_fit()),
+        'RHF df_jk.density_fit(q)': lambda: df_jk.density_fit(q(scf.RHF(m))),
+        'UHF q': lambda: q(scf.UHF(mo)),
+        'UHF q.df': lambda: q(scf.UHF(mo)).density_fit(),
+        'ROHF q': lambda: q(scf.ROHF(mo)),
+        'ROHF q.df': lambda: q(scf.ROHF(mo)).density_fit(),
+        'RKS q': lambda: q(dft.RKS(m, xc='pbe')),
+        'RKS df.q': lambda: q(dft.RKS(m, xc='pbe').density_fit()),
+        'UKS q.df': lambda: q(dft.UKS(mo, xc='pbe')).density_fit(),
+        'GHF q': lambda: q(scf.GHF(m)),
+        'RHF q.newton': lambda: q(scf.RHF(m)).newton(),
+        'RHF q.newton.df': lambda: q(scf.RHF(m)).newton().density_fit(),
+        'RHF q.PCM': lambda: q(scf.RHF(m)).PCM(),
+        'RHF PCM.q': lambda: q(scf.RHF(m).PCM()),
+        'RHF q.ddCOSMO': lambda: q(scf.RHF(m)).ddCOSMO(),
+        'RHF sgx(q)': lambda: sgx.sgx_fit(q(scf.RHF(m))),
+        'RHF q.as_scanner': lambda: q(scf.RHF(m)).as_scanner(),
+        'RHF q.to_uhf': lambda: q(scf.RHF(m)).to_uhf(),
+        'plain RHF': lambda: scf.RHF(m),
+        'plain ROHF': lambda: scf.ROHF(mo),
+        'plain GHF': lambda: scf.GHF(m),
+    }
+    for name, b in cases.items():
+        mf = b()
+        try:
+            h = mf.Hessian()
+            print(f'{name:26s} {mf.__class__.__name__:24s} Hessian() -> {type(h).__module__}.{type(h).__name__}  (NO refusal)')
+        except Exception as ex:
+            print(f'{name:26s} {mf.__class__.__name__:24s} {type(ex).__name__}: {str(ex)[:60]!r}')
+    # PCM hessian kernel with QMMM underneath
+    mf = q(scf.RHF(m)).PCM().run()
+    try:
+        h = mf.Hessian().kernel()
+        print('q.PCM Hessian().kernel() ran', h.shape)
+    except Exception as ex:
+        print('q.PCM Hessian().kernel():', type(ex).__name__, str(ex)[:80])
+
+if 'ucasci' in sys.argv:
+    def build(m):
+        mf = q(dft.UKS(m, xc='pbe'))
+        mf.conv_tol = 1e-11
+        mf.kernel()
+        return mf
+    try:
+        mf = build(water())
+        mc = mcscf.UCASCI(mf, 4, 4).run()
+        g = mc.nuc_grad_method().kernel()
+        es = []
+        for s in (1, -1):
+            mm = geom(0, 2, s * 1e-3)
+            es.append(mcscf.UCASCI(build(mm), 4, 4).run().e_tot)
+        fd = (es[0] - es[1]) / 2e-3
+        print(f'UKS-UCASCI + QMMM: grad class {mc.nuc_grad_method().__class__.__name__} g02={g[0,2]:+.7f} fd={fd:+.7f} d={g[0,2]-fd:+.2e}')
+    except Exception as ex:
+        import traceback
+        traceback.print_exc(limit=4)
+        print('UKS-UCASCI + QMMM:', type(ex).__name__, str(ex)[:120])
+
+if 'geomopt' in sys.argv:
+    from pyscf.geomopt import geometric_solver
+    mf = q(scf.RHF(water()))
+    try:
+        mol1 = geometric_solver.optimize(mf, maxsteps=1, hessian=True)
+        print('geomeTRIC hessian=True ran')
+    except Exception as ex:
+        print('geomeTRIC hessian=True:', type(ex).__name__, str(ex)[:150])

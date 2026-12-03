@@ -1,0 +1,30 @@
+import sys
+import numpy
+from pyscf import gto, scf, mp
+
+print('df.grad.mp2 loaded at start:', 'pyscf.df.grad.mp2' in sys.modules)
+mol = gto.M(atom='O 0 0 0; H 0.1 -0.8 0.55; H 0 0.7 0.6', basis='6-31g', verbose=0)
+pt = mp.MP2(scf.RHF(mol).density_fit().run()).run()
+print('type', type(pt))
+print('class attr before import:', type(pt).__dict__['Gradients'])
+g1obj = pt.Gradients()
+print('Gradients() ->', type(g1obj))
+g1 = g1obj.kernel()
+g2 = pt.nuc_grad_method().kernel()
+print('|Gradients - nuc_grad_method| =', abs(g1 - g2).max())
+sc = pt.Gradients().as_scanner()
+e, g3 = sc(mol)
+print('scanner e', e, 'e_tot', pt.e_tot, '|g3-g1|', abs(g3 - g1).max())
+mol2 = mol.set_geom_('O 0 0 0.01; H 0.1 -0.8 0.55; H 0 0.7 0.6', inplace=False)
+e2, g4 = sc(mol2)
+print('scanner second geom e', e2, 'g norm', abs(g4).max())
+
+from pyscf.df.grad import mp2 as dfmp2_grad
+print('class attr after import:', type(pt).__dict__['Gradients'])
+g5obj = pt.Gradients()
+print('after import Gradients() ->', type(g5obj), type(g5obj) is type(g1obj))
+g5 = g5obj.kernel()
+print('|after - before| =', abs(g5 - g1).max())
+# conventional MP2 Gradients in a fresh-ish context
+pt0 = mp.MP2(scf.RHF(mol).run()).run()
+print('conventional MP2 Gradients:', type(pt0.Gradients()))

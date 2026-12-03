@@ -1,0 +1,112 @@
+"""Review probe for test_df_mp2_grad_qmmm (read-only against the worktree)."""
+import sys
+
+import numpy
+from pyscf import df, gto, lib, mp, qmmm, scf
+from pyscf.df.grad import mp2 as dfmp2_grad
+from pyscf.df.test import test_df_mp2_grad as T
+
+AUX = T.AUXBASIS
+MMC = [(0.5, 0.6, 0.1)]
+MMQ = [-0.1]
+
+
+def build(mol, order="df_first", unit="Angstrom", charge=True):
+    if order == "df_first":
+        mf = scf.RHF(mol).density_fit(auxbasis=AUX)
+        if charge:
+            mf = qmmm.add_mm_charges(mf, MMC, MMQ, unit=unit)
+    else:
+        mf = scf.RHF(mol)
+        if charge:
+            mf = qmmm.add_mm_charges(mf, MMC, MMQ, unit=unit)
+        mf = mf.density_fit(auxbasis=AUX)
+    mf.conv_tol = 1e-13
+    mf.kernel()
+    return mp.dfmp2.DFMP2(mf)
+
+
+def main():
+    print("threads", lib.num_threads())
+    mol = T.make_mol()
+    coords = mol.atom_coords()
+
+    # 1a. charge positions in reference and in displaced molecules
+    ref_pt = build(mol)
+    ref_mm = ref_pt._scf.mm_mol.atom_coords()
+    print("mm coords (bohr) reference:", ref_mm)
+    worst = 0.0
+    for i in range(3):
+        for x in range(3):
+            for s in (1e-3, -1e-3):
+                c = coords.copy()
+                c[i, x] += s
+                m = T.make_mol(c)
+                mf = qmmm.add_mm_charges(scf.RHF(m).density_fit(auxbasis=AUX), MMC, MMQ, unit="Angstrom")
+                worst = max(worst, abs(mf.mm_mol.atom_coords() - ref_mm).max())
+    print("max |mm coords displaced - reference|:", worst)
+    m = T.make_mol(coords)
+    mf_none = qmmm.add_mm_charges(scf.RHF(m), MMC, MMQ)
+    print("unit=None on a Bohr molecule would put the charge at:", mf_none.mm_mol.atom_coords())
+
+    # 1b. classes
+    for order in ("df_first", "qmmm_first"):
+        pt = build(mol, order).run()
+        g = pt.nuc_grad_method()
+        mfg = pt._scf.nuc_grad_method()
+        print("ORDER", order)
+        print("  scf class:", type(pt._scf).__name__, [c.__name__ for c in type(pt._scf).__mro__][:6])
+        print("  is QMMM:", isinstance(pt._scf, qmmm.itrf.QMMM), " is _DFHF:", isinstance(pt._scf, df.df_jk._DFHF),
+              " only_dfj:", pt._scf.only_dfj, " scf.with_df.auxbasis:", pt._scf.with_df.auxbasis)
+        print("  mp class:", type(pt).__name__, " mp.with_df is scf.with_df:", pt.with_df is pt._scf.with_df,
+              " mp auxbasis:", pt.with_df.auxbasis)
+        print("  grad class:", type(g).__module__, type(g).__name__, " is dfmp2 Gradients:",
+              isinstance(g, dfmp2_grad.Gradients))
+        print("  scf grad class:", type(mfg).__name__, [c.__name__ for c in type(mfg).__mro__][:5])
+        print("  e_hf %.12f e_tot %.12f" % (pt._scf.e_tot, pt.e_tot))
+        g1 = g.kernel()
+        ref = T.numeric_grad(lambda c, o=order: build(T.make_mol(c), o).run().e_tot, mol)
+        print("  analytic:\n", g1)
+        print("  max |analytic - FD(1e-3)|: %.3e" % abs(g1 - ref).max())
+        ref2 = T.numeric_grad(lambda c, o=order: build(T.make_mol(c), o).run().e_tot, mol, step=2e-3)
+        rich = (4 * ref - ref2) / 3
+        print("  max |analytic - Richardson FD|: %.3e   (FD step error %.3e)" % (
+            abs(g1 - rich).max(), abs(ref - rich).max()))
+        if order == "df_first":
+            g_df_first = g1
+            # MM pieces
+            gn_mm = mfg.grad_nuc(mol)
+            gn_plain = scf.RHF(mol).nuc_grad_method().grad_nuc(mol)
+            print("  max |grad_nuc with MM - plain|: %.3e" % abs(gn_mm - gn_plain).max())
+            print("  mp grad.grad_nuc == qmmm scf grad_nuc: %.1e" % abs(g.grad_nuc() - gn_mm).max())
+            hc_mm = mfg.hcore_generator(mol)
+            hc_plain = scf.RHF(mol).nuc_grad_method().hcore_generator(mol)
+            dm = pt._scf.make_rdm1()
+            dh = max(abs(numpy.einsum("xij,ji->x", hc_mm(ia) - hc_plain(ia), dm)).max() for ia in range(3))
+            print("  max |tr[(h1_mm - h1_plain) D_hf]| per atom: %.3e" % dh)
+            print("  elec part minus (total - grad_nuc with MM) check; elec-only MM effect follows from totals")
+        else:
+            print("  max |grad(df_first) - grad(qmmm_first)|: %.3e" % abs(g1 - g_df_first).max())
+
+    # 1c. size of the charge's effect
+    g0 = build(mol, charge=False).run().nuc_grad_method().kernel()
+    print("max |grad with charge - grad without|: %.3e" % abs(g_df_first - g0).max())
+    print("sum of forces over QM atoms (with charge):", g_df_first.sum(axis=0))
+    print("sum of forces over QM atoms (without):", g0.sum(axis=0))
+
+    # symmetry test premise
+    c = numpy.array([[0, 0, .22], [0, 1.43, -.88], [0, -1.43, -.88]])
+    ms = T.make_mol(c, symmetry=True)
+    print("symmetry mol group:", ms.groupname, " max |atom_coords - input|: %.3e" % abs(ms.atom_coords() - c).max())
+    mfs = T.make_mp(ms)._scf
+    print("  orbsym present:", hasattr(mfs.mo_coeff, "orbsym"), type(mfs).__name__)
+
+    # ecp premise
+    mh = gto.M(atom=[("H", [0, 0, 0]), ("Br", [.05, .02, 2.7])], basis="lanl2dz", ecp={"Br": "lanl2dz"},
+               unit="Bohr", verbose=0)
+    print("ecp: has_ecp", mh.has_ecp(), " nelec", mh.nelectron, " _ecp keys", list(mh._ecp))
+    sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

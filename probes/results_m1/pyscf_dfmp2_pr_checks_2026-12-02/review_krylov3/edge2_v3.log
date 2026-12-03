@@ -1,0 +1,39 @@
+max_cycle, tol, x0 noise | master | tree | C | count
+(3, 1e-12, 1e-08, 'res>tol', 'ok', 'ok') 50
+(3, 1e-12, 1e-06, 'res>tol', 'ok', 'ok') 50
+(3, 1e-12, 0.001, 'RuntimeError', 'RuntimeError', 'RuntimeError') 18
+(3, 1e-12, 0.001, 'ValueError', 'RuntimeError', 'RuntimeError') 31
+(3, 1e-12, 0.001, 'res>tol', 'RuntimeError', 'RuntimeError') 1
+(3, 1e-09, 1e-08, 'res>tol', 'ok', 'ok') 50
+(3, 1e-09, 1e-06, 'res>tol', 'ok', 'ok') 50
+(3, 1e-09, 0.001, 'RuntimeError', 'ok', 'ok') 8
+(3, 1e-09, 0.001, 'ValueError', 'ok', 'ok') 31
+(3, 1e-09, 0.001, 'res>tol', 'ok', 'ok') 11
+(5, 1e-12, 1e-08, 'res>tol', 'ok', 'ok') 50
+(5, 1e-12, 1e-06, 'res>tol', 'ok', 'ok') 50
+(5, 1e-12, 0.001, 'res>tol', 'ok', 'ok') 50
+(5, 1e-09, 1e-08, 'res>tol', 'ok', 'ok') 50
+(5, 1e-09, 1e-06, 'ok', 'ok', 'ok') 6
+(5, 1e-09, 1e-06, 'res>tol', 'ok', 'ok') 41
+(5, 1e-09, 1e-06, 'res>tol', 'res>tol', 'res>tol') 3
+(5, 1e-09, 0.001, 'res>tol', 'ok', 'ok') 50
+(8, 1e-12, 1e-08, 'res>tol', 'ok', 'ok') 50
+(8, 1e-12, 1e-06, 'res>tol', 'ok', 'ok') 50
+(8, 1e-12, 0.001, 'res>tol', 'ok', 'ok') 50
+(8, 1e-09, 1e-08, 'res>tol', 'ok', 'ok') 50
+(8, 1e-09, 1e-06, 'ok', 'ok', 'ok') 6
+(8, 1e-09, 1e-06, 'res>tol', 'ok', 'ok') 41
+(8, 1e-09, 1e-06, 'res>tol', 'res>tol', 'res>tol') 3
+(8, 1e-09, 0.001, 'res>tol', 'ok', 'ok') 50
+(20, 1e-12, 1e-08, 'res>tol', 'ok', 'ok') 50
+(20, 1e-12, 1e-06, 'res>tol', 'ok', 'ok') 50
+(20, 1e-12, 0.001, 'res>tol', 'ok', 'ok') 50
+(20, 1e-09, 1e-08, 'res>tol', 'ok', 'ok') 50
+(20, 1e-09, 1e-06, 'ok', 'ok', 'ok') 6
+(20, 1e-09, 1e-06, 'res>tol', 'ok', 'ok') 41
+(20, 1e-09, 1e-06, 'res>tol', 'res>tol', 'res>tol') 3
+(20, 1e-09, 0.001, 'res>tol', 'ok', 'ok') 50
+
+real	0m6.703s
+user	0m7.612s
+sys	0m0.425s

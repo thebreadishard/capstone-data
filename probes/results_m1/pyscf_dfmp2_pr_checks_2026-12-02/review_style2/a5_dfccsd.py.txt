@@ -1,0 +1,13 @@
+"""Fresh interpreter: DF-CCSD .Gradients() before and after importing pyscf.df.grad.ccsd."""
+from pyscf import gto, scf, cc
+
+mol = gto.M(atom='O 0 0 0; H 0 0.76 0.59; H 0 -0.76 0.59', basis='6-31g', verbose=0)
+mycc = cc.CCSD(scf.RHF(mol).density_fit().run()).run()
+print('type', type(mycc))
+g_fresh_obj = mycc.Gradients()
+g_fresh = g_fresh_obj.kernel()
+g_ngm = mycc.nuc_grad_method().kernel()
+print('fresh .Gradients():', type(g_fresh_obj).__module__, ' nuc_grad_method():',
+      type(mycc.nuc_grad_method()).__module__, ' |diff| = %.2e' % abs(g_fresh - g_ngm).max())
+import pyscf.df.grad.ccsd  # noqa: F401
+print('after import .Gradients():', type(mycc.Gradients()).__module__)

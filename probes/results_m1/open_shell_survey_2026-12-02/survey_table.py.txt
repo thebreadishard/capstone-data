@@ -1,0 +1,38 @@
+"""The cation survey's table: first pass and retry merged, one row per geometry, sorted by <S2> excess."""
+import json
+import sys
+from pathlib import Path
+
+FOLDER = Path(sys.argv[1])
+rows = {}
+for path in (FOLDER / "survey.jsonl", FOLDER / "retry" / "survey_retry.jsonl"):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        o = json.loads(line)
+        key = (o["source"], o["kind"])
+        if o["refused"] is None or key not in rows:
+            rows[key] = o
+done = [o for o in rows.values() if o["refused"] is None]
+refused = [o for o in rows.values() if o["refused"] is not None]
+print(f"{len(rows)} geometries: {len(done)} with a stable UHF, {len(refused)} refused")
+print("| cation | geometry | functions | <S²> excess | lowest orbital-Hessian eigenvalue (Eh) | SCF aid |")
+print("|---|---|---|---|---|---|")
+for o in sorted(done, key=lambda o: o["s2_excess"]):
+    aid = "retry: 200 cycles, shift 0.3" if o.get("level_shift") else ""
+    print(f"| {o['name']} | {'neutral' if o['kind'].startswith('neutral') else 'cation'} | {o['nao']} | {o['s2_excess']:.3f} | "
+          f"{o['orbital_hessian_lowest']:.4f} | {aid} |")
+for o in refused:
+    print(f"| {o['name']} | {o['kind']} | {o['nao']} | — | — | refused: {o['refused']} |")
+vertical = [o for o in done if o["kind"].startswith("neutral")]
+below = [o["name"] for o in vertical if o["s2_excess"] <= 0.10]
+print(f"\nvertical: {len(vertical)}; <S2> excess <= 0.10 (R2's line): {len(below)}: {', '.join(below)}")
+for limit in (0.02, 0.05, 0.10):
+    print(f"lowest eigenvalue <= {limit}: {sum(o['orbital_hessian_lowest'] <= limit for o in done)} of {len(done)}")
+pairs = {}
+for o in done:
+    pairs.setdefault(o["source"], {})[o["kind"].split()[0]] = o
+print("\nboth geometries (neutral → cation):")
+for p in pairs.values():
+    if len(p) == 2:
+        n, c = p["neutral"], p["cation"]
+        print(f"  {n['name']}: excess {n['s2_excess']:.3f} → {c['s2_excess']:.3f}, eigenvalue "
+              f"{n['orbital_hessian_lowest']:.4f} → {c['orbital_hessian_lowest']:.4f}, E_UHF {n['e_uhf']:.6f} → {c['e_uhf']:.6f}")
