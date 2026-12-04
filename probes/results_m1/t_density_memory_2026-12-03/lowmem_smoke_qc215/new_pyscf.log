@@ -1,0 +1,224 @@
+#INFO: **** input file is /mnt/c/Users/thebr/Documents/CapstonePlan-wt-ccmem/plans/05_delta-probed-ir-pipeline/probes/t_density_kernel/memory_probe.py ****
+"""Peak memory of one frozen-core CCSD(T)/cc-pVDZ gradient through the fast (T) density and lambda (TASKS 346).
+
+usage: memory_probe.py <folder holding t_density_fast.py> <out.json> [molecule] [--max-memory MB]
+Prints and writes the process's peak resident memory (ru_maxrss) and the gradient, so that two versions of t_density_fast can be
+compared on the same molecule: the peak is the whole process's, pyscf's own arrays included. pyscf sizes several of its blocks
+to max_memory minus the memory in use, so the peak is compared at a stated max_memory.
+"""
+import argparse
+import json
+import os
+import resource
+import sys
+import time
+
+MOLECULES = {
+    "benzene": ("C 0 1.3915 0; C 1.2051 0.6958 0; C 1.2051 -0.6958 0; C 0 -1.3915 0; C -1.2051 -0.6958 0; C -1.2051 0.6958 0; "
+                "H 0 2.4715 0; H 2.1404 1.2358 0; H 2.1404 -1.2358 0; H 0 -2.4715 0; H -2.1404 -1.2358 0; H -2.1404 1.2358 0", 6),
+    "naphthalene": ("C 0 0.7155 0; C 0 -0.7155 0; C 1.2393 1.4022 0; C -1.2393 1.4022 0; C 1.2393 -1.4022 0; "
+                    "C -1.2393 -1.4022 0; C 2.4263 0.7065 0; C -2.4263 0.7065 0; C 2.4263 -0.7065 0; C -2.4263 -0.7065 0; "
+                    "H 1.2372 2.4892 0; H -1.2372 2.4892 0; H 1.2372 -2.4892 0; H -1.2372 -2.4892 0; H 3.3728 1.2434 0; "
+                    "H -3.3728 1.2434 0; H 3.3728 -1.2434 0; H -3.3728 -1.2434 0", 10),
+}
+
+
+def _arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("folder", help="folder holding the t_density_fast.py to measure")
+    parser.add_argument("out", help="JSON record to write")
+    parser.add_argument("molecule", nargs="?", default="benzene", choices=sorted(MOLECULES))
+    parser.add_argument("--max-memory", type=int, default=4000, help="pyscf's max_memory in MB")
+    args = parser.parse_args()
+    if args.max_memory < 1:
+        parser.error(f"--max-memory must be positive, not {args.max_memory}")
+    return args
+
+
+def main() -> int:
+    args = _arguments()
+    folder, out, name = args.folder, args.out, args.molecule
+    sys.path.insert(0, folder)
+    import t_density_fast as F
+    from pyscf import cc, gto, lib, scf
+    from pyscf.cc import ccsd_t_lambda
+    from pyscf.grad import ccsd_t as ccsd_t_grad
+
+    atom, frozen = MOLECULES[name]
+    start = time.perf_counter()
+    mol = gto.M(atom=atom, basis="cc-pvdz", symmetry=False, verbose=4, max_memory=args.max_memory)
+    mf = scf.RHF(mol).run(conv_tol=1e-11)
+    mycc = cc.CCSD(mf, frozen=frozen)
+    mycc.conv_tol, mycc.conv_tol_normt = 1e-9, 1e-7
+    eris = mycc.ao2mo()
+    mycc.kernel(eris=eris)
+    F.install()
+    F.install_lambda()
+    conv, l1, l2 = ccsd_t_lambda.kernel(mycc, eris, mycc.t1, mycc.t2, max_cycle=200, tol=1e-8)
+    if not conv:
+        raise RuntimeError("the (T) lambda did not converge")
+    gradient = ccsd_t_grad.Gradients(mycc).kernel(mycc.t1, mycc.t2, l1, l2, eris)
+    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    # pyscf returns numpy integers for a frozen CCSD's sizes, which json cannot write
+    record = {"module": F.__file__, "molecule": name, "nao": int(mol.nao), "nocc_active": int(mycc.nocc),
+              "nvir": int(mycc.nmo - mycc.nocc), "max_memory_mb": args.max_memory, "peak_mb": float(peak_mb),
+              "seconds": time.perf_counter() - start,
+              "threads": int(lib.num_threads()), "gradient": gradient.tolist()}
+    print(f"=== (TMEM) {name} via {F.__file__} at max_memory {args.max_memory} MB: peak {peak_mb:.0f} MB in "
+          f"{record['seconds']:.0f} s", flush=True)
+    partial = out + ".partial"
+    with open(partial, "w", encoding="utf-8") as handle:
+        json.dump(record, handle, indent=1)
+    os.replace(partial, out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='Asus18', release='6.18.33.2-microsoft-standard-WSL2', version='#1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026', machine='x86_64')  Threads 2
+Python 3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ]
+numpy 2.5.2  scipy 1.18.1  h5py 3.16.0
+Date: Thu Dec  3 16:53:36 2026
+PySCF version 2.15.0
+PySCF path  /home/thebreadishard/qc215/lib/python3.12/site-packages/pyscf
+
+[ENV] PYSCF_TMPDIR /home/thebreadishard/pyscf_scratch_tmem
+[CONFIG] conf_file None
+[INPUT] verbose = 4
+[INPUT] num. atoms = 12
+[INPUT] num. electrons = 42
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 0
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 C      0.000000000000   1.391500000000   0.000000000000 AA    0.000000000000   2.629553902332   0.000000000000 Bohr   0.0
+[INPUT]  2 C      1.205100000000   0.695800000000   0.000000000000 AA    2.277308952713   1.314871437472   0.000000000000 Bohr   0.0
+[INPUT]  3 C      1.205100000000  -0.695800000000   0.000000000000 AA    2.277308952713  -1.314871437472   0.000000000000 Bohr   0.0
+[INPUT]  4 C      0.000000000000  -1.391500000000   0.000000000000 AA    0.000000000000  -2.629553902332   0.000000000000 Bohr   0.0
+[INPUT]  5 C     -1.205100000000  -0.695800000000   0.000000000000 AA   -2.277308952713  -1.314871437472   0.000000000000 Bohr   0.0
+[INPUT]  6 C     -1.205100000000   0.695800000000   0.000000000000 AA   -2.277308952713   1.314871437472   0.000000000000 Bohr   0.0
+[INPUT]  7 H      0.000000000000   2.471500000000   0.000000000000 AA    0.000000000000   4.670458116863   0.000000000000 Bohr   0.0
+[INPUT]  8 H      2.140400000000   1.235800000000   0.000000000000 AA    4.044769797019   2.335323544738   0.000000000000 Bohr   0.0
+[INPUT]  9 H      2.140400000000  -1.235800000000   0.000000000000 AA    4.044769797019  -2.335323544738   0.000000000000 Bohr   0.0
+[INPUT] 10 H      0.000000000000  -2.471500000000   0.000000000000 AA    0.000000000000  -4.670458116863   0.000000000000 Bohr   0.0
+[INPUT] 11 H     -2.140400000000  -1.235800000000   0.000000000000 AA   -4.044769797019  -2.335323544738   0.000000000000 Bohr   0.0
+[INPUT] 12 H     -2.140400000000   1.235800000000   0.000000000000 AA   -4.044769797019   2.335323544738   0.000000000000 Bohr   0.0
+
+nuclear repulsion = 204.016162205503
+number of shells = 48
+number of NR pGTOs = 198
+number of NR cGTOs = 114
+basis = cc-pvdz
+ecp = {}
+CPU time:         0.59
+
+
+******** <class 'pyscf.scf.hf.RHF'> ********
+method = RHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-11
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = True
+direct_scf_tol = 1e-13
+chkfile to save SCF result = /home/thebreadishard/pyscf_scratch_tmem/tmplf7lgir7
+max_memory 2500 MB (current use 106 MB)
+Set gradient conv threshold to 3.16228e-06
+Initial guess from minao.
+init E= -232.451191624051
+  HOMO = -0.251996345457882  LUMO = 0.0402067456569671  gap/eV = 7.95125
+cycle= 1 E= -230.660851608742  delta_E= 1.79  |g|= 0.39  |ddm|= 3.35
+  HOMO = -0.353002587913046  LUMO = 0.119438744807501  gap/eV = 12.85578
+cycle= 2 E= -230.718001878225  delta_E= -0.0572  |g|= 0.101  |ddm|= 0.651
+  HOMO = -0.327006338307187  LUMO = 0.144826869064724  gap/eV = 12.83924
+cycle= 3 E= -230.722105451306  delta_E= -0.0041  |g|= 0.0229  |ddm|= 0.247
+  HOMO = -0.335095272116738  LUMO = 0.137402953517757  gap/eV = 12.85733
+cycle= 4 E= -230.722269066204  delta_E= -0.000164  |g|= 0.00493  |ddm|= 0.0292
+  HOMO = -0.334096226848988  LUMO = 0.138090258727325  gap/eV = 12.84885
+cycle= 5 E= -230.722276297425  delta_E= -7.23e-06  |g|= 0.000735  |ddm|= 0.00528
+  HOMO = -0.3340096129303  LUMO = 0.138142891532058  gap/eV = 12.84792
+cycle= 6 E= -230.722276612552  delta_E= -3.15e-07  |g|= 0.000117  |ddm|= 0.00148
+  HOMO = -0.333987078174498  LUMO = 0.138155452338408  gap/eV = 12.84765
+cycle= 7 E= -230.72227662097  delta_E= -8.42e-09  |g|= 1.06e-05  |ddm|= 0.000255
+  HOMO = -0.333986303956221  LUMO = 0.138155564955453  gap/eV = 12.84763
+cycle= 8 E= -230.72227662103  delta_E= -6.01e-11  |g|= 1.04e-06  |ddm|= 2.53e-05
+  HOMO = -0.333986097445846  LUMO = 0.138155745338981  gap/eV = 12.84763
+cycle= 9 E= -230.722276621031  delta_E= -7.96e-13  |g|= 2.32e-07  |ddm|= 4.07e-06
+  HOMO = -0.333986121766506  LUMO = 0.138155731392441  gap/eV = 12.84763
+Extra cycle  E= -230.72227662103  delta_E= 7.96e-13  |g|= 1.08e-07  |ddm|= 4.11e-07
+converged SCF energy = -230.72227662103
+
+******** <class 'pyscf.cc.ccsd.CCSD'> ********
+CC2 = 0
+CCSD nocc = 15, nmo = 108
+frozen orbitals 6
+max_cycle = 50
+direct = 0
+conv_tol = 1e-09
+conv_tol_normt = 1e-07
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 2500 MB (current use 549 MB)
+Init t2, MP2 energy = -231.504356074824  E_corr(MP2) -0.782079453793697
+Init E_corr(CCSD) = -0.782079453793695
+cycle = 1  E_corr(CCSD) = -0.793936729370998  dE = -0.0118572756  norm(t1,t2) = 0.0716535
+cycle = 2  E_corr(CCSD) = -0.816536377279275  dE = -0.0225996479  norm(t1,t2) = 0.0257811
+cycle = 3  E_corr(CCSD) = -0.818571035060988  dE = -0.00203465778  norm(t1,t2) = 0.0104359
+cycle = 4  E_corr(CCSD) = -0.821789558259703  dE = -0.0032185232  norm(t1,t2) = 0.00524326
+cycle = 5  E_corr(CCSD) = -0.82159959020522  dE = 0.000189968054  norm(t1,t2) = 0.00114704
+cycle = 6  E_corr(CCSD) = -0.821512983438978  dE = 8.66067662e-05  norm(t1,t2) = 0.000265759
+cycle = 7  E_corr(CCSD) = -0.821526143592884  dE = -1.31601539e-05  norm(t1,t2) = 7.39331e-05
+cycle = 8  E_corr(CCSD) = -0.821529367306826  dE = -3.22371394e-06  norm(t1,t2) = 1.63312e-05
+cycle = 9  E_corr(CCSD) = -0.82152832803953  dE = 1.0392673e-06  norm(t1,t2) = 5.17734e-06
+cycle = 10  E_corr(CCSD) = -0.8215282929672  dE = 3.50723307e-08  norm(t1,t2) = 1.50427e-06
+cycle = 11  E_corr(CCSD) = -0.821528281534956  dE = 1.14322433e-08  norm(t1,t2) = 3.07483e-07
+cycle = 12  E_corr(CCSD) = -0.821528285711115  dE = -4.17615853e-09  norm(t1,t2) = 1.00781e-07
+cycle = 13  E_corr(CCSD) = -0.82152828660851  dE = -8.97395047e-10  norm(t1,t2) = 2.76767e-08
+CCSD converged
+E(CCSD) = -231.5438049076388  E_corr = -0.8215282866085101
+cycle = 1  norm(lambda1,lambda2) = 0.0507955
+cycle = 2  norm(lambda1,lambda2) = 0.012195
+cycle = 3  norm(lambda1,lambda2) = 0.00544699
+cycle = 4  norm(lambda1,lambda2) = 0.00251238
+cycle = 5  norm(lambda1,lambda2) = 0.000347623
+cycle = 6  norm(lambda1,lambda2) = 0.000119734
+cycle = 7  norm(lambda1,lambda2) = 2.54787e-05
+cycle = 8  norm(lambda1,lambda2) = 7.97233e-06
+cycle = 9  norm(lambda1,lambda2) = 2.63357e-06
+cycle = 10  norm(lambda1,lambda2) = 5.57781e-07
+cycle = 11  norm(lambda1,lambda2) = 1.70244e-07
+cycle = 12  norm(lambda1,lambda2) = 5.76179e-08
+cycle = 13  norm(lambda1,lambda2) = 3.30422e-08
+cycle = 14  norm(lambda1,lambda2) = 1.46823e-08
+cycle = 15  norm(lambda1,lambda2) = 1.09127e-08
+cycle = 16  norm(lambda1,lambda2) = 9.35361e-09
+
+WARN: Krylov solver reached subspace convergence but true residual |aop(x)+x-b| = 8.410e-09 exceeds requested tolerance 1.0e-09. The solution may be inaccurate.
+
+--------------- CCSD gradients ---------------
+         x                y                z
+0 C     0.0000000000    -0.0063063197    -0.0000000000
+1 C    -0.0054415842    -0.0030451283     0.0000000000
+2 C    -0.0054415842     0.0030451283    -0.0000000000
+3 C    -0.0000000000     0.0063063197    -0.0000000000
+4 C     0.0054415842     0.0030451283     0.0000000000
+5 C     0.0054415842    -0.0030451283    -0.0000000000
+6 H    -0.0000000000    -0.0129666423    -0.0000000000
+7 H    -0.0112301606    -0.0064844915     0.0000000000
+8 H    -0.0112301606     0.0064844915     0.0000000000
+9 H     0.0000000000     0.0129666423    -0.0000000000
+10 H     0.0112301606     0.0064844915     0.0000000000
+11 H     0.0112301606    -0.0064844915     0.0000000000
+----------------------------------------------
+=== (TMEM) benzene via /mnt/c/Users/thebr/Documents/CapstonePlan-wt-ccmem/plans/05_delta-probed-ir-pipeline/probes/t_density_kernel/t_density_fast.py at max_memory 2500 MB: peak 2125 MB in 297 s
