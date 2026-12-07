@@ -1,0 +1,17 @@
+=== (GATE) start
+A_3100da3761 benzonitrile: FAIL
+A_014f8519af diphenylacetylene: FAIL
+Traceback (most recent call last):
+  File "C:\Users\thebr\Documents\CapstonePlan-wt-invgate\plans\05_delta-probed-ir-pipeline\probes\invariance_gate.py", line 365, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\thebr\Documents\CapstonePlan-wt-invgate\plans\05_delta-probed-ir-pipeline\probes\invariance_gate.py", line 352, in main
+    molecules.append(check_molecule(mol_id, nets, counts, rng))
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thebr\Documents\CapstonePlan-wt-invgate\plans\05_delta-probed-ir-pipeline\probes\invariance_gate.py", line 287, in check_molecule
+    out = band_gaps(ref_bands, H_low, masses, nets.corrections(d), pres)
+  File "C:\Users\thebr\Documents\CapstonePlan-wt-invgate\plans\05_delta-probed-ir-pipeline\probes\invariance_gate.py", line 247, in band_gaps
+    mean = float(np.max(np.abs(bands(H_low, masses, np.mean(mapped, axis=0)) - ref_bands[kind]["mean"])))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (74,) (75,) 
+=== (GATE) done, exit 1
