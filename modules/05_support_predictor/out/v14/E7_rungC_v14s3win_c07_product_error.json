@@ -1,7 +1,7 @@
 {
  "kind": "product error read",
  "network": "ΔH-network",
- "network_version": "candidate (read with --models; not a carried version)",
+ "network_version": "1.5",
  "network_kind": "measurement",
  "models": [
   "E7_rungC_v14s3win_c07_model_n1203_seed0.pt",
@@ -21,9 +21,12 @@
   ]
  },
  "sets_from": [
-  "eval_winner_seed0.json",
-  "eval_winner_seed1.json",
-  "eval_winner_seed2.json"
+  "E7_rungC_v14s3win_c07_eval_winner_seed0.json",
+  "E7_rungC_v14s3win_c07_eval_winner_seed1.json",
+  "E7_rungC_v14s3win_c07_eval_winner_seed2.json",
+  "E7_rungC_v14s3win_c07_a8read_seed0.json",
+  "E7_rungC_v14s3win_c07_a8read_seed1.json",
+  "E7_rungC_v14s3win_c07_a8read_seed2.json"
  ],
  "line_cm": 3.0,
  "definitions": {
@@ -639,23 +642,206 @@
      }
     }
    }
+  },
+  "agrees_with_package": {
+   "source": "probes/results_m1/aromir_v15_release_2026-12-06/product_error.json",
+   "tolerance_cm": 0.01,
+   "largest_difference_cm": 4.4685258338006406e-07,
+   "cells": {
+    "a": {
+     "product": {
+      "ring-ip": {
+       "here": 1.1089491828784237,
+       "package": 1.108949500927952,
+       "difference": -3.1804952826952615e-07
+      },
+      "CH-stretch": {
+       "here": 0.8432561799055969,
+       "package": 0.843256261067748,
+       "difference": -8.116215111098057e-08
+      },
+      "CH-oop": {
+       "here": 1.1664926395246948,
+       "package": 1.1664925067661722,
+       "difference": 1.3275852261962484e-07
+      },
+      "other": {
+       "here": 2.333676392685684,
+       "package": 2.3336762057992604,
+       "difference": 1.8688642366981867e-07
+      }
+     },
+     "first_order_certificate_families": {
+      "ring-ip": {
+       "here": 1.3082469560403165,
+       "package": 1.308247344516689,
+       "difference": -3.8847637240380095e-07
+      },
+      "CH-stretch": {
+       "here": 1.1878615680675342,
+       "package": 1.187861488024931,
+       "difference": 8.004260321214929e-08
+      },
+      "CH-oop": {
+       "here": 1.4972531094594403,
+       "package": 1.4972530518902658,
+       "difference": 5.7569174538585344e-08
+      },
+      "other": {
+       "here": 3.2983036283126634,
+       "package": 3.298303583948661,
+       "difference": 4.436400224960835e-08
+      }
+     },
+     "product_interval": {
+      "ring-ip": {
+       "here": [
+        0.7353159147045043,
+        1.5188619769353626
+       ],
+       "package": [
+        0.7353158949785501,
+        1.5188625694875952
+       ]
+      },
+      "CH-stretch": {
+       "here": [
+        0.3655681733125651,
+        1.3289007300582873
+       ],
+       "package": [
+        0.36556825644137125,
+        1.3289008986479718
+       ]
+      },
+      "CH-oop": {
+       "here": [
+        0.6327972921004408,
+        1.905772351720603
+       ],
+       "package": [
+        0.6327971205004698,
+        1.905772552215888
+       ]
+      },
+      "other": {
+       "here": [
+        1.215176280450024,
+        3.263265177752967
+       ],
+       "package": [
+        1.2151762017672012,
+        3.263265011437339
+       ]
+      }
+     }
+    },
+    "b": {
+     "product": {
+      "ring-ip": {
+       "here": 1.3582469935588646,
+       "package": 1.3582470405032585,
+       "difference": -4.694439392771699e-08
+      },
+      "CH-stretch": {
+       "here": 1.595591957028771,
+       "package": 1.595591927211083,
+       "difference": 2.981768809640073e-08
+      },
+      "CH-oop": {
+       "here": 0.9972680059737392,
+       "package": 0.9972680070764667,
+       "difference": -1.1027274648967023e-09
+      },
+      "other": {
+       "here": 1.7399098463225569,
+       "package": 1.7399096827494709,
+       "difference": 1.6357308596504083e-07
+      }
+     },
+     "first_order_certificate_families": {
+      "ring-ip": {
+       "here": 1.520179893075032,
+       "package": 1.5201799661953421,
+       "difference": -7.312031002904007e-08
+      },
+      "CH-stretch": {
+       "here": 1.7776949330066671,
+       "package": 1.7776948774286165,
+       "difference": 5.557805060618648e-08
+      },
+      "CH-oop": {
+       "here": 1.3464341354019205,
+       "package": 1.3464342499446011,
+       "difference": -1.1454268067367934e-07
+      },
+      "other": {
+       "here": 2.5238999910398694,
+       "package": 2.523899544187286,
+       "difference": 4.4685258338006406e-07
+      }
+     },
+     "product_interval": {
+      "ring-ip": {
+       "here": [
+        1.1682576987572935,
+        1.524923377328022
+       ],
+       "package": [
+        1.1682575927276257,
+        1.5249234989688887
+       ]
+      },
+      "CH-stretch": {
+       "here": [
+        1.3038321612563637,
+        1.864928489036552
+       ],
+       "package": [
+        1.3038319210008724,
+        1.8649285096214396
+       ]
+      },
+      "CH-oop": {
+       "here": [
+        0.7298667986289088,
+        1.2634768940456824
+       ],
+       "package": [
+        0.7298666447093856,
+        1.2634770333094216
+       ]
+      },
+      "other": {
+       "here": [
+        1.573155638292035,
+        1.9148295117582588
+       ],
+       "package": [
+        1.5731555544942493,
+        1.9148293825632559
+       ]
+      }
+     }
+    }
+   }
   }
  },
  "data_root": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor",
  "provenance": {
-  "timestamp_utc": "2026-12-03 16:29:49",
+  "timestamp_utc": "2026-12-09 13:06:29",
   "host": "Asus18",
   "python": "3.14.6",
   "numpy": "2.5.1",
-  "command": "product_error_read.py --threads 2 --out out/v14/E7_rungC_v14s3win_c07_product_error.json --models out/v14/E7_rungC_v14s3win_c07_model_n1203_seed0.pt out/v14/E7_rungC_v14s3win_c07_model_n1203_seed1.pt out/v14/E7_rungC_v14s3win_c07_model_n1203_seed2.pt --records out/v14/eval_winner_seed0.json out/v14/eval_winner_seed1.json out/v14/eval_winner_seed2.json",
-  "commit": "1e19b665f26c91edf512cec143e86f981938c839",
+  "command": "product_error_read.py --threads 2 --package ../aromir_v15_release_2026-12-06/product_error.json",
+  "commit": "f23ca6c7fdb2c8cd37ddaa4ac3ad8f204c44dee0",
   "dirty": "yes"
  },
  "run": {
-  "started": "2026-12-03 17:28:23",
-  "ended": "2026-12-03 17:29:49",
-  "seconds": 86.1,
-  "peak_memory_gb": 0.42,
+  "started": "2026-12-09 14:04:18",
+  "ended": "2026-12-09 14:06:29",
+  "seconds": 130.9,
+  "peak_memory_gb": 0.41,
   "threads": 2
  }
 }

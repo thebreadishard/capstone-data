@@ -1,0 +1,88 @@
+{
+ "rule": "carrier not worse than inputs: composite difference <= 2 combined SE and no read-out worse beyond two SE",
+ "split": "31:0.15",
+ "decision": {
+  "new": "carrier",
+  "old": "inputs",
+  "composites_new": [
+   1.1195189656872315,
+   0.9994984994862609
+  ],
+  "composites_old": [
+   1.0443227158553585,
+   0.9495767224858935
+  ],
+  "difference": 0.06255901341612025,
+  "combined_se": 0.0764554045942225,
+  "comparisons": [
+   {
+    "hold": "sel",
+    "quantity": "ring-ip",
+    "new": 2.505996866516024,
+    "carried": 2.451159566018844,
+    "difference": 0.05483730049718005,
+    "beyond_two_se": false
+   },
+   {
+    "hold": "sel",
+    "quantity": "CH-stretch",
+    "new": 1.6323557667833914,
+    "carried": 1.430362022378878,
+    "difference": 0.20199374440451345,
+    "beyond_two_se": false
+   },
+   {
+    "hold": "sel",
+    "quantity": "CH-oop",
+    "new": 2.6671164421316162,
+    "carried": 2.638368134585112,
+    "difference": 0.028748307546504037,
+    "beyond_two_se": false
+   },
+   {
+    "hold": "sel",
+    "quantity": "other",
+    "new": 4.591181941975051,
+    "carried": 3.985115230499957,
+    "difference": 0.6060667114750937,
+    "beyond_two_se": false
+   },
+   {
+    "hold": "sel",
+    "quantity": "coupling_ratio",
+    "new": 0.3746649976162594,
+    "carried": 0.37077006950638325,
+    "difference": 0.003894928109876128,
+    "beyond_two_se": false
+   }
+  ],
+  "worse_beyond_two_se": [],
+  "not_worse": true
+ },
+ "trainings": [
+  {
+   "prefix": "out/v14/E7_rungC_v14cs31a_inputs",
+   "seed": 0,
+   "best_epoch": 177,
+   "cap": 300
+  },
+  {
+   "prefix": "out/v14/E7_rungC_v14cs31b_inputs",
+   "seed": 1,
+   "best_epoch": 141,
+   "cap": 300
+  },
+  {
+   "prefix": "out/v14/E7_rungC_v14cs31a_carrier",
+   "seed": 0,
+   "best_epoch": 174,
+   "cap": 300
+  },
+  {
+   "prefix": "out/v14/E7_rungC_v14cs31b_carrier",
+   "seed": 1,
+   "best_epoch": 142,
+   "cap": 300
+  }
+ ]
+}

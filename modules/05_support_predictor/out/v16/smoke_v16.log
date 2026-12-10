@@ -1,0 +1,16 @@
+m05/rungC_train.py corpus/molecules out/v16/smoke_v16 --use-analytic --pool-layers A,A2,B,P3,P3c --inner-val 0.15 --aggregation sum --head hybrid --aux both --kring-weight 0.3 --kdiag-weight 0.1 --kdiag-mode family --sqm-scale --pair-features --aux-weight 1.0 --epochs 300 --patience 300 --lr 0.000489 --hybrid-hidden 512 --pattern f --weight-decay 1.59e-05 --body-width 64 --body-blocks 4 --lr-schedule cosine --angle-choice canonical --dihedral-encoding cos --linear-reference molecule --sign-carrier --holdout-twins drop-any-charge --sizes all --seeds 0 --threads 8 --save-model --smoke --epochs 6
+analytic second-route Hessians substituted for 1276 molecules
+atomic polar tensors found for 879 molecules: intensity read-outs on (lever 5, registered 2 Oct 2026 06:5x)
+hold-out twins: 7 pool molecules are hold-out molecules under another id or charge and leave the pool (P3c_311e979a14, P3c_331729cd47, B_3100da3761, P3c_097651503c, B_07cadc7923, P3c_07cadc7923, P3c_8448043181)
+1303 molecules; pool 1196; hold-out (a) 3, (b) 3 (['fluoranthene', 'fluorene']); sizes [5]; seeds [0]; epochs 6; threads 8; model 224,866 parameters, sum aggregation — SMOKE
+  rung B's 66 pair features added to the hybrid head (standardised on the fit molecules)
+  hybrid head: 617,812 parameters; F_low input scales 0.0289, 0.261, 0.112; SQM α per class on
+  fresh sum body pre-flight: worst |output| 13.9 on the training molecules
+    seed 0 epoch 1/6: loss main 4.125e-06 aux 0.5306 val 0.6718 val_main 2.123e-06 (0 s)
+    seed 0 epoch 6/6: loss main 1.377e-06 aux 0.31 val 0.4582 val_main 1.571e-06 (2 s)
+  model saved: out\v16\smoke_v16_model_n5_seed0.pt
+  n=5 seed 0: inner validation internal term 0.4582, main term 1.571e-06 on 1 molecules (fit on 4)
+  n=5 seed 0 (a): ring couplings 1.92 vs zero 3.04 (ratio 0.63) | corrected ω 9.78 (zero 23.80) | ΔH residual ratio 0.443
+  n=5 seed 0 (b): ring couplings 2.97 vs zero 3.94 (ratio 0.75) | corrected ω 8.75 (zero 22.75) | ΔH residual ratio 0.559
+wrote out/v16/smoke_v16.json/.md in 49 s
+exit 0
