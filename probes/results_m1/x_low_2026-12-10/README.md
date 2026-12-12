@@ -76,3 +76,44 @@ Cause, in three steps:
 
 Route for v1.8: symmetrize the molecule (geometry and low-level Hessian; the label Hessian too, for the training target) over the
 symmetries it has within 1e-2 bohr before its inputs are built, in training and in inference; order on the symmetrized geometry.
+
+## Built: `--symmetrize` (branch `symmetrize-molecule`, 11 Dec 08:2x)
+
+`m05/molecular_symmetry.py` averages a molecule over its symmetries within 1e-2 bohr (a planar one also over its plane's reflection);
+`m05/symmetrize_corpus.py` writes the corpus's symmetric copy; a model trained with `--symmetrize` symmetrizes what it reads.
+
+| check | script | result |
+|---|---|---|
+| conventions | `ms_check.py` | the eleven gate molecules: stored Hessian 4.5e-5 to 7.3e-4 and APT 2.7e-5 to 9.3e-4 from symmetric (relative), ≤ 2e-15 after averaging; benzene 24 maps |
+| switch off | `sym_pin.py` | v1.7's recipe's inputs, master against the branch: 220 arrays, 0 differ (bit for bit) |
+| switch on, inputs | `sym_onpath.py` | v1.7's recipe with `--symmetrize`: every rotation, mirror, listing, tie swap and other-decimals writing of the eleven passes; without the switch the other-decimals writings fail 7 of 11 |
+| the corpus | `m05/symmetrize_corpus.py`, `sym_moves.py` | 1,368 folders in 37 s: 1,362 written, 6 refused (no geometry.json); maps 1: 543, 2: 738, 4: 65, 8: 13, 12: 1, 24: 2; an atom moved > 1e-3 bohr in 154 molecules, > 3e-3 in 54, > 5e-3 in 13 (largest 8.7e-3, P3c_331729cd47, made planar; its B3LYP Hessian changes 5.2e-3 relative) |
+| trainer smoke | `v18_smoke.py` | v1.8's argv with `--smoke`, seed 0: exit 0 in 434 s, the record carries `symmetrize: True` |
+| bands, real path | `v18_smoke_read.py` | the smoke model through `rungC_infer`: presentations ≤ 0.0001 cm⁻¹, other decimals ≤ 0.0044 cm⁻¹ (thiazole-5-carbaldehyde), all eleven |
+
+## Labels and tolerance (TASKS 389, 11 Dec 09:2x; the user: 'Ja, meet het')
+
+The label is ωB97X − B3LYP harmonic wavenumber per mode (modes sorted); 1,303 molecules without an imaginary mode; `label_tol.py`
+(12 s, read-only), `label_tol_read.py`, `label_holdout.py`, `gate_tol.py`.
+
+| tolerance (bohr) | molecules with a symmetry | an atom moved > 1e-3 bohr | label moves > 0.1 cm⁻¹ | > 0.5 | > 1.0 |
+|---|---|---|---|---|---|
+| 1e-3 | 659 | 5 | 64 | 19 | 10 |
+| 3e-3 | 739 | 67 | 79 | 20 | 10 |
+| 1e-2 | 819 | 154 | 108 | 27 | 13 |
+
+- The large changes are the stored Hessians, not the tolerance: 19 molecules move > 0.5 cm⁻¹ already at 1e-3. Of those 13 carry a
+  finite-difference Hessian (69 of the 1,303 do), 2.7e-3 to 9.8e-3 from symmetric against 4e-5 to 2.4e-4 for the analytic ones; the
+  other six are analytic, their mode at 30 to 305 cm⁻¹ (largest B_15fb05c549, 1.25 cm⁻¹ at 236). Largest of all: A2_8fbcbe2d29, 4.59.
+- 1e-2 against 3e-3 adds seven molecules above 0.5 cm⁻¹, each moved 1.8e-3 to 8.7e-3 bohr (P3c_331729cd47 0.93, A2_bd2f772579 1.87).
+- The gate's eleven molecules get the same group at 2e-3, 3e-3 and 1e-2; at 1e-3 A_69789470db loses its mirror (moved 1.1e-3).
+- The hold-outs' labels as a whole (RMS over all modes of the change): (a) 0.054 cm⁻¹ at 3e-3, 0.062 at 1e-2 (largest mode 0.82,
+  A_541c53d1a5); (b) 0.012 at 3e-3, 0.026 at 1e-2. v1.6 seed 0's error there is 1.304 and 1.611 cm⁻¹, so a read on the other label set
+  cannot move a hold-out's RMS by more than 0.06 cm⁻¹ for an unchanged prediction. Not measured: the bound per family cell.
+
+## Tolerance 3e-3 bohr (11 Dec 09:4x; the user's decision, branch commit 2447b602)
+
+`sym_onpath.py` again: passed, every decimals row same. `sym_pin.py`: 220 arrays, 0 differ from master. The corpus rewritten in the
+worktree (`sym_moves.py`): 1,362 folders, 0 refused; an atom moved > 1e-4 bohr in 338, > 1e-3 in 67, > 3e-3 in 7, > 5e-3 in 1 (largest
+5.3e-3, B_05aa97d0f9). The reviewer's run of `input_invariance.check_molecule` on ten molecules with a near-symmetry between 3e-3 and
+1e-2 or at the edge: all rows same or image.
