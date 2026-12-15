@@ -144,8 +144,7 @@ of 23 September – 10 October 2026. They are kept as a dated record in `noteboo
 experiment, and the report tells them in one section (*What Followed*).
 
 **What I built:** a notebook that loads and inspects the data, defines and trains the baseline and the one changed
-configuration, and evaluates both (`notebook/deep_learning.ipynb`); the model code it imports and prints in full
-(`m05/deltah_model.py`); and the Deep Learning Systems Analysis Report (`module_summary.pdf`).
+configuration, and evaluates both (`notebook/deep_learning.ipynb`), and the Deep Learning Systems Analysis Report (`module_summary.pdf`).
 
 **Dataset:** `data/corpus_release/{R['release']}` — my own corpus of computed molecular force fields: **{R['n_modes_total']:,}
 samples (vibrations) in {R['n_molecules']} molecules**, each molecule with its Hessian at two levels of density-functional theory
@@ -210,13 +209,12 @@ SHA-256 checksum in `data/corpus_release/{R['release'].replace('.npz', '_manifes
 
 ## Use of AI assistance
 
-All code and text of this module — the notebook, the model code, the scripts that made its data, this README and the written report — were written with Claude (Anthropic), an AI assistant, under my direction. I typed none of the code by hand. What is mine: the question, the choice of the data, the recipe and the decisions along the way, and the review of the code, the outputs and the text. Every number traces to a named script and commit, and the text was revised against the notebook's actual outputs. The data are quantum-chemical calculations my capstone ran itself, not AI-generated.
+All code and text of this module — the notebook, the model code, the scripts that made its data, this README and the written report — were written with Claude (Anthropic), an AI assistant, under my direction. What is mine: the question, the choice of the data, the recipe and the decisions along the way, and the review of the code, the outputs and the text. Every number traces to a named script and commit, and the text was revised against the notebook's actual outputs. The data are quantum-chemical calculations my capstone ran itself, not AI-generated.
 
 ## Files
 
 - `notebook/deep_learning.ipynb` — the graded experiment: Setup · Load and inspect · Baseline model · Training · Controlled
   comparison · Evaluation (with a reading of the comparison) · Summary.
-- `m05/deltah_model.py` — the model the notebook imports and prints.
 - `data/corpus_release/` — the dataset and its manifest of checksums.
 - `notebook/results.json` — the metrics the report's table and text and the notebook's closing cells are built from.
 - `notebook/figures/` — the four figures the notebook writes; the report shows three of them.
