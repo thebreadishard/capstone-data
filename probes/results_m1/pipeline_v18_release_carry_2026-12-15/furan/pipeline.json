@@ -1,0 +1,549 @@
+{
+ "pipeline_version": "0.15",
+ "name": "furan",
+ "input": {
+  "smiles": "c1ccoc1",
+  "xyz": null,
+  "xyz_atom_order": null
+ },
+ "settings": {
+  "name": "furan",
+  "out_root": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\probes\\results_m1\\pipeline_v18_release_carry_2026-12-15",
+  "smiles": "c1ccoc1",
+  "xyz": null,
+  "charge": 0,
+  "multiplicity": 1,
+  "models": [
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed0.pt",
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed1.pt",
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed2.pt"
+  ],
+  "psi4_python": "C:\\Users\\thebr\\.conda\\envs\\qc\\python.exe",
+  "pyscf_python": "~/qc215/bin/python",
+  "threads": 6,
+  "psi4_memory_gb": 4,
+  "wsl_cap_mb": 8192,
+  "reuse_corpus": true,
+  "reuse_only": false,
+  "corpus": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\corpus",
+  "anharmonic_minutes": 0.0,
+  "anharmonic_shards": 2,
+  "anharmonic_cap_mb": 1536
+ },
+ "admission": {
+  "smiles": "c1ccoc1",
+  "formula": "C4H4O",
+  "elements": [
+   "C",
+   "H",
+   "O"
+  ],
+  "n_atoms": 9,
+  "training_elements": [
+   "C",
+   "CL",
+   "F",
+   "H",
+   "N",
+   "O",
+   "S"
+  ],
+  "training_atoms": [
+   8,
+   40
+  ],
+  "models": [
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed0.pt",
+    "sha16": "99a55778e1c6e367",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed1.pt",
+    "sha16": "8c8c750c490fe54d",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed2.pt",
+    "sha16": "47d81a7da3e587f1",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   }
+  ],
+  "measurement_models": [
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed0.pt",
+    "sha16": "1c9fe155d82a1983",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed1.pt",
+    "sha16": "5959bb30b9eb77b5",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed2.pt",
+    "sha16": "454a4be2fb8a79c7",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   }
+  ],
+  "inside_training_sizes": true
+ },
+ "deck": {
+  "file": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\corpus\\decks\\deck_v1.json",
+  "sha16": "9e27bf8e934893f3"
+ },
+ "optimisation": {
+  "e_opt": -230.02058162181785,
+  "timings_s": {
+   "optimise": 15.5,
+   "total": 17.9
+  },
+  "opt_options": null
+ },
+ "low_level": {
+  "b3lyp": {
+   "freq_analytic": [
+    614.1037741399123,
+    623.3542590592936,
+    722.8720912461064,
+    758.0710739151133,
+    831.1555313624642,
+    872.715627415024,
+    885.8446728964183,
+    890.8596372155904,
+    1023.9905061101192,
+    1073.1852062040916,
+    1099.3917193448626,
+    1175.3898684533062,
+    1222.0305803761682,
+    1299.2116001754491,
+    1432.8870629901621,
+    1529.8438537997242,
+    1614.752249190955,
+    3263.458272124516,
+    3274.433980891837,
+    3299.815308187037,
+    3305.403098892869
+   ],
+   "energy": -230.02058427105882,
+   "seconds": 308,
+   "corpus_file": "absent",
+   "software": {
+    "pyscf": "2.15.0",
+    "pyscf_git": null,
+    "numpy": "2.5.2",
+    "python": "3.12.14",
+    "sha256": {
+     "analytic_hessians.py": "f9307fc95a2f",
+     "apt.py": "abf342388bf1"
+    }
+   }
+  }
+ },
+ "reuse": {
+  "reused": false,
+  "why": [
+   "the corpus has no folder of this molecule"
+  ]
+ },
+ "symmetry": {
+  "maps": 4,
+  "planar": true,
+  "tol_bohr": 0.003,
+  "moved_bohr": 8.967190836639998e-05,
+  "averaged": {
+   "dipole_b3lyp_cphf.npz": [
+    "apt"
+   ],
+   "hessian_b3lyp_analytic.npz": [
+    "H_raw",
+    "H_projected"
+   ]
+  },
+  "not_carried": [
+   "analytic.log",
+   "progress.json",
+   "psi4.out",
+   "psi4_worker.log",
+   "pyscf.log"
+  ]
+ },
+ "seconds": {
+  "optimise": 19.9,
+  "low_level": 314.7,
+  "correction_and_spectra": 1.0,
+  "own_spread": 3.8
+ },
+ "spectra": {
+  "network": {
+   "hessian_source": "probes/results_m1/pipeline_v18_release_carry_2026-12-15/furan/hessian_b3lyp_analytic.npz",
+   "broadening": {
+    "lineshape": "Lorentzian",
+    "fwhm_cm": 10.0,
+    "grid_cm": [
+     500.0,
+     3500.0
+    ]
+   },
+   "method": "double harmonic: A_k = 974.88 km/mol · |P L_k/√m|² (module 05 m05/rungC_intensities.py)",
+   "kind": "positions and heights",
+   "apt_source": "probes/results_m1/pipeline_v18_release_carry_2026-12-15/furan/dipole_b3lyp_cphf.npz",
+   "n_ir_active": 15,
+   "sticks": [
+    {
+     "omega_cm": 626.3,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      624.7,
+      627.6
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 635.9,
+     "km_mol": 20.53,
+     "seed_range_cm": [
+      635.2,
+      636.7
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 763.8,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      760.4,
+      766.6
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 774.2,
+     "km_mol": 77.58,
+     "seed_range_cm": [
+      772.0,
+      775.9
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 867.5,
+     "km_mol": 0.02,
+     "seed_range_cm": [
+      863.3,
+      872.5
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 892.1,
+     "km_mol": 15.12,
+     "seed_range_cm": [
+      891.7,
+      892.5
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 894.5,
+     "km_mol": 0.34,
+     "seed_range_cm": [
+      893.7,
+      895.6
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 906.4,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      902.4,
+      909.5
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1033.4,
+     "km_mol": 37.5,
+     "seed_range_cm": [
+      1032.4,
+      1034.4
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1082.7,
+     "km_mol": 1.64,
+     "seed_range_cm": [
+      1082.2,
+      1083.0
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1105.0,
+     "km_mol": 12.11,
+     "seed_range_cm": [
+      1104.7,
+      1105.4
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1182.5,
+     "km_mol": 0.54,
+     "seed_range_cm": [
+      1182.2,
+      1182.6
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1234.4,
+     "km_mol": 17.37,
+     "seed_range_cm": [
+      1234.0,
+      1235.1
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1301.3,
+     "km_mol": 0.43,
+     "seed_range_cm": [
+      1300.2,
+      1302.2
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1455.5,
+     "km_mol": 2.5,
+     "seed_range_cm": [
+      1454.7,
+      1456.7
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1550.0,
+     "km_mol": 20.06,
+     "seed_range_cm": [
+      1548.6,
+      1551.2
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 1638.1,
+     "km_mol": 0.49,
+     "seed_range_cm": [
+      1637.6,
+      1638.4
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 3302.6,
+     "km_mol": 2.97,
+     "seed_range_cm": [
+      3301.3,
+      3303.4
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 3314.0,
+     "km_mol": 2.0,
+     "seed_range_cm": [
+      3312.7,
+      3314.7
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 3338.7,
+     "km_mol": 3.04,
+     "seed_range_cm": [
+      3337.1,
+      3340.9
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    },
+    {
+     "omega_cm": 3344.6,
+     "km_mol": 0.02,
+     "seed_range_cm": [
+      3343.3,
+      3346.7
+     ],
+     "nu_cm": null,
+     "anharmonic": null
+    }
+   ]
+  },
+  "baseline": {
+   "hessian_source": "probes/results_m1/pipeline_v18_release_carry_2026-12-15/furan/hessian_b3lyp_analytic.npz",
+   "broadening": {
+    "lineshape": "Lorentzian",
+    "fwhm_cm": 10.0,
+    "grid_cm": [
+     500.0,
+     3500.0
+    ]
+   },
+   "method": "double harmonic: A_k = 974.88 km/mol · |P L_k/√m|² (module 05 m05/rungC_intensities.py)",
+   "kind": "positions and heights",
+   "apt_source": "probes/results_m1/pipeline_v18_release_carry_2026-12-15/furan/dipole_b3lyp_cphf.npz",
+   "n_ir_active": 14,
+   "sticks": [
+    {
+     "omega_cm": 601.2,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 610.3,
+     "km_mol": 17.51
+    },
+    {
+     "omega_cm": 707.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 742.2,
+     "km_mol": 79.87
+    },
+    {
+     "omega_cm": 813.7,
+     "km_mol": 0.76
+    },
+    {
+     "omega_cm": 854.4,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 867.2,
+     "km_mol": 15.73
+    },
+    {
+     "omega_cm": 872.2,
+     "km_mol": 0.36
+    },
+    {
+     "omega_cm": 1002.5,
+     "km_mol": 37.66
+    },
+    {
+     "omega_cm": 1050.7,
+     "km_mol": 1.08
+    },
+    {
+     "omega_cm": 1076.3,
+     "km_mol": 11.81
+    },
+    {
+     "omega_cm": 1139.0,
+     "km_mol": 0.31
+    },
+    {
+     "omega_cm": 1184.1,
+     "km_mol": 18.1
+    },
+    {
+     "omega_cm": 1258.9,
+     "km_mol": 0.15
+    },
+    {
+     "omega_cm": 1388.5,
+     "km_mol": 3.99
+    },
+    {
+     "omega_cm": 1482.4,
+     "km_mol": 18.33
+    },
+    {
+     "omega_cm": 1564.7,
+     "km_mol": 0.59
+    },
+    {
+     "omega_cm": 3133.0,
+     "km_mol": 3.05
+    },
+    {
+     "omega_cm": 3143.4,
+     "km_mol": 2.01
+    },
+    {
+     "omega_cm": 3167.8,
+     "km_mol": 2.96
+    },
+    {
+     "omega_cm": 3173.2,
+     "km_mol": 0.02
+    }
+   ],
+   "label": "baseline only: B3LYP/6-31G* scaled by PAHdb's 6-31G* factors [0.979, 0.969, 0.96] per region (Bauschlicher et al. 2018, Table 2; probes/scale_factor_baseline.py)"
+  },
+  "anharmonic": {
+   "status": "not applied",
+   "reason": "the step exists and was not run: it is off unless the run names a time budget, and `--anharmonic-minutes 120` switches it on",
+   "model": "x2*",
+   "field": null
+  },
+  "note": "positions are harmonic (ω): the anharmonic step was not applied — the step exists and was not run: it is off unless the run names a time budget, and `--anharmonic-minutes 120` switches it on"
+ },
+ "provenance": {
+  "timestamp_utc": "2026-12-15 11:56:56",
+  "host": "Asus18",
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "command": "pipeline.py --name furan --smiles c1ccoc1 --out ../../probes/results_m1/pipeline_v18_release_carry_2026-12-15 --threads 6 --psi4-memory-gb 4 --wsl-cap-mb 8192",
+  "commit": "a483f27dc4d457ea222a3d7748adf5d7bd6a9fc2",
+  "dirty": "yes"
+ },
+ "deliveries": [
+  {
+   "number": 1,
+   "delivery": "only: harmonic, the anharmonic step is switched off",
+   "at": "2026-12-15 13:02:36",
+   "seconds_since_start": 341.6,
+   "final_by": null
+  }
+ ],
+ "commit_at_end": "a483f27dc4d457ea222a3d7748adf5d7bd6a9fc2"
+}
