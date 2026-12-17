@@ -1,0 +1,816 @@
+{
+ "summary": {
+  "status": "applied",
+  "reason": null,
+  "model": "x2*",
+  "artefact": {
+   "file": "probes/anharmonic_step/x2star_v3.json",
+   "sha16": "0bc87e653fb05d6d",
+   "commit": "46c7ba6d5c895d56d41e1eac57da81adcc01d470",
+   "written": "2026-11-17 09:43",
+   "bars_cm": {
+    "CH-oop": 8.38,
+    "other": 3.84,
+    "ring-ip": 3.37,
+    "CH-stretch": 6.21
+   },
+   "training_molecules": 37,
+   "elements": [
+    "C",
+    "H",
+    "N",
+    "O"
+   ],
+   "target_composition": {
+    "coronene": "C,H",
+    "tetracene": "C,H"
+   },
+   "targets": {
+    "CH-oop": {
+     "rows": 22,
+     "per_target_rms_cm": {
+      "tetracene": 4.546330872687248,
+      "coronene": 11.909623221842617
+     }
+    },
+    "other": {
+     "rows": 23,
+     "per_target_rms_cm": {
+      "tetracene": 1.0941842192899551,
+      "coronene": 5.68649375625257
+     }
+    },
+    "ring-ip": {
+     "rows": 56,
+     "per_target_rms_cm": {
+      "tetracene": 2.3492021498087086,
+      "coronene": 4.252574924957105
+     }
+    },
+    "CH-stretch": {
+     "rows": 20,
+     "per_target_rms_cm": {
+      "tetracene": 5.665739878351328,
+      "coronene": 6.923199117512889
+     }
+    }
+   }
+  },
+  "bands": {
+   "stepped": 28,
+   "error_not_measured": 1,
+   "no_step": {
+    "unmeasured": 2
+   }
+  },
+  "seen": {
+   "role": "training",
+   "id": "A_8448043181"
+  },
+  "composition": {
+   "elements": "C,H",
+   "training_molecules": 14,
+   "of": 37,
+   "few": false,
+   "targets": {
+    "coronene": "C,H",
+    "tetracene": "C,H"
+   }
+  },
+  "field": {
+   "seconds": 491.7,
+   "peak_memory_mb": 1041,
+   "shards": 2,
+   "omp_threads": 2,
+   "cap_mb": 1536,
+   "budget_minutes": 120.0,
+   "unit": "m08-anharmonic-benzene-8cef0669ba.scope",
+   "software": "GFN2-xTB: the minimum by xtb, the Hessians by dxtb (central differences of its forces) at ±0.10 along every mode, dpir.qff; GVPT2 by probes/gvpt2_labels.py with pyVPT2's polyad solver (probes/xtb_field_for_step.sh)",
+   "log": "anharmonic_field.log"
+  }
+ },
+ "modes": [
+  {
+   "mode": 0,
+   "omega_cm": 415.4118836567461,
+   "family": "other",
+   "h": 0.27980497514784775,
+   "o": 0.9999999999999984,
+   "xtb_overlap": 0.9484097011292842,
+   "delta_anh_cm": null,
+   "reason": "unmeasured",
+   "bar_cm": null,
+   "error_not_measured": false,
+   "window": null
+  },
+  {
+   "mode": 1,
+   "omega_cm": 415.4118836567482,
+   "family": "other",
+   "h": 0.27980497514784886,
+   "o": 1.0,
+   "xtb_overlap": 0.9484097012176915,
+   "delta_anh_cm": null,
+   "reason": "unmeasured",
+   "bar_cm": null,
+   "error_not_measured": false,
+   "window": null
+  },
+  {
+   "mode": 2,
+   "omega_cm": 621.8707487145103,
+   "family": "other",
+   "h": 0.08911073153251386,
+   "o": 5.832253307621746e-29,
+   "xtb_overlap": 0.566528357597986,
+   "delta_anh_cm": -6.31273622559433,
+   "reason": null,
+   "bar_cm": 3.84,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 3,
+   "omega_cm": 621.8707487145108,
+   "family": "other",
+   "h": 0.08911073153251413,
+   "o": 1.6967242976011908e-30,
+   "xtb_overlap": 0.5665283578774283,
+   "delta_anh_cm": -6.312708969534986,
+   "reason": null,
+   "bar_cm": 3.84,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 4,
+   "omega_cm": 694.8506249489037,
+   "family": "CH-oop",
+   "h": 0.922521633729476,
+   "o": 0.9999999999999993,
+   "xtb_overlap": 0.9999999999999964,
+   "delta_anh_cm": -9.258537867842499,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 5,
+   "omega_cm": 717.8813131733484,
+   "family": "other",
+   "h": 0.18930038213010297,
+   "o": 0.9999999999999993,
+   "xtb_overlap": 0.9929746829552029,
+   "delta_anh_cm": -11.321711125498108,
+   "reason": null,
+   "bar_cm": null,
+   "error_not_measured": true,
+   "window": "mid"
+  },
+  {
+   "mode": 6,
+   "omega_cm": 864.8503963732903,
+   "family": "CH-oop",
+   "h": 0.7901563557759212,
+   "o": 0.9999999999999998,
+   "xtb_overlap": 0.8502782525855169,
+   "delta_anh_cm": -8.346129213477935,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 7,
+   "omega_cm": 864.8503963732916,
+   "family": "CH-oop",
+   "h": 0.7901563557759214,
+   "o": 1.0000000000000009,
+   "xtb_overlap": 0.8502782525854936,
+   "delta_anh_cm": -8.34529318481548,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 8,
+   "omega_cm": 969.3497620944257,
+   "family": "CH-oop",
+   "h": 0.7201950248521516,
+   "o": 0.9999999999999999,
+   "xtb_overlap": 0.8472863565583224,
+   "delta_anh_cm": -11.581689916646404,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 9,
+   "omega_cm": 969.3497620944268,
+   "family": "CH-oop",
+   "h": 0.720195024852151,
+   "o": 0.9999999999999998,
+   "xtb_overlap": 0.8472863566495898,
+   "delta_anh_cm": -11.581972725612363,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 10,
+   "omega_cm": 1010.9934306849437,
+   "family": "CH-oop",
+   "h": 0.8106996178698965,
+   "o": 0.9999999999999997,
+   "xtb_overlap": 0.9929746829552035,
+   "delta_anh_cm": -15.2222330029452,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 11,
+   "omega_cm": 1019.8098491153313,
+   "family": "ring-ip",
+   "h": 0.07618288124375586,
+   "o": 3.1574583260425995e-28,
+   "xtb_overlap": 0.9995506107933332,
+   "delta_anh_cm": -13.889103180833985,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 12,
+   "omega_cm": 1019.9553686650186,
+   "family": "ring-ip",
+   "h": 0.09068422835382099,
+   "o": 2.4408770816883953e-28,
+   "xtb_overlap": 0.9998931864979692,
+   "delta_anh_cm": -15.708375131842704,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 13,
+   "omega_cm": 1068.8161657743526,
+   "family": "ring-ip",
+   "h": 0.5544636647291425,
+   "o": 7.352123440747578e-30,
+   "xtb_overlap": 0.6806822756800176,
+   "delta_anh_cm": -15.87728781364261,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 14,
+   "omega_cm": 1068.8161657743528,
+   "family": "ring-ip",
+   "h": 0.5544636647291431,
+   "o": 3.6508470633996782e-31,
+   "xtb_overlap": 0.6806821243108391,
+   "delta_anh_cm": -15.87740082436076,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 15,
+   "omega_cm": 1185.5410167375155,
+   "family": "ring-ip",
+   "h": 0.9253587790200642,
+   "o": 3.377017770265458e-31,
+   "xtb_overlap": 0.9142040561877998,
+   "delta_anh_cm": -12.02613432842431,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 16,
+   "omega_cm": 1207.7020119577837,
+   "family": "ring-ip",
+   "h": 0.8752950922248304,
+   "o": 7.6549672146403445e-31,
+   "xtb_overlap": 0.7128689916951376,
+   "delta_anh_cm": -14.16590985954984,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 17,
+   "omega_cm": 1207.702011957784,
+   "family": "ring-ip",
+   "h": 0.8752950922248298,
+   "o": 1.8679471338803834e-30,
+   "xtb_overlap": 0.7128691743710363,
+   "delta_anh_cm": -14.16632479290142,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 18,
+   "omega_cm": 1355.6029804480977,
+   "family": "ring-ip",
+   "h": 0.07464122097993639,
+   "o": 4.578934295358353e-31,
+   "xtb_overlap": 0.9142040562205078,
+   "delta_anh_cm": -25.500540986740752,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 19,
+   "omega_cm": 1387.1471393935992,
+   "family": "ring-ip",
+   "h": 0.7901563557759218,
+   "o": 2.894473342572116e-31,
+   "xtb_overlap": 0.9999997656843682,
+   "delta_anh_cm": -24.224005621067583,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 20,
+   "omega_cm": 1531.059130208353,
+   "family": "ring-ip",
+   "h": 0.4548853570653322,
+   "o": 7.211754328340417e-31,
+   "xtb_overlap": 0.9241483676332738,
+   "delta_anh_cm": -29.724140948039206,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 21,
+   "omega_cm": 1531.0591302083533,
+   "family": "ring-ip",
+   "h": 0.45488535706533223,
+   "o": 9.327829792419049e-32,
+   "xtb_overlap": 0.9241481713416834,
+   "delta_anh_cm": -29.723917995485696,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 22,
+   "omega_cm": 1655.3104993451639,
+   "family": "ring-ip",
+   "h": 0.11556806644076127,
+   "o": 6.953661591139006e-32,
+   "xtb_overlap": 0.8643804761345592,
+   "delta_anh_cm": -38.61917621487234,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 23,
+   "omega_cm": 1655.310499345164,
+   "family": "ring-ip",
+   "h": 0.11556806644076076,
+   "o": 5.215027084880681e-31,
+   "xtb_overlap": 0.864380243911251,
+   "delta_anh_cm": -38.61914695263747,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "window": "mid"
+  },
+  {
+   "mode": 24,
+   "omega_cm": 3174.0167208185153,
+   "family": "CH-stretch",
+   "h": 0.9238171187562438,
+   "o": 1.0860368797360098e-31,
+   "xtb_overlap": 0.9995506083220406,
+   "delta_anh_cm": -146.20365618726265,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  },
+  {
+   "mode": 25,
+   "omega_cm": 3183.651592189452,
+   "family": "CH-stretch",
+   "h": 0.9200261098018954,
+   "o": 2.2461707813898735e-31,
+   "xtb_overlap": 0.6572564769016754,
+   "delta_anh_cm": -136.83648154718355,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  },
+  {
+   "mode": 26,
+   "omega_cm": 3183.651592189452,
+   "family": "CH-stretch",
+   "h": 0.9200261098018951,
+   "o": 6.999730316773685e-32,
+   "xtb_overlap": 0.6572564828039233,
+   "delta_anh_cm": -136.8318162465334,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  },
+  {
+   "mode": 27,
+   "omega_cm": 3199.4124115300965,
+   "family": "CH-stretch",
+   "h": 0.9131726119350022,
+   "o": 1.6619896738034606e-31,
+   "xtb_overlap": 0.606962888053089,
+   "delta_anh_cm": -131.68173244668165,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  },
+  {
+   "mode": 28,
+   "omega_cm": 3199.4124115300965,
+   "family": "CH-stretch",
+   "h": 0.9131726119350017,
+   "o": 8.758551984248025e-32,
+   "xtb_overlap": 0.6069628867773701,
+   "delta_anh_cm": -131.66879285275934,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  },
+  {
+   "mode": 29,
+   "omega_cm": 3210.069929091862,
+   "family": "CH-stretch",
+   "h": 0.9093157716461785,
+   "o": 1.1130751305958837e-31,
+   "xtb_overlap": 0.9998931851136748,
+   "delta_anh_cm": -136.77833950428447,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "window": "ch"
+  }
+ ],
+ "bands": [
+  {
+   "omega_cm": 425.5,
+   "nu_cm": null,
+   "mode": 0,
+   "overlap": 0.9994960904047074,
+   "delta_anh_cm": null,
+   "reason": "unmeasured",
+   "bar_cm": null,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 425.5,
+   "nu_cm": null,
+   "mode": 1,
+   "overlap": 0.9994960903495363,
+   "delta_anh_cm": null,
+   "reason": "unmeasured",
+   "bar_cm": null,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 625.4,
+   "nu_cm": 619.1,
+   "mode": 2,
+   "overlap": 0.9336613585333674,
+   "delta_anh_cm": -6.31273622559433,
+   "reason": null,
+   "bar_cm": 3.84,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 625.4,
+   "nu_cm": 619.1,
+   "mode": 3,
+   "overlap": 0.9336589297045078,
+   "delta_anh_cm": -6.312708969534986,
+   "reason": null,
+   "bar_cm": 3.84,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 698.9,
+   "nu_cm": 689.6,
+   "mode": 4,
+   "overlap": 0.9999999999853939,
+   "delta_anh_cm": -9.258537867842499,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 733.6,
+   "nu_cm": 722.3,
+   "mode": 5,
+   "overlap": 0.9982134160830559,
+   "delta_anh_cm": -11.321711125498108,
+   "reason": null,
+   "bar_cm": null,
+   "error_not_measured": true,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 882.9,
+   "nu_cm": 874.6,
+   "mode": 7,
+   "overlap": 0.9988621460598325,
+   "delta_anh_cm": -8.34529318481548,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 882.9,
+   "nu_cm": 874.6,
+   "mode": 6,
+   "overlap": 0.9988621460594004,
+   "delta_anh_cm": -8.346129213477935,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1000.6,
+   "nu_cm": 989.0,
+   "mode": 9,
+   "overlap": 0.9781963841370883,
+   "delta_anh_cm": -11.581972725612363,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1000.6,
+   "nu_cm": 989.0,
+   "mode": 8,
+   "overlap": 0.9781963841877654,
+   "delta_anh_cm": -11.581689916646404,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1024.9,
+   "nu_cm": 1011.0,
+   "mode": 11,
+   "overlap": 0.9999932506924115,
+   "delta_anh_cm": -13.889103180833985,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1032.9,
+   "nu_cm": 1017.2,
+   "mode": 12,
+   "overlap": 0.9999772673966115,
+   "delta_anh_cm": -15.708375131842704,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1037.7,
+   "nu_cm": 1022.5,
+   "mode": 10,
+   "overlap": 0.9982134160986144,
+   "delta_anh_cm": -15.2222330029452,
+   "reason": null,
+   "bar_cm": 8.38,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1078.5,
+   "nu_cm": 1062.6,
+   "mode": 13,
+   "overlap": 0.8841133303304546,
+   "delta_anh_cm": -15.87728781364261,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1078.6,
+   "nu_cm": 1062.7,
+   "mode": 14,
+   "overlap": 0.8841390625418475,
+   "delta_anh_cm": -15.87740082436076,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1174.8,
+   "nu_cm": 1162.8,
+   "mode": 15,
+   "overlap": 0.9816100239165776,
+   "delta_anh_cm": -12.02613432842431,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1210.6,
+   "nu_cm": 1196.4,
+   "mode": 16,
+   "overlap": 0.99308074340159,
+   "delta_anh_cm": -14.16590985954984,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1210.7,
+   "nu_cm": 1196.5,
+   "mode": 17,
+   "overlap": 0.9930451712907341,
+   "delta_anh_cm": -14.16632479290142,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1325.0,
+   "nu_cm": 1299.5,
+   "mode": 18,
+   "overlap": 0.9816520702131613,
+   "delta_anh_cm": -25.500540986740752,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1389.3,
+   "nu_cm": 1365.1,
+   "mode": 19,
+   "overlap": 0.9999986568439514,
+   "delta_anh_cm": -24.224005621067583,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1540.7,
+   "nu_cm": 1511.0,
+   "mode": 20,
+   "overlap": 0.6110231125024069,
+   "delta_anh_cm": -29.724140948039206,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1541.0,
+   "nu_cm": 1511.3,
+   "mode": 21,
+   "overlap": 0.6110309946669958,
+   "delta_anh_cm": -29.723917995485696,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1689.1,
+   "nu_cm": 1650.5,
+   "mode": 23,
+   "overlap": 0.6436883550343891,
+   "delta_anh_cm": -38.61914695263747,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 1689.2,
+   "nu_cm": 1650.6,
+   "mode": 22,
+   "overlap": 0.6436857298650978,
+   "delta_anh_cm": -38.61917621487234,
+   "reason": null,
+   "bar_cm": 3.37,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3217.2,
+   "nu_cm": 3071.0,
+   "mode": 24,
+   "overlap": 0.9997750623266262,
+   "delta_anh_cm": -146.20365618726265,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3226.5,
+   "nu_cm": 3089.7,
+   "mode": 26,
+   "overlap": 0.9998547669915214,
+   "delta_anh_cm": -136.8318162465334,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3226.5,
+   "nu_cm": 3089.7,
+   "mode": 25,
+   "overlap": 0.9996404417777405,
+   "delta_anh_cm": -136.83648154718355,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3242.1,
+   "nu_cm": 3110.4,
+   "mode": 27,
+   "overlap": 0.9993366135621924,
+   "delta_anh_cm": -131.68173244668165,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3242.1,
+   "nu_cm": 3110.4,
+   "mode": 28,
+   "overlap": 0.9993452464046586,
+   "delta_anh_cm": -131.66879285275934,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  },
+  {
+   "omega_cm": 3252.8,
+   "nu_cm": 3116.0,
+   "mode": 29,
+   "overlap": 0.9999969429657425,
+   "delta_anh_cm": -136.77833950428447,
+   "reason": null,
+   "bar_cm": 6.21,
+   "error_not_measured": false,
+   "set_wise": false
+  }
+ ]
+}

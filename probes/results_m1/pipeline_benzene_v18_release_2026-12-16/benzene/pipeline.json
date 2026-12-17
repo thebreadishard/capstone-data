@@ -1,0 +1,1128 @@
+{
+ "pipeline_version": "0.15",
+ "name": "benzene",
+ "input": {
+  "smiles": "c1ccccc1",
+  "xyz": null,
+  "xyz_atom_order": null
+ },
+ "settings": {
+  "name": "benzene",
+  "out_root": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\probes\\results_m1\\pipeline_benzene_v18_release_2026-12-16",
+  "smiles": "c1ccccc1",
+  "xyz": null,
+  "charge": 0,
+  "multiplicity": 1,
+  "models": [
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed0.pt",
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed1.pt",
+   "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed2.pt"
+  ],
+  "psi4_python": "C:\\Users\\thebr\\.conda\\envs\\qc\\python.exe",
+  "pyscf_python": "~/qc215/bin/python",
+  "threads": 4,
+  "psi4_memory_gb": 4,
+  "wsl_cap_mb": 6144,
+  "reuse_corpus": true,
+  "reuse_only": true,
+  "corpus": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\corpus",
+  "anharmonic_minutes": 120.0,
+  "anharmonic_shards": 2,
+  "anharmonic_cap_mb": 1536
+ },
+ "admission": {
+  "smiles": "c1ccccc1",
+  "formula": "C6H6",
+  "elements": [
+   "C",
+   "H"
+  ],
+  "n_atoms": 12,
+  "training_elements": [
+   "C",
+   "CL",
+   "F",
+   "H",
+   "N",
+   "O",
+   "S"
+  ],
+  "training_atoms": [
+   8,
+   40
+  ],
+  "models": [
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed0.pt",
+    "sha16": "99a55778e1c6e367",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed1.pt",
+    "sha16": "8c8c750c490fe54d",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_release_model_n1253_seed2.pt",
+    "sha16": "47d81a7da3e587f1",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried",
+    "network_kind": "release"
+   }
+  ],
+  "measurement_models": [
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed0.pt",
+    "sha16": "1c9fe155d82a1983",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed1.pt",
+    "sha16": "5959bb30b9eb77b5",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   },
+   {
+    "path": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\out\\v18\\E7_rungC_v18_c07_model_n1196_seed2.pt",
+    "sha16": "454a4be2fb8a79c7",
+    "network": "ΔH-network",
+    "version": "1.8",
+    "status": "carried"
+   }
+  ],
+  "inside_training_sizes": true
+ },
+ "deck": {
+  "file": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\corpus\\decks\\deck_v1.json",
+  "sha16": "9e27bf8e934893f3"
+ },
+ "optimisation": {
+  "e_opt": -232.24861801962652,
+  "timings_s": {
+   "optimise": 7.4,
+   "hessian_b3lyp": 243.7,
+   "hessian_wb97x": 298.2,
+   "total": 1041.9
+  },
+  "opt_options": null
+ },
+ "low_level": {
+  "b3lyp": {
+   "freq_analytic": [
+    415.4023160786231,
+    415.4214485970105,
+    621.8607259637573,
+    621.8807597076933,
+    694.8506247534557,
+    717.8813152458055,
+    864.8472472803975,
+    864.8535450702811,
+    969.3454025750195,
+    969.3541193664361,
+    1010.9934304962812,
+    1019.8098354147389,
+    1019.9553745481587,
+    1068.7936859001188,
+    1068.8386486533198,
+    1185.541016215353,
+    1207.687435860098,
+    1207.71658630606,
+    1355.6029737213996,
+    1387.147138964237,
+    1531.043101296742,
+    1531.0751670659322,
+    1655.2901921486464,
+    1655.3308078170257,
+    3174.016720514424,
+    3183.649032269525,
+    3183.654153292477,
+    3199.4097361213558,
+    3199.4150895213847,
+    3210.069930187686
+   ],
+   "freq_corpus": [
+    414.9163340598055,
+    415.74208615855457,
+    630.486028743145,
+    644.7347961979519,
+    694.6257313730489,
+    717.6806427022369,
+    864.5837899895695,
+    864.7490610103915,
+    968.9019508450488,
+    969.2045643609376,
+    1010.5914189932041,
+    1019.8713645225353,
+    1020.101184839773,
+    1068.7833202858822,
+    1069.066677450388,
+    1185.4926414073789,
+    1199.3742052465313,
+    1206.2178230268592,
+    1355.6195054548211,
+    1388.0879382360306,
+    1530.7697164858541,
+    1531.1454558115008,
+    1647.5324557273755,
+    1652.832830298188,
+    3174.1208783560933,
+    3183.2478988783564,
+    3183.728170400998,
+    3199.4340483342785,
+    3199.548327442696,
+    3210.3840156833694
+   ],
+   "dH_max": 0.012041242581506517,
+   "dH_rms": 0.0014858886126672942,
+   "energy": -232.24865098139423,
+   "energy_corpus": -232.24861801967057,
+   "seconds": 0
+  },
+  "wb97x": {
+   "freq_analytic": [
+    425.5359756116281,
+    425.8725420974148,
+    625.5362553897394,
+    625.5778753588389,
+    699.7655542256623,
+    734.1386649705915,
+    883.3168363839184,
+    883.5753960696073,
+    1001.499421193119,
+    1001.7009080490806,
+    1024.8107333767223,
+    1032.620515417808,
+    1036.650796637812,
+    1078.4149529409751,
+    1078.7206726347229,
+    1174.9254814085455,
+    1210.1562521631772,
+    1210.5447162730989,
+    1324.6240750581856,
+    1390.7932270066906,
+    1540.7978850882012,
+    1540.912881878074,
+    1689.0973663066964,
+    1689.1840844870965,
+    3217.193596432501,
+    3226.6807072037186,
+    3226.6868369667695,
+    3242.240510042355,
+    3242.25299986093,
+    3252.6912418883485
+   ],
+   "freq_corpus": [
+    422.93123058458406,
+    426.2093602778152,
+    563.336714734486,
+    604.988565418064,
+    701.9982112489832,
+    733.3062461997893,
+    861.0113531016136,
+    885.3479358823425,
+    992.6467474510238,
+    999.2134225065975,
+    1005.9063168423527,
+    1029.8388175817502,
+    1037.9086115574905,
+    1046.7472377690572,
+    1064.366304152819,
+    1138.8070134061604,
+    1223.4235031806727,
+    1342.842121343701,
+    1409.405134168997,
+    1449.6652927585958,
+    1543.9715658949071,
+    1555.4164089021554,
+    1680.6618135206238,
+    1687.7368033005396,
+    3208.807092589749,
+    3218.306051503284,
+    3231.5434293582493,
+    3243.067617471948,
+    3250.9229023819144,
+    3254.941546778451
+   ],
+   "dH_max": 0.02080304721129886,
+   "dH_rms": 0.004667278595953413,
+   "energy": -232.1787581714288,
+   "energy_corpus": -232.1787954573211,
+   "seconds": 0
+  }
+ },
+ "reuse": {
+  "reused": true,
+  "source": "C:\\Users\\thebr\\Documents\\CapstonePlan\\plans\\05_delta-probed-ir-pipeline\\modules\\05_support_predictor\\corpus\\molecules\\A_8448043181",
+  "order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "start_rmsd_angstrom": 0.0,
+  "sha256": {
+   "geometry.json": "faf8c13ff08019c5ec6b01b94cc2c975c2c406fcfc89de230ab39f1eb6eb18c7",
+   "hessian_b3lyp_analytic.npz": "3a78b6f3711fa3488840cb5a5a19b36a790a8fc937f86a50f153619e4fcc1b2c",
+   "dipole_b3lyp_cphf.npz": "0c6dbfdb9ef1905db6b13ace924120c4af89dafc2de9dfc1a76dd176b52e7b3a",
+   "analytic_check.json": "2700adca457d07256b2a0c43301db38dfb355b15bed5f0855e7440e6f9e6f74e",
+   "result.json": "a4de28089d5e402e4ef01309e33bd68af76486766ac6e2d9033ac329d70f43ef",
+   "job.json": "232810db4d06985d86d96199d0c09e6063fb368b4fc23a1b07e617a736a8fef5"
+  }
+ },
+ "symmetry": {
+  "maps": 24,
+  "planar": true,
+  "tol_bohr": 0.003,
+  "moved_bohr": 7.371466710237584e-05,
+  "averaged": {
+   "dipole_b3lyp_cphf.npz": [
+    "apt"
+   ],
+   "hessian_b3lyp_analytic.npz": [
+    "H_raw",
+    "H_projected"
+   ]
+  },
+  "not_carried": [
+   "progress.json"
+  ]
+ },
+ "seconds": {
+  "reuse": 0.8,
+  "correction_and_spectra": 1.3,
+  "own_spread": 13.0,
+  "anharmonic": 492.0
+ },
+ "spectra": {
+  "network": {
+   "hessian_source": "probes/results_m1/pipeline_benzene_v18_release_2026-12-16/benzene/hessian_b3lyp_analytic.npz",
+   "broadening": {
+    "lineshape": "Lorentzian",
+    "fwhm_cm": 10.0,
+    "grid_cm": [
+     500.0,
+     3500.0
+    ]
+   },
+   "method": "double harmonic: A_k = 974.88 km/mol · |P L_k/√m|² (module 05 m05/rungC_intensities.py)",
+   "kind": "positions and heights",
+   "apt_source": "probes/results_m1/pipeline_benzene_v18_release_2026-12-16/benzene/dipole_b3lyp_cphf.npz",
+   "n_ir_active": 7,
+   "sticks": [
+    {
+     "omega_cm": 425.5,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      425.3,
+      425.9
+     ],
+     "nu_cm": null,
+     "anharmonic": {
+      "delta_anh_cm": null,
+      "bar_cm": null,
+      "reason": "unmeasured",
+      "error_not_measured": false,
+      "family": "other",
+      "b3lyp_mode": 0,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 425.5,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      425.3,
+      425.9
+     ],
+     "nu_cm": null,
+     "anharmonic": {
+      "delta_anh_cm": null,
+      "bar_cm": null,
+      "reason": "unmeasured",
+      "error_not_measured": false,
+      "family": "other",
+      "b3lyp_mode": 1,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 625.4,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      625.2,
+      625.4
+     ],
+     "nu_cm": 619.1,
+     "anharmonic": {
+      "delta_anh_cm": -6.3,
+      "bar_cm": 3.84,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "other",
+      "b3lyp_mode": 2,
+      "overlap": 0.934
+     }
+    },
+    {
+     "omega_cm": 625.4,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      625.2,
+      625.5
+     ],
+     "nu_cm": 619.1,
+     "anharmonic": {
+      "delta_anh_cm": -6.3,
+      "bar_cm": 3.84,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "other",
+      "b3lyp_mode": 3,
+      "overlap": 0.934
+     }
+    },
+    {
+     "omega_cm": 698.9,
+     "km_mol": 77.57,
+     "seed_range_cm": [
+      697.8,
+      699.9
+     ],
+     "nu_cm": 689.6,
+     "anharmonic": {
+      "delta_anh_cm": -9.3,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 4,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 733.6,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      732.6,
+      734.4
+     ],
+     "nu_cm": 722.3,
+     "anharmonic": {
+      "delta_anh_cm": -11.3,
+      "bar_cm": null,
+      "reason": null,
+      "error_not_measured": true,
+      "family": "other",
+      "b3lyp_mode": 5,
+      "overlap": 0.998
+     }
+    },
+    {
+     "omega_cm": 882.9,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      882.4,
+      883.6
+     ],
+     "nu_cm": 874.6,
+     "anharmonic": {
+      "delta_anh_cm": -8.3,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 7,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 882.9,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      882.4,
+      883.6
+     ],
+     "nu_cm": 874.6,
+     "anharmonic": {
+      "delta_anh_cm": -8.3,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 6,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 1000.6,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1000.1,
+      1001.0
+     ],
+     "nu_cm": 989.0,
+     "anharmonic": {
+      "delta_anh_cm": -11.6,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 9,
+      "overlap": 0.978
+     }
+    },
+    {
+     "omega_cm": 1000.6,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1000.1,
+      1001.0
+     ],
+     "nu_cm": 989.0,
+     "anharmonic": {
+      "delta_anh_cm": -11.6,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 8,
+      "overlap": 0.978
+     }
+    },
+    {
+     "omega_cm": 1024.9,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1024.8,
+      1025.0
+     ],
+     "nu_cm": 1011.0,
+     "anharmonic": {
+      "delta_anh_cm": -13.9,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 11,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 1032.9,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1032.7,
+      1033.1
+     ],
+     "nu_cm": 1017.2,
+     "anharmonic": {
+      "delta_anh_cm": -15.7,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 12,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 1037.7,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1036.7,
+      1038.5
+     ],
+     "nu_cm": 1022.5,
+     "anharmonic": {
+      "delta_anh_cm": -15.2,
+      "bar_cm": 8.38,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-oop",
+      "b3lyp_mode": 10,
+      "overlap": 0.998
+     }
+    },
+    {
+     "omega_cm": 1078.5,
+     "km_mol": 3.52,
+     "seed_range_cm": [
+      1078.4,
+      1078.5
+     ],
+     "nu_cm": 1062.6,
+     "anharmonic": {
+      "delta_anh_cm": -15.9,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 13,
+      "overlap": 0.884
+     }
+    },
+    {
+     "omega_cm": 1078.6,
+     "km_mol": 3.52,
+     "seed_range_cm": [
+      1078.5,
+      1078.7
+     ],
+     "nu_cm": 1062.7,
+     "anharmonic": {
+      "delta_anh_cm": -15.9,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 14,
+      "overlap": 0.884
+     }
+    },
+    {
+     "omega_cm": 1174.8,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1174.3,
+      1175.6
+     ],
+     "nu_cm": 1162.8,
+     "anharmonic": {
+      "delta_anh_cm": -12.0,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 15,
+      "overlap": 0.982
+     }
+    },
+    {
+     "omega_cm": 1210.6,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1210.2,
+      1210.9
+     ],
+     "nu_cm": 1196.4,
+     "anharmonic": {
+      "delta_anh_cm": -14.2,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 16,
+      "overlap": 0.993
+     }
+    },
+    {
+     "omega_cm": 1210.7,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1210.4,
+      1211.3
+     ],
+     "nu_cm": 1196.5,
+     "anharmonic": {
+      "delta_anh_cm": -14.2,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 17,
+      "overlap": 0.993
+     }
+    },
+    {
+     "omega_cm": 1325.0,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1324.3,
+      1325.4
+     ],
+     "nu_cm": 1299.5,
+     "anharmonic": {
+      "delta_anh_cm": -25.5,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 18,
+      "overlap": 0.982
+     }
+    },
+    {
+     "omega_cm": 1389.3,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1388.9,
+      1390.1
+     ],
+     "nu_cm": 1365.1,
+     "anharmonic": {
+      "delta_anh_cm": -24.2,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 19,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 1540.7,
+     "km_mol": 6.24,
+     "seed_range_cm": [
+      1540.6,
+      1540.7
+     ],
+     "nu_cm": 1511.0,
+     "anharmonic": {
+      "delta_anh_cm": -29.7,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 20,
+      "overlap": 0.611
+     }
+    },
+    {
+     "omega_cm": 1541.0,
+     "km_mol": 6.25,
+     "seed_range_cm": [
+      1540.7,
+      1541.2
+     ],
+     "nu_cm": 1511.3,
+     "anharmonic": {
+      "delta_anh_cm": -29.7,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 21,
+      "overlap": 0.611
+     }
+    },
+    {
+     "omega_cm": 1689.1,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1688.8,
+      1689.3
+     ],
+     "nu_cm": 1650.5,
+     "anharmonic": {
+      "delta_anh_cm": -38.6,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 23,
+      "overlap": 0.644
+     }
+    },
+    {
+     "omega_cm": 1689.2,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      1688.8,
+      1689.4
+     ],
+     "nu_cm": 1650.6,
+     "anharmonic": {
+      "delta_anh_cm": -38.6,
+      "bar_cm": 3.37,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "ring-ip",
+      "b3lyp_mode": 22,
+      "overlap": 0.644
+     }
+    },
+    {
+     "omega_cm": 3217.2,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      3216.9,
+      3217.7
+     ],
+     "nu_cm": 3071.0,
+     "anharmonic": {
+      "delta_anh_cm": -146.2,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 24,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 3226.5,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      3226.2,
+      3227.0
+     ],
+     "nu_cm": 3089.7,
+     "anharmonic": {
+      "delta_anh_cm": -136.8,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 26,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 3226.5,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      3226.2,
+      3227.0
+     ],
+     "nu_cm": 3089.7,
+     "anharmonic": {
+      "delta_anh_cm": -136.8,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 25,
+      "overlap": 1.0
+     }
+    },
+    {
+     "omega_cm": 3242.1,
+     "km_mol": 51.96,
+     "seed_range_cm": [
+      3241.9,
+      3242.3
+     ],
+     "nu_cm": 3110.4,
+     "anharmonic": {
+      "delta_anh_cm": -131.7,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 27,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 3242.1,
+     "km_mol": 51.97,
+     "seed_range_cm": [
+      3241.9,
+      3242.3
+     ],
+     "nu_cm": 3110.4,
+     "anharmonic": {
+      "delta_anh_cm": -131.7,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 28,
+      "overlap": 0.999
+     }
+    },
+    {
+     "omega_cm": 3252.8,
+     "km_mol": 0.0,
+     "seed_range_cm": [
+      3252.4,
+      3253.2
+     ],
+     "nu_cm": 3116.0,
+     "anharmonic": {
+      "delta_anh_cm": -136.8,
+      "bar_cm": 6.21,
+      "reason": null,
+      "error_not_measured": false,
+      "family": "CH-stretch",
+      "b3lyp_mode": 29,
+      "overlap": 1.0
+     }
+    }
+   ]
+  },
+  "baseline": {
+   "hessian_source": "probes/results_m1/pipeline_benzene_v18_release_2026-12-16/benzene/hessian_b3lyp_analytic.npz",
+   "broadening": {
+    "lineshape": "Lorentzian",
+    "fwhm_cm": 10.0,
+    "grid_cm": [
+     500.0,
+     3500.0
+    ]
+   },
+   "method": "double harmonic: A_k = 974.88 km/mol · |P L_k/√m|² (module 05 m05/rungC_intensities.py)",
+   "kind": "positions and heights",
+   "apt_source": "probes/results_m1/pipeline_benzene_v18_release_2026-12-16/benzene/dipole_b3lyp_cphf.npz",
+   "n_ir_active": 7,
+   "sticks": [
+    {
+     "omega_cm": 406.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 406.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 608.8,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 608.8,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 680.3,
+     "km_mol": 77.57
+    },
+    {
+     "omega_cm": 702.8,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 846.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 846.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 948.9,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 948.9,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 989.8,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 998.4,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 998.6,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1046.4,
+     "km_mol": 3.26
+    },
+    {
+     "omega_cm": 1046.4,
+     "km_mol": 3.26
+    },
+    {
+     "omega_cm": 1148.7,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1170.3,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1170.3,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1313.6,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1344.1,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1483.6,
+     "km_mol": 6.55
+    },
+    {
+     "omega_cm": 1483.6,
+     "km_mol": 6.55
+    },
+    {
+     "omega_cm": 1604.0,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 1604.0,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 3047.0,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 3056.4,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 3056.4,
+     "km_mol": 0.0
+    },
+    {
+     "omega_cm": 3071.4,
+     "km_mol": 51.92
+    },
+    {
+     "omega_cm": 3071.4,
+     "km_mol": 51.92
+    },
+    {
+     "omega_cm": 3081.7,
+     "km_mol": 0.0
+    }
+   ],
+   "label": "baseline only: B3LYP/6-31G* scaled by PAHdb's 6-31G* factors [0.979, 0.969, 0.96] per region (Bauschlicher et al. 2018, Table 2; probes/scale_factor_baseline.py)"
+  },
+  "anharmonic": {
+   "status": "applied",
+   "reason": null,
+   "model": "x2*",
+   "artefact": {
+    "file": "probes/anharmonic_step/x2star_v3.json",
+    "sha16": "0bc87e653fb05d6d",
+    "commit": "46c7ba6d5c895d56d41e1eac57da81adcc01d470",
+    "written": "2026-11-17 09:43",
+    "bars_cm": {
+     "CH-oop": 8.38,
+     "other": 3.84,
+     "ring-ip": 3.37,
+     "CH-stretch": 6.21
+    },
+    "training_molecules": 37,
+    "elements": [
+     "C",
+     "H",
+     "N",
+     "O"
+    ],
+    "target_composition": {
+     "coronene": "C,H",
+     "tetracene": "C,H"
+    },
+    "targets": {
+     "CH-oop": {
+      "rows": 22,
+      "per_target_rms_cm": {
+       "tetracene": 4.546330872687248,
+       "coronene": 11.909623221842617
+      }
+     },
+     "other": {
+      "rows": 23,
+      "per_target_rms_cm": {
+       "tetracene": 1.0941842192899551,
+       "coronene": 5.68649375625257
+      }
+     },
+     "ring-ip": {
+      "rows": 56,
+      "per_target_rms_cm": {
+       "tetracene": 2.3492021498087086,
+       "coronene": 4.252574924957105
+      }
+     },
+     "CH-stretch": {
+      "rows": 20,
+      "per_target_rms_cm": {
+       "tetracene": 5.665739878351328,
+       "coronene": 6.923199117512889
+      }
+     }
+    }
+   },
+   "bands": {
+    "stepped": 28,
+    "error_not_measured": 1,
+    "no_step": {
+     "unmeasured": 2
+    }
+   },
+   "seen": {
+    "role": "training",
+    "id": "A_8448043181"
+   },
+   "composition": {
+    "elements": "C,H",
+    "training_molecules": 14,
+    "of": 37,
+    "few": false,
+    "targets": {
+     "coronene": "C,H",
+     "tetracene": "C,H"
+    }
+   },
+   "field": {
+    "seconds": 491.7,
+    "peak_memory_mb": 1041,
+    "shards": 2,
+    "omp_threads": 2,
+    "cap_mb": 1536,
+    "budget_minutes": 120.0,
+    "unit": "m08-anharmonic-benzene-8cef0669ba.scope",
+    "software": "GFN2-xTB: the minimum by xtb, the Hessians by dxtb (central differences of its forces) at ±0.10 along every mode, dpir.qff; GVPT2 by probes/gvpt2_labels.py with pyVPT2's polyad solver (probes/xtb_field_for_step.sh)",
+    "log": "anharmonic_field.log"
+   }
+  },
+  "note": "each band is printed at its best estimate — the anharmonic position ν = ω + Δ_anh for 28 of 30 bands (Δ_anh from the model x2* on the molecule's GFN2-xTB force field; for 1 of them the step's error is not measured for that kind of mode, and no bar is printed), the harmonic position ω for the other 2, each with its reason; ω stands beside every ν; the licence (decision 65) is on the harmonic position ω against the DFT proxy (ωB97X); it says nothing about the anharmonic position ν; no licence is claimed for ν"
+ },
+ "provenance": {
+  "timestamp_utc": "2026-12-16 10:16:21",
+  "host": "Asus18",
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "command": "pipeline.py --name benzene --smiles c1ccccc1 --out ../../probes/results_m1/pipeline_benzene_v18_release_2026-12-16 --threads 4 --reuse-only --anharmonic-minutes 120",
+  "commit": "4f9b7e073674efc0484fb8c8fa3dbbf18977b003",
+  "dirty": "yes"
+ },
+ "deliveries": [
+  {
+   "number": 1,
+   "delivery": "first: harmonic, the anharmonic step is running",
+   "at": "2026-12-16 11:16:36",
+   "seconds_since_start": 24.5,
+   "final_by": "2026-12-16 13:18"
+  },
+  {
+   "number": 2,
+   "delivery": "second: with the anharmonic positions",
+   "at": "2026-12-16 11:24:59",
+   "seconds_since_start": 527.1,
+   "final_by": null
+  }
+ ],
+ "commit_at_end": "4f9b7e073674efc0484fb8c8fa3dbbf18977b003"
+}
