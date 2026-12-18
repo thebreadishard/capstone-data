@@ -1,0 +1,26 @@
+self-test passed
+== benzonitrile, aromir against module 08
+check 1 (Δ within min(0.3 bar, 2.0) + 0.1): largest gap 0.30 cm-1; 0 outside
+check 2 (no mode lost): 0
+check 3 (point-group pairs alike): 0 pairs, 0 split
+check 4: field 1042.5 s, peak of a program 2390.0 MB, 2 processes × 4 threads
+PASSED
+== benzonitrile, module 08 second run against first (the floor)
+check 1 (Δ within min(0.3 bar, 2.0) + 0.1): largest gap 0.05 cm-1; 0 outside
+check 2 (no mode lost): 0
+PASSED
+== benzene, aromir against module 08
+check 1 (Δ within min(0.3 bar, 2.0) + 0.1): largest gap 1.95 cm-1; 1 outside
+  mode 19 (ring-ip, ω 1387.2): Δ -24.61 here, -22.66 there, 1.95 > 1.11
+check 2 (no mode lost): 0
+check 3 (point-group pairs alike): 10 pairs, 0 split
+check 4: field 583.4 s, peak of a program 1863.1 MB, 2 processes × 4 threads
+NOT PASSED
+== benzene mode 19: the two fields
+lowlevel.npz holds ['hessian', 'polar_tensor', 'coords_bohr', 'attempt', 'soft_modes_measured', 'energy', 'refinement', 'sum_rule_violation', 'seconds', 'made_with']
+aromir mode 19 ω_B3LYP 1387.18: xtb partner 18 (overlap 1.000, set False) ω 1304.50 ν_DVPT2 1281.98 ν_GVPT2 1281.98 shift -22.52 resonance (18, (1, 9)) marked False
+aromir resonances [(18, (0, 8)), (18, (1, 9)), (24, (20, 22)), (28, (20, 22)), (27, (20, 23)), (27, (21, 22)), (24, (21, 23)), (28, (21, 23))]
+m08 mode 19 ω_B3LYP 1387.15: xtb partner 18 (overlap 1.000, set False) ω 1304.50 ν_DVPT2 1284.40 ν_GVPT2 1284.40 shift -20.09 resonance (18, (1, 8)) marked False
+m08 resonances [(18, (0, 9)), (18, (1, 8)), (24, (20, 22)), (28, (20, 22)), (24, (20, 23)), (27, (20, 23)), (24, (21, 22)), (27, (21, 22)), (24, (21, 23)), (28, (21, 23))]
+xtb minima: largest pair-distance difference 2.79e-06 bohr
+B3LYP minima: largest pair-distance difference 1.16e-03 bohr

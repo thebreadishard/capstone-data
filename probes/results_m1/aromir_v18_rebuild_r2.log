@@ -1,0 +1,39 @@
+=== (REBUILD18B) start
+aromir from /home/thebreadishard/aromir-v18/src/aromir/__init__.py
+rebuild start 2026-12-17T06:09:44+01:00
+release:
+  1253 ids (1203 neutral, 50 cation rows) -> 1199 neutral SMILES, 50 cation parents; 8-40 atoms, ['C', 'Cl', 'F', 'H', 'N', 'O', 'S']
+done
+1201 SMILES: 0 rewritten by admission, 0 refused
+aromir from /home/thebreadishard/aromir-v18/src/aromir/__init__.py
+start 2026-12-17T06:10:00+01:00
+wrote measurement/evaluation.json from the capstone's read
+a8 -> holdouts/a: 8 molecules
+b -> holdouts/b: 40 molecules
+a -> holdouts_a10/a: 10 molecules
+done: 2 test set(s) measured, in measured.json
+done: 1 test set(s) measured, in a10_measured.json
+ring-ip    (a) band: aromir evaluate 0.76, product_error.py in aromir's order 0.763, the capstone in the corpus order 0.76 | modes 199 / 199, molecules 8
+ring-ip    (b) band: aromir evaluate 0.91, product_error.py in aromir's order 0.910, the capstone in the corpus order 0.91 | modes 1194 / 1194, molecules 40
+CH-stretch (a) band: aromir evaluate 0.85, product_error.py in aromir's order 0.849, the capstone in the corpus order 0.85 | modes 73 / 73, molecules 8
+CH-stretch (b) band: aromir evaluate 1.66, product_error.py in aromir's order 1.663, the capstone in the corpus order 1.66 | modes 410 / 410, molecules 40
+CH-oop     (a) band: aromir evaluate 1.21, product_error.py in aromir's order 1.208, the capstone in the corpus order 1.21 | modes 46 / 46, molecules 5
+CH-oop     (b) band: aromir evaluate 0.85, product_error.py in aromir's order 0.851, the capstone in the corpus order 0.85 | modes 84 / 84, molecules 8
+other      (a) band: aromir evaluate 2.36, product_error.py in aromir's order 2.356, the capstone in the corpus order 2.35 | modes 156 / 156, molecules 8
+other      (b) band: aromir evaluate 1.85, product_error.py in aromir's order 1.851, the capstone in the corpus order 1.85 | modes 1258 / 1258, molecules 40
+largest difference to product_error.py in aromir's order, any cell: 0.0050 cm-1 (tolerance 0.01); to the capstone's corpus-order read: 0.010 cm-1 (the atom order); mode or molecule counts that differ: {}
+wrote evaluation.json from aromir's measurement
+end 2026-12-17T06:11:00+01:00
+bound ['evaluation.json', 'measured.json', 'measurement.json', 'training.json'] into release/release.json (format 1)
+benzene              A_8448043181: Spreads(rotation=9.023902975968667e-06, mirror_image=1.4779288903810084e-12, xyz_atom_order=0.03596277612996346)
+benzonitrile         A_3100da3761: Spreads(rotation=7.858909498281719e-06, mirror_image=8.58335624798201e-12, xyz_atom_order=0.00022503412697005842)
+biphenyl             A_fdc27f1bd1: Spreads(rotation=1.6033720825703313e-05, mirror_image=5.7696070143720135e-12, xyz_atom_order=8.48473910082248e-05)
+2-methylnaphthalene  A_69789470db: Spreads(rotation=1.7650498108423562e-05, mirror_image=5.9117155615240335e-12, xyz_atom_order=3.834934545920987e-06)
+phenylacetylene      A_a848c04a21: Spreads(rotation=1.5033402519293304e-05, mirror_image=3.524291969370097e-12, xyz_atom_order=0.00021622967142320704)
+diphenylacetylene    A_014f8519af: Spreads(rotation=4.042916436830524e-05, mirror_image=8.668621376273222e-12, xyz_atom_order=0.0676919082616223)
+phenol               B_3db4fe6829: Spreads(rotation=1.6274529286874895e-05, mirror_image=2.2737367544323206e-12, xyz_atom_order=2.1386103981058113e-06)
+wrote /mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/aromir_v18_release_2026-12-17/invariance.json
+bound ['evaluation.json', 'invariance.json', 'measured.json', 'measurement.json', 'training.json'] into release/release.json (format 2)
+rebuild end 2026-12-17T06:11:16+01:00
+(REBUILD18B) max RSS 517232 kB, wall 92.18 s
+=== (REBUILD18B) done

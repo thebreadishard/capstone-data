@@ -1,0 +1,2335 @@
+{
+ "statement": "c1cc2ccc3cccc4ccc(c1)c2c34: the infrared spectrum of ΔH network v1.8 (3 seeds), B3LYP/6-31G* corrected towards ωB97X/6-31G* (the DFT proxy: the network's ΔH is trained on ωB97X − B3LYP Hessians). The spectrum is made by the release networks of version 1.8, trained on the 1253 labelled entries of their training pool, the test sets' molecules included (1199 distinct neutral molecules by SMILES and the radical cations of 50 molecules): each of the 3 networks is fitted on a random 85 % of the entries and stopped on the other 15 %, a different 15 % per seed, so not every entry is fitted by every network (with 3 networks about 0.15³ ≈ 0.3 % by none). Its error bars were measured on the measurement networks of the same version — the same recipe trained without the test sets' molecules — on molecules those networks never saw; the release networks themselves have seen the test sets' molecules, so they have no out-of-sample error of their own. Those molecules are test set (a): unseen molecules and test set (b): held-out scaffolds. Its positions are harmonic: the anharmonic step was switched off — the run was asked for harmonic positions (--no-anharmonic). 72 of 72 bands are licensed: a band is licensed when its family's error is within 3 cm⁻¹ on every test set (ring-ip, CH-stretch, CH-oop, other), the molecule lies inside the training sizes and holds no charge separation or aromatic ring size the training molecules lack, its low-level mode is real, the band is real for the seeds' mean and for every seed, its own position moved by no more than the licence line in the 13 presentations tried (this molecule turned, mirrored or listed in another atom order), and a band of a C–H family moves carbon-bound hydrogens. Each band's own spread was measured for this molecule: the networks corrected it again in 13 other presentations (8 rotations, 2 mirror images, 3 swaps of equivalent atoms), and a band's spread is the furthest its position lay from the printed one in any of them: its distance from the printed presentation, not the range between presentations. The largest is 0.00 cm⁻¹, under rotation 7, and no band moved by more than the licence line. 'other' is within the licence line on test set (a) at 2.36 cm⁻¹, on 8 molecules: resampling the test set's molecules puts the error between 1.21 and 3.46 cm⁻¹, and 13% of the resamples lie above the line. Coupled cluster: not measured for this network version. The errors are against ωB97X/6-31G*, not against experiment: a corrected harmonic position ω estimates that level's harmonic position, which for nearly all modes lies above the measured band, so compare a measured spectrum with the scaled B3LYP positions, printed beside each band as the baseline.",
+ "molecule": {
+  "smiles": "c1cc2ccc3cccc4ccc(c1)c2c34",
+  "formula": "C16H10",
+  "n_atoms": 26,
+  "unassigned_stereo": [],
+  "input_changes": [],
+  "training_atoms": [
+   8,
+   40
+  ],
+  "inside_training_sizes": true,
+  "outside_training_chemistry": [],
+  "seen": "in the release networks' training data: the error bars are not an out-of-sample error for this molecule; expect it to be smaller",
+  "linear_group": false,
+  "planar": true
+ },
+ "own_spread": {
+  "seed": 7,
+  "rdkit": "2026.09.2",
+  "max_symmetries": 1000,
+  "skeleton_symmetries": 4,
+  "equivalent_orders": 4,
+  "symmetries_capped": false,
+  "paired_overlap": 0.7,
+  "mixing_share": 0.1,
+  "counts": {
+   "rotation": 8,
+   "mirror image": 2,
+   "swap": 3,
+   "listing": 0
+  },
+  "presentations": [
+   {
+    "name": "rotation 1",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.0013781359559619233,
+      -0.22237012134732215,
+      -0.9749613478868094
+     ],
+     [
+      0.9977265254060805,
+      -0.0659974553845097,
+      0.013642447869772447
+     ],
+     [
+      -0.06737864084705694,
+      -0.9727259968843985,
+      0.22195552199225954
+     ]
+    ]
+   },
+   {
+    "name": "rotation 2",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.6615984741225214,
+      -0.48264798239162043,
+      0.5738801130306307
+     ],
+     [
+      0.11240085023265255,
+      -0.8205029987829835,
+      -0.5604827186052292
+     ],
+     [
+      0.7413862069837341,
+      -0.3063098987650086,
+      0.5970935755916672
+     ]
+    ]
+   },
+   {
+    "name": "rotation 3",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.9891358653025177,
+      0.09677435295839976,
+      0.11065696806673547
+     ],
+     [
+      -0.12230921947886081,
+      -0.9593635918107355,
+      -0.2542871478043595
+     ],
+     [
+      0.08155179214898535,
+      -0.26505890537291404,
+      0.9607773321013571
+     ]
+    ]
+   },
+   {
+    "name": "rotation 4",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.29718423180143705,
+      -0.05592389736809465,
+      -0.9531810164243478
+     ],
+     [
+      -0.8441400017146029,
+      -0.45113974027712594,
+      0.28965598949090915
+     ],
+     [
+      -0.4462165280151105,
+      0.890699417562317,
+      0.08686401832916653
+     ]
+    ]
+   },
+   {
+    "name": "rotation 5",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.02642821359211167,
+      -0.9928882019193871,
+      -0.11608000695906273
+     ],
+     [
+      -0.09077270048451316,
+      -0.11325727843962262,
+      0.9894104839383897
+     ],
+     [
+      -0.9955209020272144,
+      0.03668524730373348,
+      -0.08713395582197175
+     ]
+    ]
+   },
+   {
+    "name": "rotation 6",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.7510557257156021,
+      0.07234008157345799,
+      -0.6562638261155005
+     ],
+     [
+      -0.31139945680714354,
+      -0.915290856640969,
+      0.2554858627197545
+     ],
+     [
+      -0.5821904114377239,
+      0.39624431900960644,
+      0.7099611006826974
+     ]
+    ]
+   },
+   {
+    "name": "rotation 7",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.2612608508114136,
+      -0.7258368052496197,
+      0.636320438127145
+     ],
+     [
+      0.9234225174736597,
+      -0.37993253673926,
+      -0.05424132879529824
+     ],
+     [
+      0.2811291910419571,
+      0.573421485185109,
+      0.7695155477780801
+     ]
+    ]
+   },
+   {
+    "name": "rotation 8",
+    "kind": "rotation",
+    "matrix": [
+     [
+      -0.7033982526768501,
+      0.062464053596466826,
+      -0.708046001428899
+     ],
+     [
+      0.5325066131742717,
+      -0.6135066401711718,
+      -0.5831348981081024
+     ],
+     [
+      -0.4708158929526712,
+      -0.7872152465966206,
+      0.39827697707625637
+     ]
+    ]
+   },
+   {
+    "name": "the mirror image",
+    "kind": "mirror image",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ]
+   },
+   {
+    "name": "the mirror image, rotated",
+    "kind": "mirror image",
+    "matrix": [
+     [
+      -0.5339681858445771,
+      -0.311867044794608,
+      0.7858860749987429
+     ],
+     [
+      0.7947834648953239,
+      0.1319490178292749,
+      0.5923754726715761
+     ],
+     [
+      0.28843928379268147,
+      -0.9409189141817523,
+      -0.17741019277425202
+     ]
+    ]
+   },
+   {
+    "name": "a swap of equivalent atoms 1",
+    "kind": "swap",
+    "order": [
+     0,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     14,
+     15,
+     16,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17
+    ]
+   },
+   {
+    "name": "a swap of equivalent atoms 2",
+    "kind": "swap",
+    "order": [
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     15,
+     14,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     25,
+     24,
+     23,
+     22
+    ]
+   },
+   {
+    "name": "a swap of equivalent atoms 3",
+    "kind": "swap",
+    "order": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     15,
+     14,
+     21,
+     22,
+     23,
+     24,
+     25,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ],
+  "not_measured_because": ""
+ },
+ "network": {
+  "version": "1.8",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "tensor_sha256": {
+   "seed-0": "f4d52d06452e93990ae4b3ef63e5fc9ce5f9c217465f059bdb4597c0bd7cbf1a",
+   "seed-1": "8f2394a2e9997be28f11af76ffb28091d91ea78ab7289a9cf149e3ce9b98c4b9",
+   "seed-2": "d280ddabd42d65f2a813979a18d554b6941dd6b33c1ed169390979f282d51fd8"
+  },
+  "release": "aromir/releases/v1.8",
+  "inside_package": true,
+  "higher_level": "ωB97X/6-31G* (the DFT proxy: the network's ΔH is trained on ωB97X − B3LYP Hessians)",
+  "kind": "release",
+  "errors_measured_on": {
+   "E7_rungC_v18_c07_model_n1196_seed0.pt": "1c9fe155d82a1983",
+   "E7_rungC_v18_c07_model_n1196_seed1.pt": "5959bb30b9eb77b5",
+   "E7_rungC_v18_c07_model_n1196_seed2.pt": "454a4be2fb8a79c7"
+  }
+ },
+ "positions": "positions are harmonic (ω): the anharmonic step was switched off — the run was asked for harmonic positions (--no-anharmonic)",
+ "anharmonic": {
+  "status": "switched off",
+  "reason": "the run was asked for harmonic positions (--no-anharmonic)",
+  "model": "x2*"
+ },
+ "soft_modes": "",
+ "warnings": [],
+ "bands": [
+  {
+   "wavenumber_cm": 110.8,
+   "intensity_km_mol": 0.24,
+   "seed_range_cm": [
+    110.2,
+    111.3
+   ],
+   "b3lyp_cm": 101.2,
+   "scaled_b3lyp_cm": 99.0,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 110.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 170.4,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    169.7,
+    170.8
+   ],
+   "b3lyp_cm": 154.5,
+   "scaled_b3lyp_cm": 151.2,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 170.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 219.1,
+   "intensity_km_mol": 6.27,
+   "seed_range_cm": [
+    219.1,
+    219.2
+   ],
+   "b3lyp_cm": 218.6,
+   "scaled_b3lyp_cm": 214.0,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 219.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 258.6,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    258.2,
+    259.3
+   ],
+   "b3lyp_cm": 252.3,
+   "scaled_b3lyp_cm": 247.0,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 258.6,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 278.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    277.4,
+    279.0
+   ],
+   "b3lyp_cm": 266.8,
+   "scaled_b3lyp_cm": 261.2,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "the mirror image, rotated",
+   "position_cm": 278.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 364.0,
+   "intensity_km_mol": 1.3,
+   "seed_range_cm": [
+    363.7,
+    364.1
+   ],
+   "b3lyp_cm": 358.4,
+   "scaled_b3lyp_cm": 350.8,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 364.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 414.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    414.3,
+    414.7
+   ],
+   "b3lyp_cm": 412.3,
+   "scaled_b3lyp_cm": 403.7,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 414.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 419.4,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    418.1,
+    420.3
+   ],
+   "b3lyp_cm": 404.4,
+   "scaled_b3lyp_cm": 395.9,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 419.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 466.3,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    466.2,
+    466.4
+   ],
+   "b3lyp_cm": 462.3,
+   "scaled_b3lyp_cm": 452.6,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 466.3,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 511.5,
+   "intensity_km_mol": 2.39,
+   "seed_range_cm": [
+    511.2,
+    511.9
+   ],
+   "b3lyp_cm": 506.9,
+   "scaled_b3lyp_cm": 496.3,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 5",
+   "position_cm": 511.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 513.8,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    513.1,
+    513.8
+   ],
+   "b3lyp_cm": 507.4,
+   "scaled_b3lyp_cm": 496.8,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 513.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 513.8,
+   "intensity_km_mol": 1.14,
+   "seed_range_cm": [
+    513.7,
+    514.6
+   ],
+   "b3lyp_cm": 501.7,
+   "scaled_b3lyp_cm": 491.2,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 513.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 528.9,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    527.0,
+    530.3
+   ],
+   "b3lyp_cm": 517.5,
+   "scaled_b3lyp_cm": 506.6,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 528.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 548.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    546.9,
+    549.5
+   ],
+   "b3lyp_cm": 545.1,
+   "scaled_b3lyp_cm": 533.7,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 548.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 555.9,
+   "intensity_km_mol": 2.61,
+   "seed_range_cm": [
+    555.8,
+    555.9
+   ],
+   "b3lyp_cm": 554.1,
+   "scaled_b3lyp_cm": 542.5,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 555.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 601.1,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    600.2,
+    602.8
+   ],
+   "b3lyp_cm": 586.7,
+   "scaled_b3lyp_cm": 574.3,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "the mirror image, rotated",
+   "position_cm": 601.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 604.7,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    604.4,
+    604.8
+   ],
+   "b3lyp_cm": 598.0,
+   "scaled_b3lyp_cm": 585.4,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "the mirror image, rotated",
+   "position_cm": 604.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 704.6,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    703.4,
+    705.8
+   ],
+   "b3lyp_cm": 691.9,
+   "scaled_b3lyp_cm": 677.4,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 704.6,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 708.7,
+   "intensity_km_mol": 0.17,
+   "seed_range_cm": [
+    708.5,
+    708.9
+   ],
+   "b3lyp_cm": 704.7,
+   "scaled_b3lyp_cm": 689.9,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "the mirror image, rotated",
+   "position_cm": 708.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 741.3,
+   "intensity_km_mol": 26.34,
+   "seed_range_cm": [
+    740.1,
+    742.5
+   ],
+   "b3lyp_cm": 729.3,
+   "scaled_b3lyp_cm": 713.9,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 741.3,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 755.0,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    754.5,
+    755.5
+   ],
+   "b3lyp_cm": 749.7,
+   "scaled_b3lyp_cm": 733.9,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 755.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 772.7,
+   "intensity_km_mol": 9.83,
+   "seed_range_cm": [
+    772.6,
+    772.7
+   ],
+   "b3lyp_cm": 763.7,
+   "scaled_b3lyp_cm": 747.7,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 772.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 801.7,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    801.0,
+    802.3
+   ],
+   "b3lyp_cm": 788.8,
+   "scaled_b3lyp_cm": 772.2,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 801.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 820.6,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    820.5,
+    820.8
+   ],
+   "b3lyp_cm": 815.0,
+   "scaled_b3lyp_cm": 797.9,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 820.6,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 831.4,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    830.7,
+    832.6
+   ],
+   "b3lyp_cm": 821.3,
+   "scaled_b3lyp_cm": 804.0,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 831.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 845.2,
+   "intensity_km_mol": 3.37,
+   "seed_range_cm": [
+    844.9,
+    845.5
+   ],
+   "b3lyp_cm": 835.7,
+   "scaled_b3lyp_cm": 818.1,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 845.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 863.3,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    861.0,
+    864.8
+   ],
+   "b3lyp_cm": 849.2,
+   "scaled_b3lyp_cm": 831.4,
+   "family": "other",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 2.36,
+    "b": 1.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 6",
+   "position_cm": 863.3,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 880.7,
+   "intensity_km_mol": 95.31,
+   "seed_range_cm": [
+    879.8,
+    881.4
+   ],
+   "b3lyp_cm": 866.3,
+   "scaled_b3lyp_cm": 848.1,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 880.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 927.8,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    926.7,
+    928.7
+   ],
+   "b3lyp_cm": 900.1,
+   "scaled_b3lyp_cm": 881.2,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 927.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 943.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    942.2,
+    944.1
+   ],
+   "b3lyp_cm": 916.5,
+   "scaled_b3lyp_cm": 897.3,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 8",
+   "position_cm": 943.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 992.2,
+   "intensity_km_mol": 0.08,
+   "seed_range_cm": [
+    992.1,
+    992.3
+   ],
+   "b3lyp_cm": 985.4,
+   "scaled_b3lyp_cm": 964.7,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 992.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 997.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    996.9,
+    997.8
+   ],
+   "b3lyp_cm": 964.6,
+   "scaled_b3lyp_cm": 944.3,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 997.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1004.7,
+   "intensity_km_mol": 1.89,
+   "seed_range_cm": [
+    1004.6,
+    1004.8
+   ],
+   "b3lyp_cm": 972.3,
+   "scaled_b3lyp_cm": 951.9,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "the mirror image, rotated",
+   "position_cm": 1004.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1005.9,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1004.9,
+    1007.4
+   ],
+   "b3lyp_cm": 973.3,
+   "scaled_b3lyp_cm": 952.8,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1005.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1016.7,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1016.1,
+    1017.8
+   ],
+   "b3lyp_cm": 984.9,
+   "scaled_b3lyp_cm": 964.2,
+   "family": "CH-oop",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 1.21,
+    "b": 0.85
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1016.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1023.5,
+   "intensity_km_mol": 0.77,
+   "seed_range_cm": [
+    1023.1,
+    1024.1
+   ],
+   "b3lyp_cm": 1014.5,
+   "scaled_b3lyp_cm": 993.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 1023.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1110.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1109.9,
+    1110.5
+   ],
+   "b3lyp_cm": 1100.3,
+   "scaled_b3lyp_cm": 1077.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 1110.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1130.9,
+   "intensity_km_mol": 5.99,
+   "seed_range_cm": [
+    1130.6,
+    1131.1
+   ],
+   "b3lyp_cm": 1123.1,
+   "scaled_b3lyp_cm": 1088.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 1130.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1141.4,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1141.1,
+    1141.7
+   ],
+   "b3lyp_cm": 1131.5,
+   "scaled_b3lyp_cm": 1096.4,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 6",
+   "position_cm": 1141.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1147.5,
+   "intensity_km_mol": 0.16,
+   "seed_range_cm": [
+    1147.2,
+    1148.1
+   ],
+   "b3lyp_cm": 1179.3,
+   "scaled_b3lyp_cm": 1142.7,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1147.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1180.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1180.3,
+    1180.7
+   ],
+   "b3lyp_cm": 1177.6,
+   "scaled_b3lyp_cm": 1141.1,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 3",
+   "position_cm": 1180.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1211.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1211.3,
+    1211.7
+   ],
+   "b3lyp_cm": 1207.2,
+   "scaled_b3lyp_cm": 1169.7,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 1211.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1217.2,
+   "intensity_km_mol": 10.68,
+   "seed_range_cm": [
+    1217.0,
+    1217.7
+   ],
+   "b3lyp_cm": 1215.0,
+   "scaled_b3lyp_cm": 1177.3,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1217.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1242.4,
+   "intensity_km_mol": 2.02,
+   "seed_range_cm": [
+    1242.3,
+    1242.6
+   ],
+   "b3lyp_cm": 1242.1,
+   "scaled_b3lyp_cm": 1203.6,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 6",
+   "position_cm": 1242.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1274.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1273.8,
+    1274.9
+   ],
+   "b3lyp_cm": 1271.2,
+   "scaled_b3lyp_cm": 1231.8,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 5",
+   "position_cm": 1274.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1285.3,
+   "intensity_km_mol": 2.76,
+   "seed_range_cm": [
+    1285.0,
+    1285.7
+   ],
+   "b3lyp_cm": 1277.5,
+   "scaled_b3lyp_cm": 1237.9,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 6",
+   "position_cm": 1285.3,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1289.4,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1289.0,
+    1289.7
+   ],
+   "b3lyp_cm": 1276.0,
+   "scaled_b3lyp_cm": 1236.4,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1289.4,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1326.2,
+   "intensity_km_mol": 6.61,
+   "seed_range_cm": [
+    1325.8,
+    1326.8
+   ],
+   "b3lyp_cm": 1360.7,
+   "scaled_b3lyp_cm": 1318.5,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 1326.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1377.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1376.8,
+    1377.8
+   ],
+   "b3lyp_cm": 1362.4,
+   "scaled_b3lyp_cm": 1320.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1377.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1392.1,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1391.1,
+    1392.8
+   ],
+   "b3lyp_cm": 1416.9,
+   "scaled_b3lyp_cm": 1373.0,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1392.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1453.8,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1453.6,
+    1454.0
+   ],
+   "b3lyp_cm": 1450.2,
+   "scaled_b3lyp_cm": 1405.3,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1453.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1466.2,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1465.7,
+    1467.1
+   ],
+   "b3lyp_cm": 1441.2,
+   "scaled_b3lyp_cm": 1396.5,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1466.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1484.1,
+   "intensity_km_mol": 9.98,
+   "seed_range_cm": [
+    1483.7,
+    1484.3
+   ],
+   "b3lyp_cm": 1473.3,
+   "scaled_b3lyp_cm": 1427.7,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 1484.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1490.2,
+   "intensity_km_mol": 2.36,
+   "seed_range_cm": [
+    1489.5,
+    1491.1
+   ],
+   "b3lyp_cm": 1472.8,
+   "scaled_b3lyp_cm": 1427.1,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 5",
+   "position_cm": 1490.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1524.0,
+   "intensity_km_mol": 1.14,
+   "seed_range_cm": [
+    1523.7,
+    1524.2
+   ],
+   "b3lyp_cm": 1497.7,
+   "scaled_b3lyp_cm": 1451.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1524.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1566.0,
+   "intensity_km_mol": 1.94,
+   "seed_range_cm": [
+    1565.7,
+    1566.5
+   ],
+   "b3lyp_cm": 1531.9,
+   "scaled_b3lyp_cm": 1484.4,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 5",
+   "position_cm": 1566.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1576.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1575.7,
+    1577.1
+   ],
+   "b3lyp_cm": 1551.6,
+   "scaled_b3lyp_cm": 1503.5,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 7",
+   "position_cm": 1576.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1637.1,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1636.5,
+    1637.5
+   ],
+   "b3lyp_cm": 1613.4,
+   "scaled_b3lyp_cm": 1563.4,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 1637.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1679.3,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1679.0,
+    1679.5
+   ],
+   "b3lyp_cm": 1639.9,
+   "scaled_b3lyp_cm": 1589.0,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1679.3,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1687.2,
+   "intensity_km_mol": 11.36,
+   "seed_range_cm": [
+    1686.2,
+    1688.2
+   ],
+   "b3lyp_cm": 1651.4,
+   "scaled_b3lyp_cm": 1600.2,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 5",
+   "position_cm": 1687.2,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1691.8,
+   "intensity_km_mol": 3.87,
+   "seed_range_cm": [
+    1691.3,
+    1692.5
+   ],
+   "b3lyp_cm": 1662.6,
+   "scaled_b3lyp_cm": 1611.0,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 1691.8,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 1734.5,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    1734.0,
+    1735.1
+   ],
+   "b3lyp_cm": 1686.3,
+   "scaled_b3lyp_cm": 1634.0,
+   "family": "ring-ip",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.76,
+    "b": 0.91
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 1734.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3220.0,
+   "intensity_km_mol": 4.12,
+   "seed_range_cm": [
+    3219.7,
+    3220.3
+   ],
+   "b3lyp_cm": 3175.5,
+   "scaled_b3lyp_cm": 3048.5,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 3220.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3220.1,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    3219.8,
+    3220.5
+   ],
+   "b3lyp_cm": 3175.8,
+   "scaled_b3lyp_cm": 3048.8,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 3220.1,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3221.7,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    3221.6,
+    3221.7
+   ],
+   "b3lyp_cm": 3178.4,
+   "scaled_b3lyp_cm": 3051.3,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 3221.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3221.7,
+   "intensity_km_mol": 0.25,
+   "seed_range_cm": [
+    3221.7,
+    3221.8
+   ],
+   "b3lyp_cm": 3179.0,
+   "scaled_b3lyp_cm": 3051.9,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 3221.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3229.7,
+   "intensity_km_mol": 32.4,
+   "seed_range_cm": [
+    3229.4,
+    3230.0
+   ],
+   "b3lyp_cm": 3185.6,
+   "scaled_b3lyp_cm": 3058.2,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 3229.7,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3229.9,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    3229.6,
+    3230.2
+   ],
+   "b3lyp_cm": 3186.4,
+   "scaled_b3lyp_cm": 3058.9,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 4",
+   "position_cm": 3229.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3238.6,
+   "intensity_km_mol": 70.69,
+   "seed_range_cm": [
+    3238.3,
+    3238.9
+   ],
+   "b3lyp_cm": 3194.9,
+   "scaled_b3lyp_cm": 3067.1,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 3238.6,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3239.0,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    3238.7,
+    3239.4
+   ],
+   "b3lyp_cm": 3195.0,
+   "scaled_b3lyp_cm": 3067.2,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 1",
+   "position_cm": 3239.0,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3246.5,
+   "intensity_km_mol": 80.09,
+   "seed_range_cm": [
+    3246.3,
+    3246.8
+   ],
+   "b3lyp_cm": 3203.9,
+   "scaled_b3lyp_cm": 3075.7,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 3246.5,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  },
+  {
+   "wavenumber_cm": 3246.9,
+   "intensity_km_mol": 0.0,
+   "seed_range_cm": [
+    3246.8,
+    3247.2
+   ],
+   "b3lyp_cm": 3204.4,
+   "scaled_b3lyp_cm": 3076.2,
+   "family": "CH-stretch",
+   "licensed": true,
+   "licence_note": "",
+   "measured_error_cm": {
+    "a": 0.85,
+    "b": 1.66
+   },
+   "own_spread_cm": 0.0,
+   "own_spread_change": "rotation 2",
+   "position_cm": 3246.9,
+   "anharmonic_shift_cm": null,
+   "anharmonic_bar_cm": null,
+   "anharmonic_note": ""
+  }
+ ],
+ "not_in_the_error": [
+  "a rigid rotation of the molecule moved a position by up to 0.00 cm⁻¹, the largest seen on 4 molecule(s) without a linear group",
+  "the molecule's mirror image moved a position by up to 0.00 cm⁻¹, the largest seen on 4 molecule(s) without a linear group",
+  "another listing of the same atoms in an xyz file moved a position by up to 0.04 cm⁻¹, the largest seen on 4 molecule(s) without a linear group",
+  "the spread between arbitrary atom orders (the evaluation's atom-order spread) was not measured for this release; the spread between xyz listings put into aromir's canonical order is the one above",
+  "the heights are computed on the corrected modes with B3LYP's dipole derivatives, which are not corrected: a height carries no error bar",
+  "one conformer was computed, the one the optimisation reached from aromir's start geometry; another conformer has another spectrum"
+ ],
+ "accuracy": {
+  "record_version": 3,
+  "network_version": "1.8",
+  "higher_level": "ωB97X/6-31G* (the DFT proxy: the network's ΔH is trained on ωB97X − B3LYP Hessians)",
+  "licence_line_cm": 3.0,
+  "licence_basis": "the band error of the measurement networks' seed mean, the error bar of what the release networks deliver, as recorded to two decimals; chosen on 16 November 2026, after it and the first-order error per seed had both been measured on both hold-outs",
+  "holdouts": {
+   "a": {
+    "description": "eight of the ten molecules set aside on 19 September 2026, before any network was trained; the licence and the promotion are decided on these eight, the set of 30 October on which every version is clean. For v1.8 the other two, benzonitrile and 2-naphthoic acid, are clean as well: on all ten its measurement networks read ring-ip 0.72 [0.51–0.95], CH-stretch 0.78 [0.32–1.27], CH-oop 1.11 [0.76–1.48], other 2.19 [1.15–3.21] cm⁻¹, which decides nothing",
+    "n_molecules": 8
+   },
+   "b": {
+    "description": "the 40 substituted molecules of two ring scaffolds, fluorene (21) and fluoranthene (19), set aside on 8 October 2026, that have analytic Hessians at both levels and a minimum at the low level: of the 41 on that list, 9-nitrofluorene has an imaginary low-level mode, and 30 more fluoranthene children (set b+) have semi-numerical Hessians only and are not read here. No measurement network trained on a molecule containing fluorene's ring system; five that contain fluoranthene's, benzo[k]fluoranthene and four of its derivatives, were trained on",
+    "n_molecules": 40
+   }
+  },
+  "band_error_seed_mean_cm": {
+   "ring-ip": {
+    "a": {
+     "rms_cm": 0.76,
+     "n_modes": 199,
+     "n_molecules": 8,
+     "interval_cm": [
+      0.54,
+      1.0
+     ],
+     "share_of_resamples_within_line": 1.0
+    },
+    "b": {
+     "rms_cm": 0.91,
+     "n_modes": 1194,
+     "n_molecules": 40,
+     "interval_cm": [
+      0.8,
+      1.01
+     ],
+     "share_of_resamples_within_line": 1.0
+    }
+   },
+   "CH-stretch": {
+    "a": {
+     "rms_cm": 0.85,
+     "n_modes": 73,
+     "n_molecules": 8,
+     "interval_cm": [
+      0.35,
+      1.36
+     ],
+     "share_of_resamples_within_line": 1.0
+    },
+    "b": {
+     "rms_cm": 1.66,
+     "n_modes": 410,
+     "n_molecules": 40,
+     "interval_cm": [
+      1.37,
+      1.94
+     ],
+     "share_of_resamples_within_line": 1.0
+    }
+   },
+   "CH-oop": {
+    "a": {
+     "rms_cm": 1.21,
+     "n_modes": 46,
+     "n_molecules": 5,
+     "interval_cm": [
+      0.79,
+      1.66
+     ],
+     "share_of_resamples_within_line": 1.0
+    },
+    "b": {
+     "rms_cm": 0.85,
+     "n_modes": 84,
+     "n_molecules": 8,
+     "interval_cm": [
+      0.7,
+      1.02
+     ],
+     "share_of_resamples_within_line": 1.0
+    }
+   },
+   "other": {
+    "a": {
+     "rms_cm": 2.36,
+     "n_modes": 156,
+     "n_molecules": 8,
+     "interval_cm": [
+      1.21,
+      3.46
+     ],
+     "share_of_resamples_within_line": 0.87
+    },
+    "b": {
+     "rms_cm": 1.85,
+     "n_modes": 1258,
+     "n_molecules": 40,
+     "interval_cm": [
+      1.61,
+      2.09
+     ],
+     "share_of_resamples_within_line": 1.0
+    }
+   }
+  },
+  "first_order_error_per_seed_cm": {
+   "ring-ip": {
+    "a": [
+     0.89,
+     1.17,
+     1.17
+    ],
+    "b": [
+     1.11,
+     1.36,
+     1.42
+    ]
+   },
+   "CH-stretch": {
+    "a": [
+     1.43,
+     1.0,
+     0.54
+    ],
+    "b": [
+     2.52,
+     1.94,
+     1.55
+    ]
+   },
+   "CH-oop": {
+    "a": [
+     1.21,
+     1.71,
+     1.53
+    ],
+    "b": [
+     1.11,
+     1.07,
+     1.01
+    ]
+   },
+   "other": {
+    "a": [
+     4.07,
+     2.45,
+     4.61
+    ],
+    "b": [
+     2.8,
+     2.51,
+     3.27
+    ]
+   }
+  },
+  "first_order_error_per_seed_mean_cm": {
+   "ring-ip": {
+    "a": 1.08,
+    "b": 1.3
+   },
+   "CH-stretch": {
+    "a": 0.99,
+    "b": 2.01
+   },
+   "CH-oop": {
+    "a": 1.48,
+    "b": 1.06
+   },
+   "other": {
+    "a": 3.71,
+    "b": 2.86
+   }
+  },
+  "coupled_cluster": "not measured for this network version",
+  "sources": [
+   "every error in this record: `aromir evaluate` with the measurement networks (E7_rungC_v18_c07_model_n1196_seed0.pt, E7_rungC_v18_c07_model_n1196_seed1.pt, E7_rungC_v18_c07_model_n1196_seed2.pt) on the two hold-outs as probes/results_m1/aromir_audit_fixes_2026-11-16/holdouts_for_aromir.py of thebreadishard/udacity-capstone-plan (plan 05) writes them; counterpart, within 0.01 cm⁻¹ in every cell: probes/results_m1/aromir_v18_release_2026-12-17/product_error.json (aromir's code on the stored Hessians, in aromir's atom order); the capstone's read in the corpus's atom order is modules/05_support_predictor/out/v18/E7_rungC_v18_c07_product_error.json",
+   "the molecules with a band of each family: the same `aromir evaluate` (format 3); the hold-outs are v1.4's, and every count equals v1.4's record, whose counterpart is probes/results_m1/aromir_266_counts_2026-11-18/count_bands.py of thebreadishard/udacity-capstone-plan (plan 05) (the molecules with a low-level mode of the family, which no network changes)",
+   "hold-out (b)'s description: modules/05_support_predictor/corpus/holdout_b_frozen_2026-10-08.txt (41 molecules) and probes/results_m1/aromir_audit_answers_2026-11-18/scaffolds.log of thebreadishard/udacity-capstone-plan (plan 05); for v1.8's measurement networks probes/results_m1/aromir_v18_release_2026-12-17/holdout_facts.log; 9-nitrofluorene's imaginary mode and set b+: probes/results_m1/aromir_audit_v14_2026-11-18/AUDIT.md, K2",
+   "hold-out (a) on ten, which decides nothing: probes/results_m1/aromir_v18_release_2026-12-17/a10_measured.json (`aromir evaluate` with the measurement networks on set 'a' of modules/05_support_predictor/out/v18/E7_rungC_v18_c07_a8read_seed0.json) of thebreadishard/udacity-capstone-plan (plan 05); that none of the ten was trained on: holdout_facts.log beside it"
+  ],
+  "atom_order_spread": null,
+  "licensed_families": [
+   "ring-ip",
+   "CH-stretch",
+   "CH-oop",
+   "other"
+  ],
+  "on_thin_ground": [
+   "other"
+  ],
+  "caveats": [
+   "'other' is within the licence line on test set (a) at 2.36 cm⁻¹, on 8 molecules: resampling the test set's molecules puts the error between 1.21 and 3.46 cm⁻¹, and 13% of the resamples lie above the line"
+  ]
+ },
+ "computation": {
+  "level": {
+   "functional": "b3lyp",
+   "basis": "6-31g*",
+   "grid": [
+    99,
+    590
+   ]
+  },
+  "optimisation": {
+   "energy_hartree": -615.7731130534137,
+   "max_force_hartree_per_bohr": 5.455249269203932e-06,
+   "n_steps": 9,
+   "converged_on": "energy, forces and displacement",
+   "last_step": null,
+   "gradients_without_displacement": 0,
+   "left_saddle_point_at_cm": null
+  },
+  "checks": {
+   "response_residual_before": 2.9630030234928384e-08,
+   "response_residual_after": 2.9630030234928384e-08,
+   "response_batched_rounds": 0,
+   "response_single_columns": 0,
+   "sum_rule_violation_e": 0.00027205368117111384
+  },
+  "soft_mode_repair": null,
+  "seconds_low_level": 7098.1,
+  "steps": {
+   "optimisation 1": {
+    "timestamp_utc": "2026-12-17T17:36:01+00:00",
+    "command": "/home/thebreadishard/aromir_dev/bin/aromir spectrum c1cc2ccc3cccc4ccc(c1)c2c34 --out /mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/aromir_pyrene_2026-12-17/pyrene --threads 8 --max-memory-mb 2048 --no-anharmonic",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "packages": {
+     "aromir": "0.1.0.dev0",
+     "pyscf": "2.15.0",
+     "geometric": "1.1.1",
+     "rdkit": "2026.9.2",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "torch": "2.14.0+cpu",
+     "safetensors": "0.8.0"
+    }
+   },
+   "low level 1": {
+    "timestamp_utc": "2026-12-17T19:34:19+00:00",
+    "command": "/home/thebreadishard/aromir_dev/bin/aromir spectrum c1cc2ccc3cccc4ccc(c1)c2c34 --out /mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/aromir_pyrene_2026-12-17/pyrene --threads 8 --max-memory-mb 2048 --no-anharmonic",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "packages": {
+     "aromir": "0.1.0.dev0",
+     "pyscf": "2.15.0",
+     "geometric": "1.1.1",
+     "rdkit": "2026.9.2",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "torch": "2.14.0+cpu",
+     "safetensors": "0.8.0"
+    }
+   },
+   "soft modes 1": {
+    "timestamp_utc": "2026-12-17T19:34:19+00:00",
+    "command": "/home/thebreadishard/aromir_dev/bin/aromir spectrum c1cc2ccc3cccc4ccc(c1)c2c34 --out /mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/aromir_pyrene_2026-12-17/pyrene --threads 8 --max-memory-mb 2048 --no-anharmonic",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "packages": {
+     "aromir": "0.1.0.dev0",
+     "pyscf": "2.15.0",
+     "geometric": "1.1.1",
+     "rdkit": "2026.9.2",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "torch": "2.14.0+cpu",
+     "safetensors": "0.8.0"
+    }
+   }
+  },
+  "symmetrized": {
+   "n_maps": 8,
+   "planar": true,
+   "tol_bohr": 0.003,
+   "moved_bohr": 1.5481059615352066e-05
+  }
+ },
+ "provenance": {
+  "timestamp_utc": "2026-12-17T17:11:01+00:00",
+  "command": "/home/thebreadishard/aromir_dev/bin/aromir spectrum c1cc2ccc3cccc4ccc(c1)c2c34 --out /mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/aromir_pyrene_2026-12-17/pyrene --threads 8 --max-memory-mb 2048 --no-anharmonic",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "packages": {
+   "aromir": "0.1.0.dev0",
+   "pyscf": "2.15.0",
+   "geometric": "1.1.1",
+   "rdkit": "2026.9.2",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "torch": "2.14.0+cpu",
+   "safetensors": "0.8.0"
+  }
+ }
+}

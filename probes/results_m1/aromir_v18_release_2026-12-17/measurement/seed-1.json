@@ -1,0 +1,28 @@
+{
+ "recipe": {
+  "network_version": "1.8",
+  "seed": 1,
+  "architecture": {
+   "aggregation": "sum",
+   "n_features": 64,
+   "n_blocks": 4,
+   "hidden": 512,
+   "n_pair_features": 66,
+   "sqm_scale": true,
+   "parity_odd": false,
+   "sign_carrier": true
+  },
+  "inputs": {
+   "pattern": "f",
+   "primitives": {
+    "angle_choice": "canonical_spatial",
+    "dihedral_encoding": "cos",
+    "linear_reference": "molecule",
+    "sign_free": true
+   },
+   "parity": false,
+   "symmetrized_at_bohr": 0.003
+  }
+ },
+ "sha256": "e4cce2cfd97a44b221d12e78cfaef04c01fe13a9b64ff7e839108ab8418ae8e3"
+}
