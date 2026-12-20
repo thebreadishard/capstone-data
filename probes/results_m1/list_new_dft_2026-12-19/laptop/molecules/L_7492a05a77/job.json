@@ -1,0 +1,101 @@
+{
+ "id": "L_7492a05a77",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "C",
+   -1.22736989578638,
+   -0.9956451138934918,
+   -0.23543410445944
+  ],
+  [
+   "P",
+   -1.6342433430998942,
+   0.5965803692904399,
+   -1.0533156735911937
+  ],
+  [
+   "C",
+   -0.3011215709000256,
+   1.552068009297672,
+   -0.22900687792744334
+  ],
+  [
+   "P",
+   1.4548083000417444,
+   1.176536788865552,
+   -0.6064160893699854
+  ],
+  [
+   "C",
+   1.4660344400702194,
+   -0.5333850579647408,
+   0.06610403060376746
+  ],
+  [
+   "P",
+   0.3603566461662338,
+   -1.833829467598061,
+   -0.6140161152049505
+  ],
+  [
+   "H",
+   -1.8509803764981096,
+   -1.3618406088465227,
+   0.5726623786120891
+  ],
+  [
+   "H",
+   -0.5452547776934884,
+   2.2296698996325186,
+   0.5817110134025057
+  ],
+  [
+   "H",
+   2.2777705776995734,
+   -0.8301548187831709,
+   0.7216027322013405
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/list_new_dft_2026-12-19/laptop/molecules/L_7492a05a77",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "1,3,5-triphosphinine",
+  "smiles": "c1pcpcp1"
+ }
+}

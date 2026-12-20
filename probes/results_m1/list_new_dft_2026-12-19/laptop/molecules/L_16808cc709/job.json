@@ -1,0 +1,107 @@
+{
+ "id": "L_16808cc709",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "C",
+   0.42404746237110286,
+   -1.0563411877366362,
+   0.02416821606308413
+  ],
+  [
+   "C",
+   -0.9479861800344019,
+   -0.6237996541304136,
+   -0.0919424399634147
+  ],
+  [
+   "C",
+   -1.1310930705174185,
+   0.6909268829612543,
+   -0.28087119508577435
+  ],
+  [
+   "P",
+   0.5233998729277419,
+   1.5651590172933822,
+   -0.35419304363395177
+  ],
+  [
+   "C",
+   1.349921986982594,
+   -0.09122767599832615,
+   -0.07091120662040318
+  ],
+  [
+   "H",
+   0.6666511263893085,
+   -2.0987183119687556,
+   0.1862135768998517
+  ],
+  [
+   "H",
+   -1.7626030433740134,
+   -1.3328817576163845,
+   -0.01936631877740247
+  ],
+  [
+   "H",
+   -2.0993934196256383,
+   1.1645246593592753,
+   -0.3768332212893158
+  ],
+  [
+   "H",
+   0.5607712403807299,
+   2.0414270966285573,
+   0.978422275344704
+  ],
+  [
+   "H",
+   2.4162840245000856,
+   -0.25906906879185854,
+   0.005313357062714953
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/list_new_dft_2026-12-19/laptop/molecules/L_16808cc709",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "1H-phosphole",
+  "smiles": "c1cc[pH]c1"
+ }
+}
