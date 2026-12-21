@@ -1,0 +1,191 @@
+{
+ "id": "G_6b3a46d1e3",
+ "layer": "G",
+ "xyz_angstrom": [
+  [
+   "C",
+   4.2188179262706615,
+   -0.5666404260694197,
+   0.35629018145584895
+  ],
+  [
+   "C",
+   4.07688812494714,
+   0.64284024639219,
+   -0.33168692618152434
+  ],
+  [
+   "C",
+   2.8098247314921427,
+   1.1591225840565262,
+   -0.6352276073618852
+  ],
+  [
+   "C",
+   1.687136928752069,
+   0.42695566640872373,
+   -0.2286551377457319
+  ],
+  [
+   "C",
+   1.848713871962059,
+   -0.7777070127196559,
+   0.4567536753211848
+  ],
+  [
+   "C",
+   3.102346135190405,
+   -1.3053940174873278,
+   0.7666693591610632
+  ],
+  [
+   "O",
+   0.6539711022939658,
+   -1.372523544675302,
+   0.7847505327358879
+  ],
+  [
+   "C",
+   -0.2928658961926181,
+   -0.5256949192281547,
+   0.29611568022016926
+  ],
+  [
+   "C",
+   -1.6871361886808802,
+   -0.4269636341652103,
+   0.2286441100832788
+  ],
+  [
+   "C",
+   -2.809825284341284,
+   -1.1591262820013346,
+   0.635222723270008
+  ],
+  [
+   "C",
+   -4.076889242222034,
+   -0.6428468495725711,
+   0.33167459744021605
+  ],
+  [
+   "C",
+   -4.218816929236616,
+   0.5666309855205153,
+   -0.35630698142245454
+  ],
+  [
+   "C",
+   -3.1023451206773407,
+   1.3053912592509016,
+   -0.7666700165840004
+  ],
+  [
+   "C",
+   -1.8487127494951163,
+   0.7777041524178118,
+   -0.45675601023254775
+  ],
+  [
+   "O",
+   -0.6539698922565621,
+   1.3725233979148623,
+   -0.7847470951923033
+  ],
+  [
+   "C",
+   0.29286687286061724,
+   0.5256837786127025,
+   -0.29613105381532195
+  ],
+  [
+   "H",
+   5.215947425978826,
+   -0.9423825242705204,
+   0.5778236782992096
+  ],
+  [
+   "H",
+   4.964603508534169,
+   1.1934948477830407,
+   -0.6370874825028473
+  ],
+  [
+   "H",
+   2.7032975809320017,
+   2.098292951201586,
+   -1.1693847559133792
+  ],
+  [
+   "H",
+   3.2006845195590676,
+   -2.243382543426493,
+   1.3001667396449519
+  ],
+  [
+   "H",
+   -2.7032945140964815,
+   -2.098282237943174,
+   1.169404641010992
+  ],
+  [
+   "H",
+   -4.964608874521258,
+   -1.1934759962212798,
+   0.6371091794778225
+  ],
+  [
+   "H",
+   -5.215943176583805,
+   0.9423743932445126,
+   -0.5778522005748743
+  ],
+  [
+   "H",
+   -3.2006908604697184,
+   2.2434057249771064,
+   -1.3001198305937913
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/split/molecules/G_6b3a46d1e3",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "split1_pending_ids.txt",
+  "name": "generator r4+ O #1004",
+  "smiles": "c1ccc2c(c1)oc1c3ccccc3oc21"
+ }
+}

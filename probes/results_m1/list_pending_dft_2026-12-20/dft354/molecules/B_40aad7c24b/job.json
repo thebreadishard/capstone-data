@@ -1,0 +1,107 @@
+{
+ "id": "B_40aad7c24b",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "O",
+   2.6082001109810076,
+   0.5586652434396671,
+   0.38960614230695323
+  ],
+  [
+   "C",
+   1.761200210202559,
+   -0.32675925198883743,
+   0.30997900033779396
+  ],
+  [
+   "C",
+   0.3496622005935019,
+   -0.08220374905474777,
+   0.06272114443057307
+  ],
+  [
+   "C",
+   -0.20610773889377826,
+   1.172508680913669,
+   -0.11180007282857833
+  ],
+  [
+   "S",
+   -1.8938896976593094,
+   1.0408563527997707,
+   -0.37932817615388664
+  ],
+  [
+   "C",
+   -1.761796115063014,
+   -0.6631055745982941,
+   -0.2441540465634091
+  ],
+  [
+   "N",
+   -0.5560691730476548,
+   -1.1362968622623821,
+   -0.01527827768942834
+  ],
+  [
+   "H",
+   2.0325336514540644,
+   -1.389368273815418,
+   0.4251279061243477
+  ],
+  [
+   "H",
+   0.29334605408474684,
+   2.131821931662448,
+   -0.09394289796019706
+  ],
+  [
+   "H",
+   -2.627079502652111,
+   -1.3061184970958457,
+   -0.3429307220041748
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_40aad7c24b",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "thiazole+CHO",
+  "smiles": "O=Cc1cscn1"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "id": "B_304b1f0a7d",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "O",
+   2.9986659210581044,
+   0.36759116271874437,
+   -0.38853056155387994
+  ],
+  [
+   "C",
+   2.1657294374576646,
+   -0.4466701246864214,
+   -0.007795637786165243
+  ],
+  [
+   "C",
+   0.7245668244147179,
+   -0.15475681953970907,
+   -0.0005740398283937381
+  ],
+  [
+   "C",
+   0.2475857301538146,
+   1.0732869533084188,
+   -0.4316110541251532
+  ],
+  [
+   "N",
+   -1.0772786812038568,
+   1.369301309009193,
+   -0.4355665494605443
+  ],
+  [
+   "C",
+   -1.8921800487914648,
+   0.3842987268156381,
+   0.00908971574592468
+  ],
+  [
+   "C",
+   -1.4092853564775356,
+   -0.8427918422327826,
+   0.43927802560502005
+  ],
+  [
+   "N",
+   -0.08968204869432266,
+   -1.1461906179096006,
+   0.4464908606161323
+  ],
+  [
+   "H",
+   2.4525006054031517,
+   -1.448523217522837,
+   0.35231088735006766
+  ],
+  [
+   "H",
+   0.9114761717810153,
+   1.8549163845546457,
+   -0.7858770605362564
+  ],
+  [
+   "H",
+   -2.9531581182005144,
+   0.6092382951088744,
+   0.010562372906510867
+  ],
+  [
+   "H",
+   -2.078940436900818,
+   -1.6197002096241708,
+   0.7922230410667219
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_304b1f0a7d",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "pyrazine+CHO",
+  "smiles": "O=Cc1cnccn1"
+ }
+}

@@ -1,0 +1,166 @@
+prefix != result.json layer: []
+imaginary (dropped by the loader): 69 ['A2_0420908ebe', 'A2_13eea56ee5', 'A2_197913eb9c', 'A2_1c29b66c9d', 'A2_20747fd501', 'A2_20e59f3897', 'A2_220d2c107b', 'A2_28eed45ad3', 'A2_2a0b78bd2b', 'A2_2b693cf6e7'] | with analytic pair: 1276
+hold-out (b) as the code holds it (A2, core fluorene/fluoranthene): 69 | with analytic labels: 39
+folders per layer: {'A2': 336, 'A': 46, 'B': 849, 'D': 6, 'G': 1, 'P3': 60, 'P3c': 60, 'T': 4}
+folders without manifest row: 0 []
+layer A folders 43; splits() would hold out 11: ['A_fdc27f1bd1', 'A_8448043181', 'A_e72997e726', 'A_541c53d1a5', 'A_428228e5a5', 'A_07cadc7923', 'A_08dde334d8', 'A_3100da3761', 'A_bce5bae234', 'A_72b86c2331', 'A_20db5837c9']
+a8 subset of that: True | extra held by code: ['A_07cadc7923', 'A_20db5837c9', 'A_3100da3761']
+b30 subset of frozen b: True 41 | frozen b with folder: 41
+holdout_c ids 9 with folder in pool layers 6 | rung4 ids 30 with folder in pool layers 0
+held (b) molecules without F/Cl that the registered read does not use: 26 | of them with analytic labels: 0 Counter({'fluoranthene': 26})
+    [('A2_515a84b67a', 'fluoranthene+ethynyl', False), ('A2_53601ae85b', 'fluoranthene+OH', False), ('A2_54129467f7', 'fluoranthene+CHO', False), ('A2_5a264a248c', 'fluoranthene+OCH3', False), ('A2_5a9365499b', 'fluoranthene+CHO', False), ('A2_60bf45f8a6', 'fluoranthene+ethynyl', False), ('A2_6270dd2fca', 'fluoranthene+OH', False), ('A2_7712baf378', 'fluoranthene+SH', False), ('A2_7c950f1732', 'fluoranthene+NH2', False), ('A2_7f8e85ab0f', 'fluoranthene+OCH3', False), ('A2_7fbfba93fa', 'fluoranthene+CN', False), ('A2_8b444cb44d', 'fluoranthene+SH', False), ('A2_8c1f3bb424', 'fluoranthene+CONH2', False), ('A2_8fbcbe2d29', 'fluoranthene+CN', False), ('A2_9af1313ca9', 'fluoranthene+CONH2', False), ('A2_9d46ea3cb6', 'fluoranthene+CHO', False), ('A2_a44dc7e358', 'fluoranthene+NH2', False), ('A2_a7660342b4', 'fluoranthene+CONH2', False), ('A2_a93989fbcf', 'fluoranthene+OCH3', False), ('A2_abcb2cfa5c', 'fluoranthene+OH', False), ('A2_bd2f772579', 'fluoranthene+SH', False), ('A2_c57ef05eac', 'fluoranthene+NH2', False), ('A2_c587225988', 'fluoranthene+CH3', False), ('A2_d651801d25', 'fluoranthene+SH', False), ('A2_eef0ebf680', 'fluoranthene+OH', False), ('A2_ff6da56848', 'fluoranthene+CONH2', False)]
+frozen b ids not in b30: [('A2_066237c4f5', 'fluorene+Cl', True, False), ('A2_11c681aefb', 'fluorene+CF3', True, False), ('A2_1b389dc1d8', 'fluorene+Cl', True, False), ('A2_1bb2e3fbf1', 'fluorene+F', True, False), ('A2_210c322595', 'fluorene+F', True, False), ('A2_27370742a0', 'fluoranthene+CF3', True, False), ('A2_28eed45ad3', 'fluorene+CF3', True, True), ('A2_2c22216564', 'fluorene+NO2', False, True), ('A2_3058513f57', 'fluorene+Cl', True, False), ('A2_311e979a14', 'fluoranthene+Cl', True, False), ('A2_42ab9eb0a0', 'fluoranthene+CF3', True, False)]
+pool layers minus held: 1143
+minus F/Cl exclude: 828 (excluded here: 315 )
+twins (same canonical SMILES as a held a/b molecule): 2 [('B_07cadc7923', 'naphthalene+COOH'), ('B_3100da3761', 'benzene+CN')]
+POOL: 826 {'A2': 180, 'A': 32, 'B': 565, 'P3': 49}
+pool molecules that still hold F/Cl: 0
+pool elements: {'O': 505, 'N': 560, 'C': 826, 'S': 135}
+duplicate check done
+
+== fluorene: pool molecules with the identical all-carbon ring system: 0
+   hetero-analogue ring system (same graph, other elements): 63 by layer {'A2': 61, 'A': 2}
+    skeletons: [('C1CCC2C(C1)SC1CCCCC12', 23), ('C1CCC2C(C1)OC1CCCCC12', 21), ('C1CCC2C(C1)NC1CCCCC12', 19)]
+    examples: [('A2_0805297aa2', 'dibenzothiophene+CHO'), ('A2_099cb8d5d4', 'dibenzothiophene+CH3'), ('A2_09c1f9ee8a', 'dibenzofuran+CHO'), ('A2_0a89c174d8', 'dibenzofuran+NO2'), ('A2_0e7288334d', 'dibenzothiophene+NH2'), ('A2_0ed4bfb28a', 'carbazole+CONH2'), ('A2_1279063d3c', 'carbazole+CN'), ('A2_13327d8d52', 'carbazole+SH'), ('A2_13bafae8e0', 'carbazole+SH'), ('A2_156fe03a44', 'dibenzothiophene+NH2'), ('A2_18b62c6a42', 'dibenzothiophene+COOH'), ('A2_1aa4c0cfbc', 'dibenzofuran+vinyl')]
+   larger fused system containing the graph: 19 by layer {'P3': 19}
+    examples: [('P3_03110e06c6', 'aza-fluoranthene-5+NO2'), ('P3_0d234813c3', 'aza-fluoranthene-3+NO2'), ('P3_0e18b0e4b1', 'aza-fluoranthene-5+CN'), ('P3_0f946732f8', 'aza-fluoranthene-1+CN'), ('P3_12f8e0f146', 'aza-fluoranthene-3+ethynyl'), ('P3_17a0b38ffb', 'aza-fluoranthene-3+CN'), ('P3_1ba8fe779a', 'aza-fluoranthene-3'), ('P3_1e34c6eeef', 'aza-fluoranthene-5'), ('P3_1f9c62c3b1', 'aza-fluoranthene-4+SH'), ('P3_2359a3366c', 'aza-fluoranthene-5+CH3'), ('P3_2377eabf5d', 'benzo[k]fluoranthene+CHO'), ('P3_2500d7179b', 'benzo[k]fluoranthene+OCH3'), ('P3_25794fedc5', 'aza-fluoranthene-1+CH3'), ('P3_34d837d676', 'benzo[k]fluoranthene+SH'), ('P3_3f66942313', 'aza-fluoranthene-2+SH'), ('P3_4063c67d28', 'aza-fluoranthene-1+OCH3'), ('P3_4319d1234e', 'aza-fluoranthene-2+CHO'), ('P3_cb85f79bc2', 'benzo[k]fluoranthene'), ('P3_ff62f88395', 'aza-fluoranthene-4')]
+   pool molecules with 'fluorene' in the manifest name: 0: []
+
+== fluoranthene: pool molecules with the identical all-carbon ring system: 0
+   hetero-analogue ring system (same graph, other elements): 15 by layer {'P3': 15}
+    skeletons: [('C1CCC2C(C1)C1CCCC3NCCC2C31', 4), ('C1CCC2C(C1)C1CCCC3CCNC2C31', 4), ('C1CC2CCCC3C4CNCCC4C(C1)C23', 3), ('C1CCC2C(C1)C1CCCC3CNCC2C31', 2), ('C1CNC2C(C1)C1CCCC3CCCC2C31', 2)]
+    examples: [('P3_03110e06c6', 'aza-fluoranthene-5+NO2'), ('P3_0d234813c3', 'aza-fluoranthene-3+NO2'), ('P3_0e18b0e4b1', 'aza-fluoranthene-5+CN'), ('P3_0f946732f8', 'aza-fluoranthene-1+CN'), ('P3_12f8e0f146', 'aza-fluoranthene-3+ethynyl'), ('P3_17a0b38ffb', 'aza-fluoranthene-3+CN'), ('P3_1ba8fe779a', 'aza-fluoranthene-3'), ('P3_1e34c6eeef', 'aza-fluoranthene-5'), ('P3_1f9c62c3b1', 'aza-fluoranthene-4+SH'), ('P3_2359a3366c', 'aza-fluoranthene-5+CH3'), ('P3_25794fedc5', 'aza-fluoranthene-1+CH3'), ('P3_3f66942313', 'aza-fluoranthene-2+SH')]
+   larger fused system containing the graph: 0 by layer {}
+    examples: []
+   pool molecules with 'fluoranthene' in the manifest name: 19: [('P3_03110e06c6', 'aza-fluoranthene-5+NO2'), ('P3_0d234813c3', 'aza-fluoranthene-3+NO2'), ('P3_0e18b0e4b1', 'aza-fluoranthene-5+CN'), ('P3_0f946732f8', 'aza-fluoranthene-1+CN'), ('P3_12f8e0f146', 'aza-fluoranthene-3+ethynyl'), ('P3_17a0b38ffb', 'aza-fluoranthene-3+CN'), ('P3_1ba8fe779a', 'aza-fluoranthene-3'), ('P3_1e34c6eeef', 'aza-fluoranthene-5'), ('P3_1f9c62c3b1', 'aza-fluoranthene-4+SH'), ('P3_2359a3366c', 'aza-fluoranthene-5+CH3'), ('P3_2377eabf5d', 'benzo[k]fluoranthene+CHO'), ('P3_2500d7179b', 'benzo[k]fluoranthene+OCH3'), ('P3_25794fedc5', 'aza-fluoranthene-1+CH3'), ('P3_34d837d676', 'benzo[k]fluoranthene+SH'), ('P3_3f66942313', 'aza-fluoranthene-2+SH'), ('P3_4063c67d28', 'aza-fluoranthene-1+OCH3'), ('P3_4319d1234e', 'aza-fluoranthene-2+CHO'), ('P3_cb85f79bc2', 'benzo[k]fluoranthene'), ('P3_ff62f88395', 'aza-fluoranthene-4')]
+
+== nearest neighbour table (Morgan r=2, 2048 bits, Tanimoto)
+set | id | name | heavy | NN sim | NN name (id) | n pool >=0.7 | pool same typed ring system | pool same carbon-graph ring system
+a | A_08dde334d8 | benzophenone | 14 | 0.50 | benzene+COOH+COOH (B_0ef4494cfc) | 0 | 54 | 148
+a | A_428228e5a5 | fluoranthene | 16 | 0.74 | benzo[k]fluoranthene (P3_cb85f79bc2) | 1 | 0 | 15
+a | A_541c53d1a5 | phenanthrene | 14 | 0.86 | picene (P3_71cd75ce8c) | 1 | 8 | 36
+a | A_72b86c2331 | biphenylene | 12 | 0.47 | biphenylene+OH (A2_2ade2a9b93) | 0 | 6 | 6
+a | A_8448043181 | benzene | 6 | 0.33 | pyridine (A_6e858b26e5) | 0 | 54 | 148
+a | A_bce5bae234 | phenanthridine | 14 | 0.64 | phenanthridine+NH2 (A2_34db2b4f50) | 0 | 28 | 36
+a | A_e72997e726 | fluorene | 13 | 0.33 | indene (A_90df3e4aa9) | 0 | 0 | 63
+a | A_fdc27f1bd1 | biphenyl | 12 | 0.90 | azulene (A_d9139359ab) | 1 | 54 | 148
+b | A2_00b0ff5a24 | fluoranthene+COOH | 19 | 0.53 | pyrene+COOH (A2_224abc958a) | 0 | 0 | 15
+b | A2_0101e57296 | fluoranthene+NH2 | 17 | 0.58 | benzo[k]fluoranthene (P3_cb85f79bc2) | 0 | 0 | 15
+b | A2_02c8833bd5 | fluoranthene+vinyl | 18 | 0.54 | naphthalene+vinyl+vinyl (B_25d37efcaa) | 0 | 0 | 15
+b | A2_041da590e8 | fluoranthene+CH3 | 17 | 0.47 | benzo[e]pyrene+CH3 (P3_0734c205ad) | 0 | 0 | 15
+b | A2_043da5bed2 | fluoranthene+SH | 17 | 0.53 | benzo[k]fluoranthene+SH (P3_34d837d676) | 0 | 0 | 15
+b | A2_048ea73dab | fluoranthene+CH3 | 17 | 0.48 | naphthalene+CH3+CH3 (B_0e79b7f612) | 0 | 0 | 15
+b | A2_05f5ff045c | fluorene+NH2 | 14 | 0.38 | 2-naphthylamine (A_519351d19c) | 0 | 0 | 63
+b | A2_06222c33e3 | fluoranthene+NH2 | 17 | 0.47 | pyrene+NH2 (A2_4c2fa122d4) | 0 | 0 | 15
+b | A2_06873ee7ad | fluorene+NH2 | 14 | 0.33 | naphthalene+NH2 (B_89ae0e3368) | 0 | 0 | 63
+b | A2_097651503c | fluoranthene+CONH2 | 19 | 0.55 | naphthalene+OH+CONH2 (B_019f536250) | 0 | 0 | 15
+b | A2_0dc3aa4eb9 | fluorene+CH3 | 14 | 0.36 | benzene+CH3+NH2 (B_db3788caa6) | 0 | 0 | 63
+b | A2_0e1c741b76 | fluoranthene+CN | 18 | 0.60 | biphenylene+CN (A2_0ef0a3a61c) | 0 | 0 | 15
+b | A2_10d7d03408 | fluorene+COOH | 16 | 0.38 | biphenyl+COOH (B_d351592aa1) | 0 | 0 | 63
+b | A2_1543119d9d | fluorene+OCH3 | 15 | 0.39 | biphenyl+OCH3 (B_c63c804e73) | 0 | 0 | 63
+b | A2_16521f2764 | fluorene+ethynyl | 15 | 0.33 | biphenylene+ethynyl (A2_26664f6a75) | 0 | 0 | 63
+b | A2_1c2781e93a | fluorene+NH2 | 14 | 0.38 | 2-naphthylamine (A_519351d19c) | 0 | 0 | 63
+b | A2_20d3215ce3 | fluorene+CONH2 | 16 | 0.39 | biphenyl+CONH2 (B_23a7c9c6b2) | 0 | 0 | 63
+b | A2_21b688db0c | fluorene+CH3 | 14 | 0.38 | 2-methylnaphthalene (A_69789470db) | 0 | 0 | 63
+b | A2_27130c4c79 | fluorene+vinyl | 15 | 0.39 | phenanthrene+vinyl (A2_25e55c7a83) | 0 | 0 | 63
+b | A2_27edf7297c | fluorene+CH3 | 14 | 0.38 | 2-methylnaphthalene (A_69789470db) | 0 | 0 | 63
+b | A2_2931e48c62 | fluoranthene+CN | 18 | 0.55 | acenaphthylene+CN (A2_82cfd45c7d) | 0 | 0 | 15
+b | A2_2e154f6054 | fluorene+NO2 | 16 | 0.44 | phenanthrene+NO2 (A2_19eaf39036) | 0 | 0 | 63
+b | A2_2f079d63a1 | fluoranthene+CH3 | 17 | 0.69 | aza-fluoranthene-1+CH3 (P3_25794fedc5) | 0 | 0 | 15
+b | A2_331729cd47 | fluoranthene+CN | 18 | 0.71 | aza-fluoranthene-1+CN (P3_0f946732f8) | 1 | 0 | 15
+b | A2_372920f181 | fluoranthene+OH | 17 | 0.47 | pyrene+OH (A2_b1b28842fa) | 0 | 0 | 15
+b | A2_3825e7205b | fluoranthene+ethynyl | 18 | 0.52 | benzo[k]fluoranthene (P3_cb85f79bc2) | 0 | 0 | 15
+b | A2_39baaea0dd | fluoranthene+ethynyl | 18 | 0.64 | biphenylene+ethynyl (A2_26664f6a75) | 0 | 0 | 15
+b | A2_3b6ae59b2d | fluorene+SH | 14 | 0.38 | naphthalene+SH (B_ec04732406) | 0 | 0 | 63
+b | A2_3cf20db4ac | fluorene+CN | 15 | 0.57 | biphenylene+CN (A2_0ef0a3a61c) | 0 | 0 | 63
+b | A2_3f25a88e27 | fluoranthene+OCH3 | 18 | 0.77 | benzo[k]fluoranthene+OCH3 (P3_2500d7179b) | 1 | 0 | 15
+set a: NN similarity min 0.33 median 0.64 max 0.90
+set b: NN similarity min 0.33 median 0.47 max 0.77
+pool-internal NN similarity (what a random split would give): median 0.62, 10th pct 0.48, 90th pct 0.77
+set a: nearest neighbour inside the same test set, median 0.45
+set b: nearest neighbour inside the same test set, median 0.55
+
+-- composition of training pool (n=826)
+  kind: {'heteroatom in ring': 349, 'hydrocarbon': 53, 'carbocyclic + hetero substituent': 424}
+  elements present: {'C': 826, 'N': 560, 'O': 505, 'S': 135}
+  groups: {'carbonyl C=O': 255, 'nitro': 67, 'nitrile': 117, 'OH': 212, 'ether O (non-ring)': 103, 'amine NH/NH2 (non-ring)': 204, 'SH': 99, 'thioether (non-ring)': 0, 'alkyl CH3': 181, 'alkyne': 72, 'vinyl': 86, 'ring N aromatic': 284, 'ring O aromatic': 39, 'ring S aromatic': 39, 'sp3 ring C': 2}
+  molecules with a ring of size: {4: 6, 5: 195, 6: 773, 7: 23}
+  number of rings: {1: 156, 2: 444, 3: 151, 4: 51, 5: 24}
+  heavy atoms: min 6 median 13 max 24; bins {5: 97, 10: 471, 15: 234, 20: 24}
+  atoms with H: min 9 median 22 max 40
+  distinct typed main ring systems: 46 | distinct carbon-graph ring systems: 19
+  unsubstituted parents (no non-ring heavy atom): 28
+  layers: {'A2': 180, 'A': 32, 'B': 565, 'P3': 49}
+
+-- composition of test a (n=8)
+  kind: {'carbocyclic + hetero substituent': 1, 'hydrocarbon': 6, 'heteroatom in ring': 1}
+  elements present: {'C': 8, 'O': 1, 'N': 1}
+  groups: {'carbonyl C=O': 1, 'nitro': 0, 'nitrile': 0, 'OH': 0, 'ether O (non-ring)': 0, 'amine NH/NH2 (non-ring)': 0, 'SH': 0, 'thioether (non-ring)': 0, 'alkyl CH3': 0, 'alkyne': 0, 'vinyl': 0, 'ring N aromatic': 1, 'ring O aromatic': 0, 'ring S aromatic': 0, 'sp3 ring C': 1}
+  molecules with a ring of size: {4: 1, 5: 2, 6: 8}
+  number of rings: {1: 1, 2: 2, 3: 4, 4: 1}
+  heavy atoms: min 6 median 14 max 16; bins {5: 1, 10: 6, 15: 1}
+  atoms with H: min 12 median 23 max 26
+  distinct typed main ring systems: 6 | distinct carbon-graph ring systems: 5
+  unsubstituted parents (no non-ring heavy atom): 7
+  layers: {'A': 8}
+
+-- composition of test b (n=30)
+  kind: {'carbocyclic + hetero substituent': 19, 'hydrocarbon': 11}
+  elements present: {'C': 30, 'O': 8, 'N': 12, 'S': 2}
+  groups: {'carbonyl C=O': 4, 'nitro': 1, 'nitrile': 4, 'OH': 3, 'ether O (non-ring)': 2, 'amine NH/NH2 (non-ring)': 7, 'SH': 2, 'thioether (non-ring)': 0, 'alkyl CH3': 8, 'alkyne': 3, 'vinyl': 2, 'ring N aromatic': 0, 'ring O aromatic': 0, 'ring S aromatic': 0, 'sp3 ring C': 14}
+  molecules with a ring of size: {5: 30, 6: 30}
+  number of rings: {3: 14, 4: 16}
+  heavy atoms: min 14 median 17 max 19; bins {10: 7, 15: 23}
+  atoms with H: min 24 median 27 max 30
+  distinct typed main ring systems: 2 | distinct carbon-graph ring systems: 2
+  unsubstituted parents (no non-ring heavy atom): 0
+  layers: {'A2': 30}
+
+pool molecules whose typed main ring system occurs in a test set: 96
+pool molecules whose carbon-graph ring system occurs in a test set: 268
+top pool typed ring systems (count, in test?):
+    308      C1CCC2CCCCC2C1  e.g. naphthalene
+     79      C1CCNCC1  e.g. pyridine
+     54 TEST C1CCCCC1  e.g. 4-phenylpyridine
+     28 TEST C1CCC2C(C1)CNC1CCCCC12  e.g. phenanthridine+COOH
+     26      C1CC2CCC3CCCC4CCC(C1)C2C34  e.g. pyrene+COOH
+     23      C1CCC2C(C1)SC1CCCCC12  e.g. dibenzothiophene+CHO
+     23      C1CCC2NCCC2C1  e.g. indole
+     23      C1CCC2CCCC2CC1  e.g. azulene
+     21      C1CCC2C(C1)OC1CCCCC12  e.g. dibenzofuran+CHO
+     20      C1CC2CCCC3CCC(C1)C23  e.g. acenaphthylene+CHO
+     20      C1CCC2NCCCC2C1  e.g. quinoline-N-oxide
+     19      C1CCC2C(C1)NC1CCCCC12  e.g. carbazole+CONH2
+     16      C1CCC2CNCCC2C1  e.g. isoquinoline
+     14      C1CCC2NCCNC2C1  e.g. quinoxaline+OH
+     11      C1CCC2NC3CCCCC3CC2C1  e.g. acridine+CN
+     11      C1CNCNC1  e.g. pyrimidine+NH2
+     10      C1CCC2OCCC2C1  e.g. benzofuran
+      8      C1CCC2CC3CCCCC3CC2C1  e.g. anthracene+ethynyl
+      8 TEST C1CCC2C(C1)CCC1CCCCC12  e.g. phenanthrene+CONH2
+      8      C1CSCN1  e.g. thiazole+NO2
+      6      C1CCC2NC3CCCCC3NC2C1  e.g. phenazine+CHO
+      6 TEST C1CCC2C(C1)C1CCCCC21  e.g. biphenylene+CN
+      6      C1CCC2SCCC2C1  e.g. benzothiophene
+      6      C1CNCN1  e.g. imidazole+CHO
+      6      C1CCNC1  e.g. pyrrole+OH
+      6      C1COCN1  e.g. oxazole+CN
+      5      C1CC2CCCC3C4CCCC5CCCC(C(C1)C23)C54  e.g. perylene
+      4      C1CNCCN1  e.g. pyrazine+OH
+      4      C1CCC2C(C1)CCC1CC3C(CCC4CCCCC43)CC12  e.g. dibenz[a,h]anthracene+CHO
+      4      C1CCC2C(C1)CC1CCC3CCCC4CCC2C1C34  e.g. benzo[a]pyrene+SH
+distinct typed ring systems in pool: 46 | with >=5 molecules: 27
+
+== set a parents: pool molecules that contain the parent as a substructure (children) 
+  benzophenone: 0 pool molecules contain it; 0 of them with it as the whole main ring system; e.g. []
+  fluoranthene: 4 pool molecules contain it; 0 of them with it as the whole main ring system; e.g. []
+  phenanthrene: 58 pool molecules contain it; 8 of them with it as the whole main ring system; e.g. ['phenanthrene+CONH2', 'phenanthrene+CONH2', 'phenanthrene+CN', 'phenanthrene+CHO', 'phenanthrene+NO2']
+  biphenylene: 6 pool molecules contain it; 6 of them with it as the whole main ring system; e.g. ['biphenylene+CN', 'biphenylene+ethynyl', 'biphenylene+OCH3', 'biphenylene+OH', 'biphenylene+CHO']
+  benzene: 679 pool molecules contain it; 54 of them with it as the whole main ring system; e.g. ['4-phenylpyridine', 'diphenyl_ether', 'stilbene_E', 'styrene', 'phenylacetylene']
+  phenanthridine: 32 pool molecules contain it; 28 of them with it as the whole main ring system; e.g. ['phenanthridine+COOH', 'phenanthridine+CN', 'phenanthridine+vinyl', 'phenanthridine+CHO', 'phenanthridine+CHO']
+  fluorene: 0 pool molecules contain it; 0 of them with it as the whole main ring system; e.g. []
+  biphenyl: 39 pool molecules contain it; 19 of them with it as the whole main ring system; e.g. ['biphenyl+OH', 'biphenyl+OCH3', 'biphenyl+NO2', 'biphenyl+CONH2', 'biphenyl+vinyl']
+
+== set b names: ['fluoranthene+COOH', 'fluoranthene+NH2', 'fluoranthene+vinyl', 'fluoranthene+CH3', 'fluoranthene+SH', 'fluoranthene+CH3', 'fluorene+NH2', 'fluoranthene+NH2', 'fluorene+NH2', 'fluoranthene+CONH2', 'fluorene+CH3', 'fluoranthene+CN', 'fluorene+COOH', 'fluorene+OCH3', 'fluorene+ethynyl', 'fluorene+NH2', 'fluorene+CONH2', 'fluorene+CH3', 'fluorene+vinyl', 'fluorene+CH3', 'fluoranthene+CN', 'fluorene+NO2', 'fluoranthene+CH3', 'fluoranthene+CN', 'fluoranthene+OH', 'fluoranthene+ethynyl', 'fluoranthene+ethynyl', 'fluorene+SH', 'fluorene+CN', 'fluoranthene+OCH3']
+substituent: n in set b / n pool molecules named with it: {'COOH': (2, 24), 'NH2': (5, 29), 'vinyl': (2, 14), 'CH3': (6, 23), 'SH': (2, 50), 'CONH2': (2, 27), 'CN': (4, 63), 'OCH3': (2, 24), 'ethynyl': (3, 17), 'NO2': (1, 23), 'OH': (1, 62)}
+A2 cores in pool: [('phenanthridine', 28), ('pyrene', 25), ('dibenzothiophene', 22), ('dibenzofuran', 21), ('acenaphthylene', 18), ('carbazole', 18), ('quinoxaline', 13), ('acridine', 10), ('phenanthrene', 8), ('anthracene', 6), ('biphenylene', 6), ('phenazine', 5)]

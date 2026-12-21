@@ -1,0 +1,125 @@
+{
+ "id": "B_3402d77059",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   2.2186909963682986,
+   -0.16208971669957753,
+   0.03656906455718937
+  ],
+  [
+   "C",
+   0.7268853907101511,
+   -0.05611731705660583,
+   -0.009459761665491095
+  ],
+  [
+   "N",
+   0.014273944268543242,
+   -1.1868217944858281,
+   0.15802243168864047
+  ],
+  [
+   "C",
+   -1.3255517857665857,
+   -1.0571121247426911,
+   0.13995058063502472
+  ],
+  [
+   "C",
+   -1.9704402876928955,
+   0.14435101321477414,
+   -0.029649450145184487
+  ],
+  [
+   "C",
+   -1.152569836407291,
+   1.2379104895439197,
+   -0.18253223398255689
+  ],
+  [
+   "N",
+   0.19185165451613545,
+   1.169175475014623,
+   -0.17302819907307368
+  ],
+  [
+   "H",
+   2.547316797099017,
+   -1.1370075607305707,
+   -0.3362165288799209
+  ],
+  [
+   "H",
+   2.564709540075256,
+   -0.043309177174067466,
+   1.0673694773077835
+  ],
+  [
+   "H",
+   2.679290327101751,
+   0.6139854121176533,
+   -0.5822869814089748
+  ],
+  [
+   "H",
+   -1.8821150716229247,
+   -1.9802335398547324,
+   0.2717385551254164
+  ],
+  [
+   "H",
+   -3.0478038377556445,
+   0.22407693665747105,
+   -0.04017001245065177
+  ],
+  [
+   "H",
+   -1.5645378308936537,
+   2.2331919041957953,
+   -0.32030694170814905
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_3402d77059",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "pyrimidine+CH3",
+  "smiles": "Cc1ncccn1"
+ }
+}

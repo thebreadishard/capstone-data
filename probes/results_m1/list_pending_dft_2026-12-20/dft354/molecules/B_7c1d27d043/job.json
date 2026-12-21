@@ -1,0 +1,101 @@
+{
+ "id": "B_7c1d27d043",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "S",
+   2.3529186998129457,
+   0.2046312054928425,
+   -0.13992817943224656
+  ],
+  [
+   "C",
+   0.6247548582155689,
+   0.12938231161696523,
+   -0.03752463046176167
+  ],
+  [
+   "C",
+   -0.3080896787886238,
+   1.1428569700523228,
+   0.012546893929981788
+  ],
+  [
+   "N",
+   -1.5769572433778751,
+   0.6233241246314358,
+   0.0900247443560262
+  ],
+  [
+   "C",
+   -1.369827651472711,
+   -0.6732999537151413,
+   0.08419944589431755
+  ],
+  [
+   "O",
+   -0.06547277221042144,
+   -1.0527732000682672,
+   0.009063624180224977
+  ],
+  [
+   "H",
+   2.5772537027148292,
+   -1.1169927689164725,
+   -0.14664713733497506
+  ],
+  [
+   "H",
+   -0.13183937537479162,
+   2.209432280955076,
+   -0.0031229649795152647
+  ],
+  [
+   "H",
+   -2.1027405395189307,
+   -1.4665609700488182,
+   0.13138820384800537
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_7c1d27d043",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "oxazole+SH",
+  "smiles": "Sc1cnco1"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "id": "B_26bbbe1ea9",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   2.443434036234415,
+   0.3318151938110217,
+   0.30403608271805704
+  ],
+  [
+   "C",
+   1.4872634597448997,
+   -0.5543465396899692,
+   0.0012660587389135244
+  ],
+  [
+   "C",
+   0.11600755664433095,
+   -0.18130794124485225,
+   -0.03345331819038437
+  ],
+  [
+   "C",
+   -0.9885767362454926,
+   -0.9739146679239938,
+   -0.327066165389125
+  ],
+  [
+   "C",
+   -2.1458972206905558,
+   -0.16477558250339477,
+   -0.23624205067771836
+  ],
+  [
+   "C",
+   -1.7004367831306215,
+   1.0847938978018428,
+   0.10815659887384015
+  ],
+  [
+   "O",
+   -0.3518017798377155,
+   1.0886094466388305,
+   0.23239015725052153
+  ],
+  [
+   "H",
+   3.4861225926013213,
+   0.03360806616507256,
+   0.32690066369565346
+  ],
+  [
+   "H",
+   2.215805683983577,
+   1.3685411914198966,
+   0.5351618846857759
+  ],
+  [
+   "H",
+   1.752862644633975,
+   -1.5825448419902974,
+   -0.22431581811996676
+  ],
+  [
+   "H",
+   -0.9530290872169661,
+   -2.0248544438258165,
+   -0.5792168640037939
+  ],
+  [
+   "H",
+   -3.173063331697172,
+   -0.4567330599799403,
+   -0.4011065579159515
+  ],
+  [
+   "H",
+   -2.1886910350240103,
+   2.031109281321546,
+   0.2934893283342045
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_26bbbe1ea9",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "furan+vinyl",
+  "smiles": "C=Cc1ccco1"
+ }
+}

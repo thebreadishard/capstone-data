@@ -1,0 +1,113 @@
+{
+ "id": "B_e49eee1311",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "O",
+   -2.158398620153175,
+   -1.6139663400230246,
+   -0.03706501977054645
+  ],
+  [
+   "C",
+   -1.8236252302821676,
+   -0.438806565022585,
+   0.07208442206038768
+  ],
+  [
+   "C",
+   -0.44071865673096405,
+   0.008124106616695893,
+   0.030185507887409185
+  ],
+  [
+   "C",
+   0.7065549632520167,
+   -0.8341409356969349,
+   -0.14019837883246627
+  ],
+  [
+   "C",
+   1.888327977700957,
+   -0.1271048281847627,
+   -0.13965515266040396
+  ],
+  [
+   "S",
+   1.6293992507358113,
+   1.5497966736443403,
+   0.06503238608844968
+  ],
+  [
+   "C",
+   -0.06680787593056361,
+   1.3328599566516783,
+   0.1534585998826439
+  ],
+  [
+   "H",
+   -2.5800310766016246,
+   0.3524527479052388,
+   0.21080006346312904
+  ],
+  [
+   "H",
+   0.6560022802867544,
+   -1.9112399303457215,
+   -0.25726432675153654
+  ],
+  [
+   "H",
+   2.892066314151136,
+   -0.5149550245892578,
+   -0.2496976277474411
+  ],
+  [
+   "H",
+   -0.7027693264281708,
+   2.196980139044335,
+   0.2923195263804005
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_e49eee1311",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "thiophene+CHO",
+  "smiles": "O=Cc1ccsc1"
+ }
+}

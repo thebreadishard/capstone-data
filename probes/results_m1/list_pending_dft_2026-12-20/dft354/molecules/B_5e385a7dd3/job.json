@@ -1,0 +1,125 @@
+{
+ "id": "B_5e385a7dd3",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   1.9462135400039797,
+   -0.07017482844646201,
+   -0.07286118122995447
+  ],
+  [
+   "C",
+   0.46391992538697757,
+   -0.01142906645587891,
+   -0.015004608824603537
+  ],
+  [
+   "C",
+   -0.4295930577818767,
+   -1.11511183216735,
+   -0.10043687658128807
+  ],
+  [
+   "C",
+   -1.7126997965749864,
+   -0.6256447891479527,
+   -0.00656871015143104
+  ],
+  [
+   "N",
+   -1.6354604355138997,
+   0.7340121643415616,
+   0.13178763251236977
+  ],
+  [
+   "C",
+   -0.32000690321865666,
+   1.1170491142137633,
+   0.12689154292855773
+  ],
+  [
+   "H",
+   2.2765658468812076,
+   -0.3283108851946097,
+   -1.0840020337033203
+  ],
+  [
+   "H",
+   2.328041117018524,
+   -0.826991917449478,
+   0.6198595581492735
+  ],
+  [
+   "H",
+   2.3930938699805906,
+   0.8919322058851262,
+   0.19765042803404367
+  ],
+  [
+   "H",
+   -0.16155876224265334,
+   -2.1574710554341157,
+   -0.218122366885004
+  ],
+  [
+   "H",
+   -2.670482215971296,
+   -1.127608764158223,
+   -0.026802938964733677
+  ],
+  [
+   "H",
+   -2.4258504887983383,
+   1.359008321299844,
+   0.22267853997021148
+  ],
+  [
+   "H",
+   -0.05218263916958762,
+   2.1607413327137586,
+   0.22493101474588714
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_5e385a7dd3",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "pyrrole+CH3",
+  "smiles": "Cc1cc[nH]c1"
+ }
+}

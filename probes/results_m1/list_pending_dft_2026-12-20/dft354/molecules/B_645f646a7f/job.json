@@ -1,0 +1,131 @@
+{
+ "id": "B_645f646a7f",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   2.589233292941272,
+   0.003170814693059884,
+   0.2679237919813703
+  ],
+  [
+   "O",
+   1.6258235520379412,
+   -0.9326287193323831,
+   -0.19393744210668817
+  ],
+  [
+   "C",
+   0.3296358030646261,
+   -0.4893285323268552,
+   -0.04505128961954923
+  ],
+  [
+   "N",
+   0.08939306463469417,
+   0.7198285408623689,
+   0.49249178298771307
+  ],
+  [
+   "C",
+   -1.2057196365062037,
+   1.0693628445130872,
+   0.5989941858233334
+  ],
+  [
+   "C",
+   -2.2457452538538556,
+   0.26666954718271924,
+   0.19430510063262513
+  ],
+  [
+   "C",
+   -1.88317549076255,
+   -0.9467102149531113,
+   -0.3402707232082042
+  ],
+  [
+   "N",
+   -0.6068349304138468,
+   -1.3494098893312205,
+   -0.47157778979995324
+  ],
+  [
+   "H",
+   2.5446336557696196,
+   0.9370503501322861,
+   -0.3034318705924065
+  ],
+  [
+   "H",
+   2.479027789760804,
+   0.19276226330722548,
+   1.3414586172393028
+  ],
+  [
+   "H",
+   3.580467181598451,
+   -0.4331419936107321,
+   0.11003350291097322
+  ],
+  [
+   "H",
+   -1.3881012328770819,
+   2.0475261561722133,
+   1.0343243270395974
+  ],
+  [
+   "H",
+   -3.278983326958128,
+   0.5686320950085378,
+   0.28972618447245435
+  ],
+  [
+   "H",
+   -2.6296544684357586,
+   -1.6537832623171966,
+   -0.6899852443769662
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_645f646a7f",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "pyrimidine+OCH3",
+  "smiles": "COc1ncccn1"
+ }
+}
