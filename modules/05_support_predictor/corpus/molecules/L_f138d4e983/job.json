@@ -1,0 +1,125 @@
+{
+ "id": "L_f138d4e983",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "C",
+   -2.7525769405932246,
+   -1.411420195266744,
+   0.13382293017438085
+  ],
+  [
+   "C",
+   -1.684984364302557,
+   -0.8639978910298634,
+   0.08192050634167762
+  ],
+  [
+   "C",
+   -0.40917755248707577,
+   -0.2098111970502755,
+   0.0198943387632227
+  ],
+  [
+   "C",
+   0.7496513259942408,
+   -1.0067272034617982,
+   0.003748451289863675
+  ],
+  [
+   "C",
+   2.053755274502487,
+   -0.5187671113216816,
+   -0.0544323168315598
+  ],
+  [
+   "P",
+   2.4706926256024824,
+   1.2668801816180226,
+   -0.12011739750219023
+  ],
+  [
+   "C",
+   0.7762636448281786,
+   1.9698967133000136,
+   -0.08315633317049674
+  ],
+  [
+   "C",
+   -0.38095081475046894,
+   1.1957832229908745,
+   -0.021672399848419503
+  ],
+  [
+   "H",
+   -3.6995613950629886,
+   -1.896998913752239,
+   0.17986109801885244
+  ],
+  [
+   "H",
+   0.627678362942382,
+   -2.0913067463353032,
+   0.03920804391049243
+  ],
+  [
+   "H",
+   2.8870627461014085,
+   -1.2159174688741294,
+   -0.06245798202715643
+  ],
+  [
+   "H",
+   0.6957078321466041,
+   3.053030431602869,
+   -0.1117301128803405
+  ],
+  [
+   "H",
+   -1.3335607449214626,
+   1.7293561775802042,
+   -0.004888826238394192
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/list_new_dft_2026-12-19/laptop/molecules/L_f138d4e983",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "4-ethynylphosphinine",
+  "smiles": "C#Cc1ccpcc1"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "id": "L_dc71902f8b",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "O",
+   -0.03814896030754383,
+   2.6480470725197884,
+   -0.2327046450467784
+  ],
+  [
+   "C",
+   -0.020595514708978812,
+   1.4296457556383253,
+   -0.12563690367179922
+  ],
+  [
+   "C",
+   -1.2708971133682545,
+   0.6486955606637703,
+   -0.044073498975064025
+  ],
+  [
+   "C",
+   -1.2517203232250342,
+   -0.6825031354029949,
+   0.07290977108235712
+  ],
+  [
+   "C",
+   0.020595483855095163,
+   -1.4296460285882977,
+   0.12563656200040302
+  ],
+  [
+   "O",
+   0.0381476413764578,
+   -2.648047319124924,
+   0.23270499432389466
+  ],
+  [
+   "C",
+   1.2708975127552447,
+   -0.6486953942694162,
+   0.04407752236862539
+  ],
+  [
+   "C",
+   1.2517204186078985,
+   0.6825026448208509,
+   -0.07291442956500727
+  ],
+  [
+   "H",
+   -2.195412045548182,
+   1.211889610893828,
+   -0.08416999298710781
+  ],
+  [
+   "H",
+   -2.1596554446362908,
+   -1.2702539170296132,
+   0.1339525174073407
+  ],
+  [
+   "H",
+   2.1954130568687003,
+   -1.211887998625997,
+   0.08418213255847364
+  ],
+  [
+   "H",
+   2.159655288330725,
+   1.2702531485047996,
+   -0.13396402949537636
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/list_new_dft_2026-12-19/laptop/molecules/L_dc71902f8b",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "p-benzoquinone",
+  "smiles": "O=C1C=CC(=O)C=C1"
+ }
+}
