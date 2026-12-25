@@ -1,0 +1,279 @@
+{
+ "read": "validation",
+ "note": "validation molecules: every seed stopped on them, so these numbers are no test",
+ "started": "2026-12-24T04:47:49",
+ "split_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/split_smoke_2026-12-24/split",
+ "split_sha256": {
+  "split_training_2026-12-20.txt": "a85d8c4325a2a2adf2ee3fb57808c7ea13ad4b7c5d2335bdd3ab249c3224b05a",
+  "split_validation_2026-12-20.txt": "62beb5abf28cf5948be3c3cbe337b1603d0bba32097f74b363ed7ddb0ed6c1de",
+  "split_test_known_ring_2026-12-20.txt": "24db3d4bc75a99ffab5aaedb2af149a23ab6be55d7d6b6dda66dee2bfb036361",
+  "split_test_new_ring_2026-12-20.txt": "a64736b3b9f2e3fa15dc68dded3b25c3b0c74443eb8696257f3a80d8cd5e3850",
+  "split_test_size_2026-12-20.txt": "1f17b799864482ae4c85193ca1f2cb9bbf9aac8dc1f589b43f4212231e23f0e6"
+ },
+ "training_records": [
+  "E7_rungC_splitsmoke_seed0.json",
+  "E7_rungC_splitsmoke_seed1.json"
+ ],
+ "network_sha256": {
+  "seed-0.safetensors": "e149d077f357bf9d18be2841ea24357b71cf8807ef4159db46cfb49db9a1e2cb",
+  "seed-1.safetensors": "e63363236721d8af6ba112792e2cece162777c9d248d6635da63a7af3d93eb75"
+ },
+ "release": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/modules/05_support_predictor/out/split_smoke_2026-12-24/networks",
+ "aromir_src": "/mnt/c/Users/thebr/Documents/aromir-anharm/src",
+ "aromir_commit": "2719ff2020820c832db1b3fde3f098891b38cc9b",
+ "aromir_uncommitted_changes": false,
+ "network_version": "1.9",
+ "against": "ωB97X/6-31G*, harmonic",
+ "range_cm": [
+  500.0,
+  3400.0
+ ],
+ "line_cm": 2.0,
+ "min_molecules_per_cell": 30,
+ "sets": {
+  "validation": {
+   "n_listed": 93,
+   "dropped_out": {},
+   "resampling_unit": "ring system",
+   "n_molecules": 93,
+   "n_units": 12,
+   "molecules_without_a_band_in_the_range": [],
+   "judged": {
+    "CH-stretch": {
+     "rms_cm": 1.48,
+     "n_modes": 811,
+     "n_molecules": 93,
+     "enough_molecules": true,
+     "n_units_with_a_band": 12,
+     "n_units_resampled": 12,
+     "interval_cm": [
+      1.12,
+      1.91
+     ],
+     "share_of_resamples_within_line": 0.99
+    },
+    "ring-ip": {
+     "rms_cm": 11.42,
+     "n_modes": 2400,
+     "n_molecules": 93,
+     "enough_molecules": true,
+     "n_units_with_a_band": 12,
+     "n_units_resampled": 12,
+     "interval_cm": [
+      3.03,
+      18.91
+     ],
+     "share_of_resamples_within_line": 0.0
+    },
+    "CH-oop": {
+     "rms_cm": 4.9,
+     "n_modes": 436,
+     "n_molecules": 47,
+     "enough_molecules": true,
+     "n_units_with_a_band": 9,
+     "n_units_resampled": 12,
+     "interval_cm": [
+      3.84,
+      5.86
+     ],
+     "share_of_resamples_within_line": 0.0
+    }
+   },
+   "beside": {
+    "other inside the range": {
+     "rms_cm": 13.32,
+     "n_modes": 1385,
+     "n_molecules": 93,
+     "enough_molecules": true,
+     "n_units_with_a_band": 12,
+     "n_units_resampled": 12,
+     "interval_cm": [
+      3.15,
+      23.55
+     ],
+     "share_of_resamples_within_line": 0.0
+    },
+    "outside the range": {
+     "ring-ip": {
+      "rms_cm": null,
+      "n_modes": 0,
+      "n_molecules": 0,
+      "enough_molecules": false,
+      "n_units_with_a_band": 0,
+      "n_units_resampled": 12,
+      "interval_cm": null
+     },
+     "CH-stretch": {
+      "rms_cm": 3.23,
+      "n_modes": 49,
+      "n_molecules": 32,
+      "enough_molecules": true,
+      "n_units_with_a_band": 5,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       2.48,
+       7.05
+      ],
+      "share_of_resamples_within_line": 0.0
+     },
+     "CH-oop": {
+      "rms_cm": null,
+      "n_modes": 0,
+      "n_molecules": 0,
+      "enough_molecules": false,
+      "n_units_with_a_band": 0,
+      "n_units_resampled": 12,
+      "interval_cm": null
+     },
+     "other": {
+      "rms_cm": 17.29,
+      "n_modes": 1072,
+      "n_molecules": 93,
+      "enough_molecules": true,
+      "n_units_with_a_band": 12,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       4.63,
+       28.87
+      ],
+      "share_of_resamples_within_line": 0.0
+     }
+    },
+    "whole range": {
+     "ring-ip": {
+      "rms_cm": 11.42,
+      "n_modes": 2400,
+      "n_molecules": 93,
+      "enough_molecules": true,
+      "n_units_with_a_band": 12,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       3.03,
+       18.91
+      ],
+      "share_of_resamples_within_line": 0.0
+     },
+     "CH-stretch": {
+      "rms_cm": 1.63,
+      "n_modes": 860,
+      "n_molecules": 93,
+      "enough_molecules": true,
+      "n_units_with_a_band": 12,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       1.3,
+       2.05
+      ],
+      "share_of_resamples_within_line": 0.96
+     },
+     "CH-oop": {
+      "rms_cm": 4.9,
+      "n_modes": 436,
+      "n_molecules": 47,
+      "enough_molecules": true,
+      "n_units_with_a_band": 9,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       3.84,
+       5.86
+      ],
+      "share_of_resamples_within_line": 0.0
+     },
+     "other": {
+      "rms_cm": 15.18,
+      "n_modes": 2457,
+      "n_molecules": 93,
+      "enough_molecules": true,
+      "n_units_with_a_band": 12,
+      "n_units_resampled": 12,
+      "interval_cm": [
+       3.88,
+       26.14
+      ],
+      "share_of_resamples_within_line": 0.0
+     }
+    },
+    "share of bands within the line, inside the range": 0.535
+   },
+   "verdict": "NOT REACHED",
+   "verdict_on_tested_cells": "NOT REACHED",
+   "deciding_cells": [
+    "ring-ip: rms 11.42",
+    "CH-oop: rms 4.90"
+   ],
+   "not_tested_cells": [],
+   "per_kind_of_ring_atoms": null
+  }
+ },
+ "aromir_measure": {
+  "validation": {
+   "n_molecules": 93,
+   "band_error_seed_mean": {
+    "ring-ip": {
+     "rms_cm": 11.42,
+     "n_modes": 2400,
+     "n_molecules": 93,
+     "interval_cm": [
+      9.39,
+      13.31
+     ],
+     "share_of_resamples_within_line": 0.0
+    },
+    "CH-stretch": {
+     "rms_cm": 1.63,
+     "n_modes": 860,
+     "n_molecules": 93,
+     "interval_cm": [
+      1.49,
+      1.78
+     ],
+     "share_of_resamples_within_line": 1.0
+    },
+    "CH-oop": {
+     "rms_cm": 4.9,
+     "n_modes": 436,
+     "n_molecules": 47,
+     "interval_cm": [
+      4.47,
+      5.33
+     ],
+     "share_of_resamples_within_line": 0.0
+    },
+    "other": {
+     "rms_cm": 15.18,
+     "n_modes": 2457,
+     "n_molecules": 93,
+     "interval_cm": [
+      9.62,
+      21.59
+     ],
+     "share_of_resamples_within_line": 0.0
+    }
+   },
+   "first_order_error_per_seed": {
+    "ring-ip": [
+     10.65,
+     9.9
+    ],
+    "CH-stretch": [
+     2.52,
+     1.71
+    ],
+    "CH-oop": [
+     5.36,
+     4.71
+    ],
+    "other": [
+     6.77,
+     6.53
+    ]
+   },
+   "first_order_error_per_seed_mean": {
+    "ring-ip": 10.27,
+    "CH-stretch": 2.12,
+    "CH-oop": 5.03,
+    "other": 6.65
+   }
+  }
+ }
+}
