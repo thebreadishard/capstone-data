@@ -1,0 +1,125 @@
+{
+ "id": "L_5996cf8cf1",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "P",
+   2.4322787547579408,
+   0.750192704791344,
+   0.07226543132519878
+  ],
+  [
+   "C",
+   0.7017188260319156,
+   0.2196019653613978,
+   0.02117988937016604
+  ],
+  [
+   "C",
+   -0.33685578418698114,
+   1.147558112236536,
+   0.12141086440446086
+  ],
+  [
+   "C",
+   -1.6613600563941628,
+   0.715550312440686,
+   0.0795932179853945
+  ],
+  [
+   "C",
+   -1.9072515928360134,
+   -0.6397273593885722,
+   -0.06207119646816181
+  ],
+  [
+   "N",
+   -0.9348974945000058,
+   -1.5699247456772387,
+   -0.16236117980762713
+  ],
+  [
+   "C",
+   0.34218243514994634,
+   -1.1189349481773694,
+   -0.1184225246758816
+  ],
+  [
+   "H",
+   2.89891653887208,
+   0.002494064527111393,
+   -1.0351953363599136
+  ],
+  [
+   "H",
+   2.90435818746333,
+   -0.21099124601417704,
+   0.9977614333589029
+  ],
+  [
+   "H",
+   -0.12730425404079634,
+   2.2088252275036,
+   0.2322975896565165
+  ],
+  [
+   "H",
+   -2.4809835312027357,
+   1.4211493879005068,
+   0.15588794987582547
+  ],
+  [
+   "H",
+   -2.922534176322195,
+   -1.024068567677856,
+   -0.09971121900946081
+  ],
+  [
+   "H",
+   1.091732147207624,
+   -1.9017249078259995,
+   -0.20263491965542627
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/supplement_bands_2026-12-25/batch_shph/laptop/molecules/L_5996cf8cf1",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "supplement-shph-known-14",
+  "smiles": "Pc1cccnc1"
+ }
+}
