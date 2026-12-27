@@ -1,0 +1,909 @@
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:23:07 2026
+Timers Off: Sat Dec 26 05:23:32 2026
+
+Wall Time:       25.13 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     11.600u      0.883s      0.975w      5 calls
+build grid                          :      6.100u      0.217s      0.479w      5 calls
+post-process grid                   :      5.483u      0.650s      0.494w      5 calls
+DFH: sparsity prep                  :      0.283u      0.033s      0.133w      5 calls
+Libint2ERI::Libint2ERI              :      3.917u      0.467s      0.407w    105 calls
+DFH: initialize()                   :     16.900u      1.683s      1.420w      5 calls
+DFH: AO Construction                :      2.333u      0.217s      0.192w      5 calls
+DFH: AO-Met. Contraction            :      5.667u      0.683s      0.492w      5 calls
+HF: Form core H                     :      0.683u      0.100s      0.065w      5 calls
+HF: Form S/X                        :      0.283u      0.033s      0.023w      5 calls
+HF: Guess                           :      2.283u      0.550s      0.211w      5 calls
+SAD Guess                           :      2.200u      0.550s      0.207w      1 calls
+HF: Form G                          :    113.650u      0.517s      8.605w     53 calls
+RV: Form V                          :     98.533u      0.133s      7.445w     53 calls
+Properties                          :     32.280p                         111999 calls
+Functional                          :     11.677p                         111999 calls
+V_xc                                :     27.188p                         102345 calls
+JK: D                               :      0.050u      0.000s      0.006w     53 calls
+JK: USO2AO                          :      0.000u      0.000s      0.000w     53 calls
+JK: JK                              :     14.733u      0.367s      1.134w     53 calls
+DFH: compute_JK()                   :     14.717u      0.367s      1.133w     53 calls
+DFH: Grabbing AOs                   :      0.017u      0.000s      0.000w     53 calls
+DFH: compute_J                      :      2.500u      0.033s      0.193w     53 calls
+DFH: compute_K                      :     11.183u      0.117s      0.852w     53 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w     53 calls
+HF: Form F                          :      0.050u      0.000s      0.006w     53 calls
+HF: Form D                          :      0.100u      0.000s      0.011w     53 calls
+HF: DIIS                            :      6.033u      1.067s      0.750w     52 calls
+HF: Form C                          :      2.283u      0.250s      0.188w     52 calls
+Grad: V T Perturb                   :      0.583u      0.033s      0.048w      5 calls
+Grad: S                             :      0.100u      0.000s      0.008w      5 calls
+Grad: JK                            :     32.733u      3.217s      2.757w      5 calls
+JKGrad: Amn                         :      9.267u      1.267s      0.797w      5 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      5 calls
+JKGrad: AB                          :      7.767u      0.467s      0.619w      5 calls
+JKGrad: UV                          :      0.733u      0.050s      0.059w      5 calls
+JKGrad: ABx                         :      0.483u      0.033s      0.037w      5 calls
+JKGrad: Amnx                        :     12.567u      1.117s      1.053w      5 calls
+Grad: XC                            :     32.167u      0.150s      2.460w      5 calls
+V_xc gradient                       :      6.260p                           9654 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     11.600u      0.883s      0.975w      5 calls
+| build grid                        :      6.100u      0.217s      0.479w      5 calls
+| post-process grid                 :      5.483u      0.650s      0.494w      5 calls
+DFH: sparsity prep                  :      0.283u      0.033s      0.133w      5 calls
+| Libint2ERI::Libint2ERI            :      0.217u      0.033s      0.094w      5 calls
+DFH: initialize()                   :     16.900u      1.683s      1.420w      5 calls
+| Libint2ERI::Libint2ERI            :      1.117u      0.183s      0.102w     45 calls
+| DFH: AO Construction              :      2.333u      0.217s      0.192w      5 calls
+| DFH: AO-Met. Contraction          :      5.667u      0.683s      0.492w      5 calls
+HF: Form core H                     :      0.683u      0.100s      0.065w      5 calls
+HF: Form S/X                        :      0.283u      0.033s      0.023w      5 calls
+HF: Guess                           :      2.283u      0.550s      0.211w      5 calls
+| SAD Guess                         :      2.200u      0.550s      0.207w      1 calls
+HF: Form G                          :    113.650u      0.517s      8.605w     53 calls
+| RV: Form V                        :     98.533u      0.133s      7.445w     53 calls
+| | Properties                      :     21.114p                         102345 calls
+| | Functional                      :     10.641p                         102345 calls
+| | V_xc                            :     27.188p                         102345 calls
+| JK: D                             :      0.050u      0.000s      0.006w     53 calls
+| JK: USO2AO                        :      0.000u      0.000s      0.000w     53 calls
+| JK: JK                            :     14.733u      0.367s      1.134w     53 calls
+| | DFH: compute_JK()               :     14.717u      0.367s      1.133w     53 calls
+| | | DFH: Grabbing AOs             :      0.017u      0.000s      0.000w     53 calls
+| | | DFH: compute_J                :      2.500u      0.033s      0.193w     53 calls
+| | | DFH: compute_K                :     11.183u      0.117s      0.852w     53 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w     53 calls
+HF: Form F                          :      0.050u      0.000s      0.006w     53 calls
+HF: Form D                          :      0.100u      0.000s      0.011w     53 calls
+HF: DIIS                            :      6.033u      1.067s      0.750w     52 calls
+HF: Form C                          :      2.283u      0.250s      0.188w     52 calls
+Grad: V T Perturb                   :      0.583u      0.033s      0.048w      5 calls
+Grad: S                             :      0.100u      0.000s      0.008w      5 calls
+Grad: JK                            :     32.733u      3.217s      2.757w      5 calls
+| JKGrad: Amn                       :      9.267u      1.267s      0.797w      5 calls
+| | Libint2ERI::Libint2ERI          :      1.200u      0.117s      0.097w      5 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      5 calls
+| JKGrad: AB                        :      7.767u      0.467s      0.619w      5 calls
+| | Libint2ERI::Libint2ERI          :      0.050u      0.000s      0.004w     40 calls
+| JKGrad: UV                        :      0.733u      0.050s      0.059w      5 calls
+| JKGrad: ABx                       :      0.483u      0.033s      0.037w      5 calls
+| | Libint2ERI::Libint2ERI          :      0.017u      0.000s      0.001w      5 calls
+| JKGrad: Amnx                      :     12.567u      1.117s      1.053w      5 calls
+| | Libint2ERI::Libint2ERI          :      1.317u      0.133s      0.109w      5 calls
+Grad: XC                            :     32.167u      0.150s      2.460w      5 calls
+| Properties                        :     11.166p                           9654 calls
+| Functional                        :      1.036p                           9654 calls
+| V_xc gradient                     :      6.260p                           9654 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:23:33 2026
+Timers Off: Sat Dec 26 05:23:56 2026
+
+Wall Time:       22.44 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     11.833u      1.083s      0.988w      4 calls
+build grid                          :      6.050u      0.283s      0.482w      4 calls
+post-process grid                   :      5.783u      0.800s      0.504w      4 calls
+DFH: sparsity prep                  :      0.217u      0.000s      0.132w      4 calls
+Libint2ERI::Libint2ERI              :      3.517u      0.333s      0.381w     84 calls
+DFH: initialize()                   :     15.683u      1.683s      1.335w      4 calls
+DFH: AO Construction                :      2.217u      0.300s      0.187w      4 calls
+DFH: AO-Met. Contraction            :      5.350u      0.617s      0.446w      4 calls
+HF: Form core H                     :      0.667u      0.067s      0.059w      4 calls
+HF: Form S/X                        :      0.250u      0.000s      0.020w      4 calls
+HF: Guess                           :      2.167u      0.500s      0.201w      4 calls
+SAD Guess                           :      2.117u      0.500s      0.197w      1 calls
+HF: Form G                          :     99.533u      0.633s      7.570w     43 calls
+RV: Form V                          :     86.017u      0.150s      6.513w     43 calls
+Properties                          :     28.951p                          98217 calls
+Functional                          :     10.129p                          98217 calls
+V_xc                                :     23.754p                          89856 calls
+JK: D                               :      0.067u      0.017s      0.006w     43 calls
+JK: USO2AO                          :      0.017u      0.000s      0.000w     43 calls
+JK: JK                              :     13.100u      0.417s      1.022w     43 calls
+DFH: compute_JK()                   :     13.100u      0.417s      1.021w     43 calls
+DFH: Grabbing AOs                   :      0.000u      0.000s      0.000w     43 calls
+DFH: compute_J                      :      2.200u      0.000s      0.166w     43 calls
+DFH: compute_K                      :      9.367u      0.150s      0.725w     43 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w     43 calls
+HF: Form F                          :      0.100u      0.017s      0.011w     43 calls
+HF: Form D                          :      0.017u      0.000s      0.002w     43 calls
+HF: DIIS                            :      7.100u      0.867s      0.736w     42 calls
+HF: Form C                          :      1.717u      0.117s      0.145w     42 calls
+Grad: V T Perturb                   :      0.233u      0.050s      0.023w      4 calls
+Grad: S                             :      0.083u      0.000s      0.007w      4 calls
+Grad: JK                            :     29.117u      2.600s      2.433w      4 calls
+JKGrad: Amn                         :      8.250u      0.950s      0.692w      4 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      4 calls
+JKGrad: AB                          :      7.083u      0.400s      0.565w      4 calls
+JKGrad: UV                          :      0.633u      0.050s      0.053w      4 calls
+JKGrad: ABx                         :      0.350u      0.033s      0.028w      4 calls
+JKGrad: Amnx                        :     11.100u      0.900s      0.930w      4 calls
+Grad: XC                            :     29.783u      0.233s      2.281w      4 calls
+V_xc gradient                       :      5.946p                           8361 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     11.833u      1.083s      0.988w      4 calls
+| build grid                        :      6.050u      0.283s      0.482w      4 calls
+| post-process grid                 :      5.783u      0.800s      0.504w      4 calls
+DFH: sparsity prep                  :      0.217u      0.000s      0.132w      4 calls
+| Libint2ERI::Libint2ERI            :      0.117u      0.000s      0.081w      4 calls
+DFH: initialize()                   :     15.683u      1.683s      1.335w      4 calls
+| Libint2ERI::Libint2ERI            :      1.050u      0.100s      0.094w     36 calls
+| DFH: AO Construction              :      2.217u      0.300s      0.187w      4 calls
+| DFH: AO-Met. Contraction          :      5.350u      0.617s      0.446w      4 calls
+HF: Form core H                     :      0.667u      0.067s      0.059w      4 calls
+HF: Form S/X                        :      0.250u      0.000s      0.020w      4 calls
+HF: Guess                           :      2.167u      0.500s      0.201w      4 calls
+| SAD Guess                         :      2.117u      0.500s      0.197w      1 calls
+HF: Form G                          :     99.533u      0.633s      7.570w     43 calls
+| RV: Form V                        :     86.017u      0.150s      6.513w     43 calls
+| | Properties                      :     18.648p                          89856 calls
+| | Functional                      :      9.204p                          89856 calls
+| | V_xc                            :     23.754p                          89856 calls
+| JK: D                             :      0.067u      0.017s      0.006w     43 calls
+| JK: USO2AO                        :      0.017u      0.000s      0.000w     43 calls
+| JK: JK                            :     13.100u      0.417s      1.022w     43 calls
+| | DFH: compute_JK()               :     13.100u      0.417s      1.021w     43 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.000w     43 calls
+| | | DFH: compute_J                :      2.200u      0.000s      0.166w     43 calls
+| | | DFH: compute_K                :      9.367u      0.150s      0.725w     43 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w     43 calls
+HF: Form F                          :      0.100u      0.017s      0.011w     43 calls
+HF: Form D                          :      0.017u      0.000s      0.002w     43 calls
+HF: DIIS                            :      7.100u      0.867s      0.736w     42 calls
+HF: Form C                          :      1.717u      0.117s      0.145w     42 calls
+Grad: V T Perturb                   :      0.233u      0.050s      0.023w      4 calls
+Grad: S                             :      0.083u      0.000s      0.007w      4 calls
+Grad: JK                            :     29.117u      2.600s      2.433w      4 calls
+| JKGrad: Amn                       :      8.250u      0.950s      0.692w      4 calls
+| | Libint2ERI::Libint2ERI          :      1.100u      0.083s      0.090w      4 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      4 calls
+| JKGrad: AB                        :      7.083u      0.400s      0.565w      4 calls
+| | Libint2ERI::Libint2ERI          :      0.050u      0.000s      0.004w     32 calls
+| JKGrad: UV                        :      0.633u      0.050s      0.053w      4 calls
+| JKGrad: ABx                       :      0.350u      0.033s      0.028w      4 calls
+| | Libint2ERI::Libint2ERI          :      0.033u      0.000s      0.001w      4 calls
+| JKGrad: Amnx                      :     11.100u      0.900s      0.930w      4 calls
+| | Libint2ERI::Libint2ERI          :      1.167u      0.150s      0.113w      4 calls
+Grad: XC                            :     29.783u      0.233s      2.281w      4 calls
+| Properties                        :     10.302p                           8361 calls
+| Functional                        :      0.925p                           8361 calls
+| V_xc gradient                     :      5.946p                           8361 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:23:56 2026
+Timers Off: Sat Dec 26 05:24:45 2026
+
+Wall Time:       48.95 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     26.050u      1.800s      2.136w      8 calls
+build grid                          :     14.250u      0.433s      1.128w      8 calls
+post-process grid                   :     11.783u      1.367s      1.006w      8 calls
+DFH: sparsity prep                  :      0.400u      0.017s      0.259w      8 calls
+Libint2ERI::Libint2ERI              :      7.950u      0.983s      0.840w    168 calls
+DFH: initialize()                   :     42.433u      4.050s      3.575w      8 calls
+DFH: AO Construction                :      5.367u      0.700s      0.454w      8 calls
+DFH: AO-Met. Contraction            :     16.017u      1.583s      1.339w      8 calls
+HF: Form core H                     :      1.300u      0.100s      0.114w      8 calls
+HF: Form S/X                        :      0.567u      0.017s      0.047w      8 calls
+HF: Guess                           :      1.283u      0.350s      0.121w      8 calls
+SAD Guess                           :      1.167u      0.333s      0.113w      1 calls
+HF: Form G                          :    248.583u      1.433s     18.850w     87 calls
+RV: Form V                          :    209.083u      0.483s     15.798w     87 calls
+Properties                          :     71.322p                         211423 calls
+Functional                          :     23.055p                         211423 calls
+V_xc                                :     57.961p                         193623 calls
+JK: D                               :      0.183u      0.000s      0.020w     87 calls
+JK: USO2AO                          :      0.033u      0.000s      0.001w     87 calls
+JK: JK                              :     38.667u      0.867s      2.982w     87 calls
+DFH: compute_JK()                   :     38.633u      0.867s      2.979w     87 calls
+DFH: Grabbing AOs                   :      0.033u      0.017s      0.000w     87 calls
+DFH: compute_J                      :      6.433u      0.117s      0.497w     87 calls
+DFH: compute_K                      :     29.650u      0.233s      2.251w     87 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w     87 calls
+HF: Form F                          :      0.383u      0.033s      0.030w     87 calls
+HF: Form D                          :      0.117u      0.000s      0.012w     87 calls
+HF: DIIS                            :      9.250u      0.933s      0.858w     86 calls
+HF: Form C                          :      5.250u      0.733s      0.475w     86 calls
+Grad: V T Perturb                   :      0.717u      0.017s      0.056w      8 calls
+Grad: S                             :      0.217u      0.000s      0.014w      8 calls
+Grad: JK                            :     79.533u      7.783s      6.632w      8 calls
+JKGrad: Amn                         :     22.967u      2.883s      1.947w      8 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      8 calls
+JKGrad: AB                          :     20.667u      1.183s      1.659w      8 calls
+JKGrad: UV                          :      1.733u      0.267s      0.151w      8 calls
+JKGrad: ABx                         :      0.850u      0.083s      0.071w      8 calls
+JKGrad: Amnx                        :     29.950u      2.783s      2.468w      8 calls
+Grad: XC                            :     69.917u      0.433s      5.325w      8 calls
+V_xc gradient                       :     13.066p                          17800 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     26.050u      1.800s      2.136w      8 calls
+| build grid                        :     14.250u      0.433s      1.128w      8 calls
+| post-process grid                 :     11.783u      1.367s      1.006w      8 calls
+DFH: sparsity prep                  :      0.400u      0.017s      0.259w      8 calls
+| Libint2ERI::Libint2ERI            :      0.283u      0.017s      0.173w      8 calls
+DFH: initialize()                   :     42.433u      4.050s      3.575w      8 calls
+| Libint2ERI::Libint2ERI            :      2.233u      0.317s      0.211w     72 calls
+| DFH: AO Construction              :      5.367u      0.700s      0.454w      8 calls
+| DFH: AO-Met. Contraction          :     16.017u      1.583s      1.339w      8 calls
+HF: Form core H                     :      1.300u      0.100s      0.114w      8 calls
+HF: Form S/X                        :      0.567u      0.017s      0.047w      8 calls
+HF: Guess                           :      1.283u      0.350s      0.121w      8 calls
+| SAD Guess                         :      1.167u      0.333s      0.113w      1 calls
+HF: Form G                          :    248.583u      1.433s     18.850w     87 calls
+| RV: Form V                        :    209.083u      0.483s     15.798w     87 calls
+| | Properties                      :     46.102p                         193623 calls
+| | Functional                      :     20.937p                         193623 calls
+| | V_xc                            :     57.961p                         193623 calls
+| JK: D                             :      0.183u      0.000s      0.020w     87 calls
+| JK: USO2AO                        :      0.033u      0.000s      0.001w     87 calls
+| JK: JK                            :     38.667u      0.867s      2.982w     87 calls
+| | DFH: compute_JK()               :     38.633u      0.867s      2.979w     87 calls
+| | | DFH: Grabbing AOs             :      0.033u      0.017s      0.000w     87 calls
+| | | DFH: compute_J                :      6.433u      0.117s      0.497w     87 calls
+| | | DFH: compute_K                :     29.650u      0.233s      2.251w     87 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w     87 calls
+HF: Form F                          :      0.383u      0.033s      0.030w     87 calls
+HF: Form D                          :      0.117u      0.000s      0.012w     87 calls
+HF: DIIS                            :      9.250u      0.933s      0.858w     86 calls
+HF: Form C                          :      5.250u      0.733s      0.475w     86 calls
+Grad: V T Perturb                   :      0.717u      0.017s      0.056w      8 calls
+Grad: S                             :      0.217u      0.000s      0.014w      8 calls
+Grad: JK                            :     79.533u      7.783s      6.632w      8 calls
+| JKGrad: Amn                       :     22.967u      2.883s      1.947w      8 calls
+| | Libint2ERI::Libint2ERI          :      2.733u      0.233s      0.225w      8 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      8 calls
+| JKGrad: AB                        :     20.667u      1.183s      1.659w      8 calls
+| | Libint2ERI::Libint2ERI          :      0.100u      0.000s      0.007w     64 calls
+| JKGrad: UV                        :      1.733u      0.267s      0.151w      8 calls
+| JKGrad: ABx                       :      0.850u      0.083s      0.071w      8 calls
+| | Libint2ERI::Libint2ERI          :      0.050u      0.000s      0.002w      8 calls
+| JKGrad: Amnx                      :     29.950u      2.783s      2.468w      8 calls
+| | Libint2ERI::Libint2ERI          :      2.550u      0.417s      0.221w      8 calls
+Grad: XC                            :     69.917u      0.433s      5.325w      8 calls
+| Properties                        :     25.220p                          17800 calls
+| Functional                        :      2.118p                          17800 calls
+| V_xc gradient                     :     13.066p                          17800 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:24:46 2026
+Timers Off: Sat Dec 26 05:25:39 2026
+
+Wall Time:       52.94 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     35.317u      2.367s      2.934w     10 calls
+build grid                          :     19.133u      0.433s      1.486w     10 calls
+post-process grid                   :     16.133u      1.933s      1.446w     10 calls
+DFH: sparsity prep                  :      0.367u      0.000s      0.197w     10 calls
+Libint2ERI::Libint2ERI              :      6.283u      0.583s      0.634w    210 calls
+DFH: initialize()                   :     37.417u      3.917s      3.168w     10 calls
+DFH: AO Construction                :      4.867u      0.500s      0.407w     10 calls
+DFH: AO-Met. Contraction            :     12.600u      1.850s      1.087w     10 calls
+HF: Form core H                     :      1.950u      0.217s      0.194w     10 calls
+HF: Form S/X                        :      0.600u      0.017s      0.048w     10 calls
+HF: Guess                           :      1.283u      0.383s      0.123w     10 calls
+SAD Guess                           :      1.167u      0.367s      0.114w      1 calls
+HF: Form G                          :    274.450u      1.383s     20.950w    107 calls
+RV: Form V                          :    245.183u      0.567s     18.606w    107 calls
+Properties                          :     81.597p                         278002 calls
+Functional                          :     28.965p                         278002 calls
+V_xc                                :     67.288p                         254236 calls
+JK: D                               :      0.250u      0.000s      0.032w    107 calls
+JK: USO2AO                          :      0.000u      0.000s      0.001w    107 calls
+JK: JK                              :     28.117u      0.700s      2.221w    107 calls
+DFH: compute_JK()                   :     28.050u      0.700s      2.218w    107 calls
+DFH: Grabbing AOs                   :      0.000u      0.000s      0.000w    107 calls
+DFH: compute_J                      :      5.883u      0.100s      0.471w    107 calls
+DFH: compute_K                      :     20.200u      0.317s      1.573w    107 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w    107 calls
+HF: Form F                          :      0.267u      0.033s      0.032w    107 calls
+HF: Form D                          :      0.067u      0.017s      0.009w    107 calls
+HF: DIIS                            :      9.533u      1.200s      0.883w    106 calls
+HF: Form C                          :      4.767u      0.450s      0.394w    106 calls
+Grad: V T Perturb                   :      0.633u      0.017s      0.049w     10 calls
+Grad: S                             :      0.183u      0.017s      0.014w     10 calls
+Grad: JK                            :     67.167u      6.483s      5.655w     10 calls
+JKGrad: Amn                         :     18.600u      2.283s      1.623w     10 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w     10 calls
+JKGrad: AB                          :     16.733u      0.883s      1.333w     10 calls
+JKGrad: UV                          :      1.333u      0.167s      0.113w     10 calls
+JKGrad: ABx                         :      0.883u      0.083s      0.074w     10 calls
+JKGrad: Amnx                        :     26.333u      2.467s      2.185w     10 calls
+Grad: XC                            :     81.467u      0.467s      6.198w     10 calls
+V_xc gradient                       :     15.810p                          23766 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     35.317u      2.367s      2.934w     10 calls
+| build grid                        :     19.133u      0.433s      1.486w     10 calls
+| post-process grid                 :     16.133u      1.933s      1.446w     10 calls
+DFH: sparsity prep                  :      0.367u      0.000s      0.197w     10 calls
+| Libint2ERI::Libint2ERI            :      0.233u      0.000s      0.133w     10 calls
+DFH: initialize()                   :     37.417u      3.917s      3.168w     10 calls
+| Libint2ERI::Libint2ERI            :      1.800u      0.117s      0.153w     90 calls
+| DFH: AO Construction              :      4.867u      0.500s      0.407w     10 calls
+| DFH: AO-Met. Contraction          :     12.600u      1.850s      1.087w     10 calls
+HF: Form core H                     :      1.950u      0.217s      0.194w     10 calls
+HF: Form S/X                        :      0.600u      0.017s      0.048w     10 calls
+HF: Guess                           :      1.283u      0.383s      0.123w     10 calls
+| SAD Guess                         :      1.167u      0.367s      0.114w      1 calls
+HF: Form G                          :    274.450u      1.383s     20.950w    107 calls
+| RV: Form V                        :    245.183u      0.567s     18.606w    107 calls
+| | Properties                      :     53.104p                         254236 calls
+| | Functional                      :     26.344p                         254236 calls
+| | V_xc                            :     67.288p                         254236 calls
+| JK: D                             :      0.250u      0.000s      0.032w    107 calls
+| JK: USO2AO                        :      0.000u      0.000s      0.001w    107 calls
+| JK: JK                            :     28.117u      0.700s      2.221w    107 calls
+| | DFH: compute_JK()               :     28.050u      0.700s      2.218w    107 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.000w    107 calls
+| | | DFH: compute_J                :      5.883u      0.100s      0.471w    107 calls
+| | | DFH: compute_K                :     20.200u      0.317s      1.573w    107 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w    107 calls
+HF: Form F                          :      0.267u      0.033s      0.032w    107 calls
+HF: Form D                          :      0.067u      0.017s      0.009w    107 calls
+HF: DIIS                            :      9.533u      1.200s      0.883w    106 calls
+HF: Form C                          :      4.767u      0.450s      0.394w    106 calls
+Grad: V T Perturb                   :      0.633u      0.017s      0.049w     10 calls
+Grad: S                             :      0.183u      0.017s      0.014w     10 calls
+Grad: JK                            :     67.167u      6.483s      5.655w     10 calls
+| JKGrad: Amn                       :     18.600u      2.283s      1.623w     10 calls
+| | Libint2ERI::Libint2ERI          :      1.933u      0.200s      0.157w     10 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w     10 calls
+| JKGrad: AB                        :     16.733u      0.883s      1.333w     10 calls
+| | Libint2ERI::Libint2ERI          :      0.100u      0.000s      0.008w     80 calls
+| JKGrad: UV                        :      1.333u      0.167s      0.113w     10 calls
+| JKGrad: ABx                       :      0.883u      0.083s      0.074w     10 calls
+| | Libint2ERI::Libint2ERI          :      0.017u      0.000s      0.002w     10 calls
+| JKGrad: Amnx                      :     26.333u      2.467s      2.185w     10 calls
+| | Libint2ERI::Libint2ERI          :      2.200u      0.267s      0.182w     10 calls
+Grad: XC                            :     81.467u      0.467s      6.198w     10 calls
+| Properties                        :     28.492p                          23766 calls
+| Functional                        :      2.621p                          23766 calls
+| V_xc gradient                     :     15.810p                          23766 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:25:40 2026
+Timers Off: Sat Dec 26 05:26:31 2026
+
+Wall Time:       51.04 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     35.100u      2.467s      2.899w      9 calls
+build grid                          :     19.150u      0.600s      1.490w      9 calls
+post-process grid                   :     15.883u      1.867s      1.407w      9 calls
+DFH: sparsity prep                  :      0.267u      0.017s      0.184w      9 calls
+Libint2ERI::Libint2ERI              :      5.500u      0.717s      0.582w    189 calls
+DFH: initialize()                   :     36.183u      3.667s      3.052w      9 calls
+DFH: AO Construction                :      4.967u      0.600s      0.422w      9 calls
+DFH: AO-Met. Contraction            :     12.817u      1.600s      1.102w      9 calls
+HF: Form core H                     :      1.917u      0.133s      0.170w      9 calls
+HF: Form S/X                        :      0.667u      0.083s      0.061w      9 calls
+HF: Guess                           :      1.917u      0.450s      0.183w      9 calls
+SAD Guess                           :      1.517u      0.383s      0.149w      1 calls
+HF: Form G                          :    255.383u      1.250s     19.414w     93 calls
+RV: Form V                          :    226.933u      0.400s     17.183w     93 calls
+Properties                          :     77.671p                         255397 calls
+Functional                          :     26.688p                         255397 calls
+V_xc                                :     62.134p                         232859 calls
+JK: D                               :      0.383u      0.033s      0.035w     93 calls
+JK: USO2AO                          :      0.000u      0.000s      0.001w     93 calls
+JK: JK                              :     27.167u      0.733s      2.106w     93 calls
+DFH: compute_JK()                   :     27.100u      0.733s      2.103w     93 calls
+DFH: Grabbing AOs                   :      0.000u      0.000s      0.000w     93 calls
+DFH: compute_J                      :      5.650u      0.083s      0.430w     93 calls
+DFH: compute_K                      :     19.333u      0.300s      1.488w     93 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w     93 calls
+HF: Form F                          :      0.233u      0.050s      0.022w     93 calls
+HF: Form D                          :      0.050u      0.000s      0.004w     93 calls
+HF: DIIS                            :      8.183u      1.183s      0.815w     92 calls
+HF: Form C                          :      4.067u      0.417s      0.330w     92 calls
+Grad: V T Perturb                   :      0.633u      0.000s      0.051w      9 calls
+Grad: S                             :      0.167u      0.017s      0.015w      9 calls
+Grad: JK                            :     66.067u      6.383s      5.497w      9 calls
+JKGrad: Amn                         :     18.183u      2.350s      1.556w      9 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      9 calls
+JKGrad: AB                          :     17.283u      1.067s      1.398w      9 calls
+JKGrad: UV                          :      1.150u      0.133s      0.096w      9 calls
+JKGrad: ABx                         :      0.783u      0.133s      0.067w      9 calls
+JKGrad: Amnx                        :     25.367u      2.150s      2.069w      9 calls
+Grad: XC                            :     80.317u      0.400s      6.101w      9 calls
+V_xc gradient                       :     15.476p                          22538 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     35.100u      2.467s      2.899w      9 calls
+| build grid                        :     19.150u      0.600s      1.490w      9 calls
+| post-process grid                 :     15.883u      1.867s      1.407w      9 calls
+DFH: sparsity prep                  :      0.267u      0.017s      0.184w      9 calls
+| Libint2ERI::Libint2ERI            :      0.183u      0.017s      0.125w      9 calls
+DFH: initialize()                   :     36.183u      3.667s      3.052w      9 calls
+| Libint2ERI::Libint2ERI            :      1.717u      0.300s      0.154w     81 calls
+| DFH: AO Construction              :      4.967u      0.600s      0.422w      9 calls
+| DFH: AO-Met. Contraction          :     12.817u      1.600s      1.102w      9 calls
+HF: Form core H                     :      1.917u      0.133s      0.170w      9 calls
+HF: Form S/X                        :      0.667u      0.083s      0.061w      9 calls
+HF: Guess                           :      1.917u      0.450s      0.183w      9 calls
+| SAD Guess                         :      1.517u      0.383s      0.149w      1 calls
+HF: Form G                          :    255.383u      1.250s     19.414w     93 calls
+| RV: Form V                        :    226.933u      0.400s     17.183w     93 calls
+| | Properties                      :     49.466p                         232859 calls
+| | Functional                      :     24.109p                         232859 calls
+| | V_xc                            :     62.134p                         232859 calls
+| JK: D                             :      0.383u      0.033s      0.035w     93 calls
+| JK: USO2AO                        :      0.000u      0.000s      0.001w     93 calls
+| JK: JK                            :     27.167u      0.733s      2.106w     93 calls
+| | DFH: compute_JK()               :     27.100u      0.733s      2.103w     93 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.000w     93 calls
+| | | DFH: compute_J                :      5.650u      0.083s      0.430w     93 calls
+| | | DFH: compute_K                :     19.333u      0.300s      1.488w     93 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w     93 calls
+HF: Form F                          :      0.233u      0.050s      0.022w     93 calls
+HF: Form D                          :      0.050u      0.000s      0.004w     93 calls
+HF: DIIS                            :      8.183u      1.183s      0.815w     92 calls
+HF: Form C                          :      4.067u      0.417s      0.330w     92 calls
+Grad: V T Perturb                   :      0.633u      0.000s      0.051w      9 calls
+Grad: S                             :      0.167u      0.017s      0.015w      9 calls
+Grad: JK                            :     66.067u      6.383s      5.497w      9 calls
+| JKGrad: Amn                       :     18.183u      2.350s      1.556w      9 calls
+| | Libint2ERI::Libint2ERI          :      1.700u      0.233s      0.142w      9 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      9 calls
+| JKGrad: AB                        :     17.283u      1.067s      1.398w      9 calls
+| | Libint2ERI::Libint2ERI          :      0.067u      0.000s      0.008w     72 calls
+| JKGrad: UV                        :      1.150u      0.133s      0.096w      9 calls
+| JKGrad: ABx                       :      0.783u      0.133s      0.067w      9 calls
+| | Libint2ERI::Libint2ERI          :      0.033u      0.000s      0.002w      9 calls
+| JKGrad: Amnx                      :     25.367u      2.150s      2.069w      9 calls
+| | Libint2ERI::Libint2ERI          :      1.800u      0.167s      0.150w      9 calls
+Grad: XC                            :     80.317u      0.400s      6.101w      9 calls
+| Properties                        :     28.205p                          22538 calls
+| Functional                        :      2.579p                          22538 calls
+| V_xc gradient                     :     15.476p                          22538 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:26:31 2026
+Timers Off: Sat Dec 26 05:27:08 2026
+
+Wall Time:       36.95 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     23.633u      1.600s      1.962w      6 calls
+build grid                          :     12.883u      0.433s      1.014w      6 calls
+post-process grid                   :     10.717u      1.167s      0.946w      6 calls
+DFH: sparsity prep                  :      0.233u      0.000s      0.132w      6 calls
+Libint2ERI::Libint2ERI              :      4.850u      0.400s      0.478w    126 calls
+DFH: initialize()                   :     29.817u      2.850s      2.510w      6 calls
+DFH: AO Construction                :      3.917u      0.517s      0.332w      6 calls
+DFH: AO-Met. Contraction            :     11.333u      1.200s      0.971w      6 calls
+HF: Form core H                     :      1.067u      0.200s      0.105w      6 calls
+HF: Form S/X                        :      0.533u      0.050s      0.048w      6 calls
+HF: Guess                           :      1.067u      0.267s      0.100w      6 calls
+SAD Guess                           :      1.000u      0.233s      0.094w      1 calls
+HF: Form G                          :    185.817u      1.250s     14.155w     60 calls
+RV: Form V                          :    160.383u      0.400s     12.161w     60 calls
+Properties                          :     56.135p                         166911 calls
+Functional                          :     17.468p                         166911 calls
+V_xc                                :     44.780p                         151737 calls
+JK: D                               :      0.267u      0.033s      0.029w     60 calls
+JK: USO2AO                          :      0.017u      0.000s      0.000w     60 calls
+JK: JK                              :     24.750u      0.800s      1.927w     60 calls
+DFH: compute_JK()                   :     24.717u      0.800s      1.925w     60 calls
+DFH: Grabbing AOs                   :      0.017u      0.000s      0.000w     60 calls
+DFH: compute_J                      :      4.200u      0.083s      0.327w     60 calls
+DFH: compute_K                      :     17.817u      0.167s      1.355w     60 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w     60 calls
+HF: Form F                          :      0.033u      0.017s      0.006w     60 calls
+HF: Form D                          :      0.050u      0.017s      0.006w     60 calls
+HF: DIIS                            :      6.617u      0.767s      0.687w     59 calls
+HF: Form C                          :      3.117u      0.300s      0.273w     59 calls
+Grad: V T Perturb                   :      0.483u      0.017s      0.037w      6 calls
+Grad: S                             :      0.117u      0.000s      0.010w      6 calls
+Grad: JK                            :     54.317u      4.950s      4.522w      6 calls
+JKGrad: Amn                         :     15.517u      1.883s      1.325w      6 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      6 calls
+JKGrad: AB                          :     13.650u      0.783s      1.100w      6 calls
+JKGrad: UV                          :      1.267u      0.067s      0.100w      6 calls
+JKGrad: ABx                         :      0.667u      0.083s      0.055w      6 calls
+JKGrad: Amnx                        :     21.100u      1.817s      1.744w      6 calls
+Grad: XC                            :     56.783u      0.317s      4.327w      6 calls
+V_xc gradient                       :     10.726p                          15174 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     23.633u      1.600s      1.962w      6 calls
+| build grid                        :     12.883u      0.433s      1.014w      6 calls
+| post-process grid                 :     10.717u      1.167s      0.946w      6 calls
+DFH: sparsity prep                  :      0.233u      0.000s      0.132w      6 calls
+| Libint2ERI::Libint2ERI            :      0.133u      0.000s      0.088w      6 calls
+DFH: initialize()                   :     29.817u      2.850s      2.510w      6 calls
+| Libint2ERI::Libint2ERI            :      1.467u      0.083s      0.121w     54 calls
+| DFH: AO Construction              :      3.917u      0.517s      0.332w      6 calls
+| DFH: AO-Met. Contraction          :     11.333u      1.200s      0.971w      6 calls
+HF: Form core H                     :      1.067u      0.200s      0.105w      6 calls
+HF: Form S/X                        :      0.533u      0.050s      0.048w      6 calls
+HF: Guess                           :      1.067u      0.267s      0.100w      6 calls
+| SAD Guess                         :      1.000u      0.233s      0.094w      1 calls
+HF: Form G                          :    185.817u      1.250s     14.155w     60 calls
+| RV: Form V                        :    160.383u      0.400s     12.161w     60 calls
+| | Properties                      :     35.541p                         151737 calls
+| | Functional                      :     15.764p                         151737 calls
+| | V_xc                            :     44.780p                         151737 calls
+| JK: D                             :      0.267u      0.033s      0.029w     60 calls
+| JK: USO2AO                        :      0.017u      0.000s      0.000w     60 calls
+| JK: JK                            :     24.750u      0.800s      1.927w     60 calls
+| | DFH: compute_JK()               :     24.717u      0.800s      1.925w     60 calls
+| | | DFH: Grabbing AOs             :      0.017u      0.000s      0.000w     60 calls
+| | | DFH: compute_J                :      4.200u      0.083s      0.327w     60 calls
+| | | DFH: compute_K                :     17.817u      0.167s      1.355w     60 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w     60 calls
+HF: Form F                          :      0.033u      0.017s      0.006w     60 calls
+HF: Form D                          :      0.050u      0.017s      0.006w     60 calls
+HF: DIIS                            :      6.617u      0.767s      0.687w     59 calls
+HF: Form C                          :      3.117u      0.300s      0.273w     59 calls
+Grad: V T Perturb                   :      0.483u      0.017s      0.037w      6 calls
+Grad: S                             :      0.117u      0.000s      0.010w      6 calls
+Grad: JK                            :     54.317u      4.950s      4.522w      6 calls
+| JKGrad: Amn                       :     15.517u      1.883s      1.325w      6 calls
+| | Libint2ERI::Libint2ERI          :      1.483u      0.100s      0.123w      6 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      6 calls
+| JKGrad: AB                        :     13.650u      0.783s      1.100w      6 calls
+| | Libint2ERI::Libint2ERI          :      0.083u      0.000s      0.006w     48 calls
+| JKGrad: UV                        :      1.267u      0.067s      0.100w      6 calls
+| JKGrad: ABx                       :      0.667u      0.083s      0.055w      6 calls
+| | Libint2ERI::Libint2ERI          :      0.050u      0.017s      0.001w      6 calls
+| JKGrad: Amnx                      :     21.100u      1.817s      1.744w      6 calls
+| | Libint2ERI::Libint2ERI          :      1.633u      0.200s      0.137w      6 calls
+Grad: XC                            :     56.783u      0.317s      4.327w      6 calls
+| Properties                        :     20.594p                          15174 calls
+| Functional                        :      1.703p                          15174 calls
+| V_xc gradient                     :     10.726p                          15174 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:27:09 2026
+Timers Off: Sat Dec 26 05:31:15 2026
+
+Wall Time:      246.01 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :    122.033u      6.250s     10.980w     21 calls
+build grid                          :     85.167u      2.383s      6.569w     21 calls
+post-process grid                   :     36.783u      3.850s      4.405w     21 calls
+DFH: sparsity prep                  :      1.400u      0.033s      0.852w     21 calls
+Libint2ERI::Libint2ERI              :     30.500u      3.317s      3.055w    441 calls
+DFH: initialize()                   :    268.917u     23.533s     22.045w     21 calls
+DFH: AO Construction                :     32.367u      3.667s      2.713w     21 calls
+DFH: AO-Met. Contraction            :    132.650u     11.617s     10.834w     21 calls
+HF: Form core H                     :      4.233u      0.283s      0.356w     21 calls
+HF: Form S/X                        :      2.483u      0.200s      0.209w     21 calls
+HF: Guess                           :      1.433u      0.483s      0.143w     21 calls
+SAD Guess                           :      1.250u      0.400s      0.124w      1 calls
+HF: Form G                          :   1442.733u     43.117s    111.567w    240 calls
+RV: Form V                          :   1004.000u      0.667s     75.461w    240 calls
+Properties                          :    361.763p                         805829 calls
+Functional                          :     84.824p                         805829 calls
+V_xc                                :    289.133p                         741002 calls
+JK: D                               :      0.150u      0.033s      0.026w    240 calls
+JK: USO2AO                          :      0.033u      0.000s      0.002w    240 calls
+JK: JK                              :    437.650u     42.367s     36.004w    240 calls
+DFH: compute_JK()                   :    437.517u     42.350s     35.991w    240 calls
+DFH: Grabbing AOs                   :      0.033u      0.000s      0.001w    240 calls
+DFH: compute_J                      :     41.567u      0.117s      3.124w    240 calls
+DFH: compute_K                      :    242.267u      3.267s     18.412w    240 calls
+JK: AO2USO                          :      0.000u      0.000s      0.001w    240 calls
+HF: Form F                          :      0.083u      0.017s      0.020w    240 calls
+HF: Form D                          :      0.233u      0.033s      0.020w    240 calls
+HF: DIIS                            :     24.733u      3.017s      2.227w    239 calls
+HF: Form C                          :     24.233u      2.217s      2.003w    239 calls
+Grad: V T Perturb                   :      3.100u      0.083s      0.246w     21 calls
+Grad: S                             :      0.733u      0.067s      0.061w     21 calls
+Grad: JK                            :    411.067u     45.883s     37.290w     21 calls
+JKGrad: Amn                         :    116.950u     18.300s     11.574w     21 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w     21 calls
+JKGrad: AB                          :    105.850u      7.250s      8.488w     21 calls
+JKGrad: UV                          :     13.633u      1.467s      1.136w     21 calls
+JKGrad: ABx                         :      4.300u      0.517s      0.358w     21 calls
+JKGrad: Amnx                        :    162.517u     17.150s     14.977w     21 calls
+Grad: XC                            :    341.083u      0.967s     25.723w     21 calls
+V_xc gradient                       :     63.752p                          64827 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :    122.033u      6.250s     10.980w     21 calls
+| build grid                        :     85.167u      2.383s      6.569w     21 calls
+| post-process grid                 :     36.783u      3.850s      4.405w     21 calls
+DFH: sparsity prep                  :      1.400u      0.033s      0.852w     21 calls
+| Libint2ERI::Libint2ERI            :      0.883u      0.017s      0.557w     21 calls
+DFH: initialize()                   :    268.917u     23.533s     22.045w     21 calls
+| Libint2ERI::Libint2ERI            :      9.150u      0.967s      0.785w    189 calls
+| DFH: AO Construction              :     32.367u      3.667s      2.713w     21 calls
+| DFH: AO-Met. Contraction          :    132.650u     11.617s     10.834w     21 calls
+HF: Form core H                     :      4.233u      0.283s      0.356w     21 calls
+HF: Form S/X                        :      2.483u      0.200s      0.209w     21 calls
+HF: Guess                           :      1.433u      0.483s      0.143w     21 calls
+| SAD Guess                         :      1.250u      0.400s      0.124w      1 calls
+HF: Form G                          :   1442.733u     43.117s    111.567w    240 calls
+| RV: Form V                        :   1004.000u      0.667s     75.461w    240 calls
+| | Properties                      :    233.597p                         741002 calls
+| | Functional                      :     77.261p                         741002 calls
+| | V_xc                            :    289.133p                         741002 calls
+| JK: D                             :      0.150u      0.033s      0.026w    240 calls
+| JK: USO2AO                        :      0.033u      0.000s      0.002w    240 calls
+| JK: JK                            :    437.650u     42.367s     36.004w    240 calls
+| | DFH: compute_JK()               :    437.517u     42.350s     35.991w    240 calls
+| | | DFH: Grabbing AOs             :      0.033u      0.000s      0.001w    240 calls
+| | | DFH: compute_J                :     41.567u      0.117s      3.124w    240 calls
+| | | DFH: compute_K                :    242.267u      3.267s     18.412w    240 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.001w    240 calls
+HF: Form F                          :      0.083u      0.017s      0.020w    240 calls
+HF: Form D                          :      0.233u      0.033s      0.020w    240 calls
+HF: DIIS                            :     24.733u      3.017s      2.227w    239 calls
+HF: Form C                          :     24.233u      2.217s      2.003w    239 calls
+Grad: V T Perturb                   :      3.100u      0.083s      0.246w     21 calls
+Grad: S                             :      0.733u      0.067s      0.061w     21 calls
+Grad: JK                            :    411.067u     45.883s     37.290w     21 calls
+| JKGrad: Amn                       :    116.950u     18.300s     11.574w     21 calls
+| | Libint2ERI::Libint2ERI          :      9.200u      1.017s      0.763w     21 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w     21 calls
+| JKGrad: AB                        :    105.850u      7.250s      8.488w     21 calls
+| | Libint2ERI::Libint2ERI          :      0.450u      0.033s      0.039w    168 calls
+| JKGrad: UV                        :     13.633u      1.467s      1.136w     21 calls
+| JKGrad: ABx                       :      4.300u      0.517s      0.358w     21 calls
+| | Libint2ERI::Libint2ERI          :      0.100u      0.000s      0.006w     21 calls
+| JKGrad: Amnx                      :    162.517u     17.150s     14.977w     21 calls
+| | Libint2ERI::Libint2ERI          :     10.717u      1.283s      0.905w     21 calls
+Grad: XC                            :    341.083u      0.967s     25.723w     21 calls
+| Properties                        :    128.167p                          64827 calls
+| Functional                        :      7.563p                          64827 calls
+| V_xc gradient                     :     63.752p                          64827 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:31:16 2026
+Timers Off: Sat Dec 26 05:33:13 2026
+
+Wall Time:      116.80 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     52.367u      2.667s      4.804w      9 calls
+build grid                          :     36.717u      1.017s      2.861w      9 calls
+post-process grid                   :     15.617u      1.650s      1.940w      9 calls
+DFH: sparsity prep                  :      0.750u      0.017s      0.466w      9 calls
+Libint2ERI::Libint2ERI              :     16.850u      1.767s      1.713w    189 calls
+DFH: initialize()                   :    128.400u     10.617s     10.556w      9 calls
+DFH: AO Construction                :     15.067u      1.417s      1.251w      9 calls
+DFH: AO-Met. Contraction            :     61.183u      5.000s      4.984w      9 calls
+HF: Form core H                     :      2.283u      0.150s      0.194w      9 calls
+HF: Form S/X                        :      1.167u      0.133s      0.101w      9 calls
+HF: Guess                           :      1.483u      0.383s      0.141w      9 calls
+SAD Guess                           :      1.367u      0.383s      0.131w      1 calls
+HF: Form G                          :    685.483u     23.433s     53.329w    109 calls
+RV: Form V                          :    450.650u      0.183s     33.930w    109 calls
+Properties                          :    159.732p                         367453 calls
+Functional                          :     39.139p                         367453 calls
+V_xc                                :    129.354p                         339425 calls
+JK: D                               :      0.083u      0.017s      0.013w    109 calls
+JK: USO2AO                          :      0.050u      0.017s      0.001w    109 calls
+JK: JK                              :    234.183u     23.167s     19.342w    109 calls
+DFH: compute_JK()                   :    234.050u     23.117s     19.335w    109 calls
+DFH: Grabbing AOs                   :      0.000u      0.000s      0.001w    109 calls
+DFH: compute_J                      :     19.500u      0.050s      1.481w    109 calls
+DFH: compute_K                      :    129.367u      1.033s      9.790w    109 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w    109 calls
+HF: Form F                          :      0.167u      0.000s      0.015w    109 calls
+HF: Form D                          :      0.033u      0.017s      0.010w    109 calls
+HF: DIIS                            :     12.983u      1.933s      1.329w    108 calls
+HF: Form C                          :     10.000u      1.050s      0.810w    108 calls
+Grad: V T Perturb                   :      1.733u      0.050s      0.140w      9 calls
+Grad: S                             :      0.617u      0.067s      0.056w      9 calls
+Grad: JK                            :    198.133u     21.033s     18.463w      9 calls
+JKGrad: Amn                         :     54.867u      8.000s      5.651w      9 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w      9 calls
+JKGrad: AB                          :     51.533u      3.267s      4.143w      9 calls
+JKGrad: UV                          :      8.000u      0.917s      0.668w      9 calls
+JKGrad: ABx                         :      1.750u      0.250s      0.148w      9 calls
+JKGrad: Amnx                        :     78.200u      8.033s      7.493w      9 calls
+Grad: XC                            :    146.883u      0.467s     11.100w      9 calls
+V_xc gradient                       :     27.791p                          28028 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     52.367u      2.667s      4.804w      9 calls
+| build grid                        :     36.717u      1.017s      2.861w      9 calls
+| post-process grid                 :     15.617u      1.650s      1.940w      9 calls
+DFH: sparsity prep                  :      0.750u      0.017s      0.466w      9 calls
+| Libint2ERI::Libint2ERI            :      0.500u      0.017s      0.318w      9 calls
+DFH: initialize()                   :    128.400u     10.617s     10.556w      9 calls
+| Libint2ERI::Libint2ERI            :      5.217u      0.567s      0.441w     81 calls
+| DFH: AO Construction              :     15.067u      1.417s      1.251w      9 calls
+| DFH: AO-Met. Contraction          :     61.183u      5.000s      4.984w      9 calls
+HF: Form core H                     :      2.283u      0.150s      0.194w      9 calls
+HF: Form S/X                        :      1.167u      0.133s      0.101w      9 calls
+HF: Guess                           :      1.483u      0.383s      0.141w      9 calls
+| SAD Guess                         :      1.367u      0.383s      0.131w      1 calls
+HF: Form G                          :    685.483u     23.433s     53.329w    109 calls
+| RV: Form V                        :    450.650u      0.183s     33.930w    109 calls
+| | Properties                      :    104.697p                         339425 calls
+| | Functional                      :     35.770p                         339425 calls
+| | V_xc                            :    129.354p                         339425 calls
+| JK: D                             :      0.083u      0.017s      0.013w    109 calls
+| JK: USO2AO                        :      0.050u      0.017s      0.001w    109 calls
+| JK: JK                            :    234.183u     23.167s     19.342w    109 calls
+| | DFH: compute_JK()               :    234.050u     23.117s     19.335w    109 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.001w    109 calls
+| | | DFH: compute_J                :     19.500u      0.050s      1.481w    109 calls
+| | | DFH: compute_K                :    129.367u      1.033s      9.790w    109 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w    109 calls
+HF: Form F                          :      0.167u      0.000s      0.015w    109 calls
+HF: Form D                          :      0.033u      0.017s      0.010w    109 calls
+HF: DIIS                            :     12.983u      1.933s      1.329w    108 calls
+HF: Form C                          :     10.000u      1.050s      0.810w    108 calls
+Grad: V T Perturb                   :      1.733u      0.050s      0.140w      9 calls
+Grad: S                             :      0.617u      0.067s      0.056w      9 calls
+Grad: JK                            :    198.133u     21.033s     18.463w      9 calls
+| JKGrad: Amn                       :     54.867u      8.000s      5.651w      9 calls
+| | Libint2ERI::Libint2ERI          :      5.500u      0.600s      0.465w      9 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w      9 calls
+| JKGrad: AB                        :     51.533u      3.267s      4.143w      9 calls
+| | Libint2ERI::Libint2ERI          :      0.167u      0.000s      0.015w     72 calls
+| JKGrad: UV                        :      8.000u      0.917s      0.668w      9 calls
+| JKGrad: ABx                       :      1.750u      0.250s      0.148w      9 calls
+| | Libint2ERI::Libint2ERI          :      0.033u      0.000s      0.002w      9 calls
+| JKGrad: Amnx                      :     78.200u      8.033s      7.493w      9 calls
+| | Libint2ERI::Libint2ERI          :      5.433u      0.583s      0.471w      9 calls
+Grad: XC                            :    146.883u      0.467s     11.100w      9 calls
+| Properties                        :     55.035p                          28028 calls
+| Functional                        :      3.369p                          28028 calls
+| V_xc gradient                     :     27.791p                          28028 calls
+
+**************************************************************************************
+
+Host: Asus18
+
+Timers On : Sat Dec 26 05:33:14 2026
+Timers Off: Sat Dec 26 05:35:25 2026
+
+Wall Time:      131.56 seconds
+
+                                                       Time (seconds)
+Module                                       User      System        Wall        Calls
+V: Grid                             :     63.600u      3.133s      5.859w     10 calls
+build grid                          :     45.467u      1.000s      3.519w     10 calls
+post-process grid                   :     18.067u      2.133s      2.337w     10 calls
+DFH: sparsity prep                  :      0.850u      0.017s      0.515w     10 calls
+Libint2ERI::Libint2ERI              :     15.833u      1.833s      1.651w    210 calls
+DFH: initialize()                   :    145.550u     13.367s     12.087w     10 calls
+DFH: AO Construction                :     17.550u      1.750s      1.453w     10 calls
+DFH: AO-Met. Contraction            :     71.100u      6.333s      5.842w     10 calls
+HF: Form core H                     :      2.183u      0.167s      0.188w     10 calls
+HF: Form S/X                        :      1.050u      0.133s      0.089w     10 calls
+HF: Guess                           :      1.917u      0.383s      0.186w     10 calls
+SAD Guess                           :      1.800u      0.350s      0.172w      1 calls
+HF: Form G                          :    757.383u     22.317s     58.944w    112 calls
+RV: Form V                          :    532.200u      0.517s     40.307w    112 calls
+Properties                          :    194.451p                         392970 calls
+Functional                          :     43.378p                         392970 calls
+V_xc                                :    155.417p                         360755 calls
+JK: D                               :      0.250u      0.067s      0.026w    112 calls
+JK: USO2AO                          :      0.017u      0.017s      0.001w    112 calls
+JK: JK                              :    224.333u     21.667s     18.556w    112 calls
+DFH: compute_JK()                   :    224.267u     21.667s     18.551w    112 calls
+DFH: Grabbing AOs                   :      0.000u      0.000s      0.001w    112 calls
+DFH: compute_J                      :     20.500u      0.167s      1.561w    112 calls
+DFH: compute_K                      :    125.633u      1.333s      9.552w    112 calls
+JK: AO2USO                          :      0.000u      0.000s      0.000w    112 calls
+HF: Form F                          :      0.167u      0.017s      0.021w    112 calls
+HF: Form D                          :      0.117u      0.017s      0.011w    112 calls
+HF: DIIS                            :     13.050u      1.700s      1.243w    111 calls
+HF: Form C                          :     11.817u      0.933s      1.004w    111 calls
+Grad: V T Perturb                   :      2.017u      0.033s      0.160w     10 calls
+Grad: S                             :      0.383u      0.033s      0.032w     10 calls
+Grad: JK                            :    216.533u     24.017s     20.175w     10 calls
+JKGrad: Amn                         :     58.050u      9.333s      6.183w     10 calls
+JKGrad: Awmn                        :      0.000u      0.000s      0.000w     10 calls
+JKGrad: AB                          :     59.300u      4.317s      4.841w     10 calls
+JKGrad: UV                          :      7.333u      0.933s      0.636w     10 calls
+JKGrad: ABx                         :      2.167u      0.233s      0.183w     10 calls
+JKGrad: Amnx                        :     85.633u      8.517s      7.937w     10 calls
+Grad: XC                            :    179.567u      0.517s     13.625w     10 calls
+V_xc gradient                       :     32.821p                          32215 calls
+
+--------------------------------------------------------------------------------------
+V: Grid                             :     63.600u      3.133s      5.859w     10 calls
+| build grid                        :     45.467u      1.000s      3.519w     10 calls
+| post-process grid                 :     18.067u      2.133s      2.337w     10 calls
+DFH: sparsity prep                  :      0.850u      0.017s      0.515w     10 calls
+| Libint2ERI::Libint2ERI            :      0.533u      0.017s      0.341w     10 calls
+DFH: initialize()                   :    145.550u     13.367s     12.087w     10 calls
+| Libint2ERI::Libint2ERI            :      4.600u      0.650s      0.418w     90 calls
+| DFH: AO Construction              :     17.550u      1.750s      1.453w     10 calls
+| DFH: AO-Met. Contraction          :     71.100u      6.333s      5.842w     10 calls
+HF: Form core H                     :      2.183u      0.167s      0.188w     10 calls
+HF: Form S/X                        :      1.050u      0.133s      0.089w     10 calls
+HF: Guess                           :      1.917u      0.383s      0.186w     10 calls
+| SAD Guess                         :      1.800u      0.350s      0.172w      1 calls
+HF: Form G                          :    757.383u     22.317s     58.944w    112 calls
+| RV: Form V                        :    532.200u      0.517s     40.307w    112 calls
+| | Properties                      :    125.093p                         360755 calls
+| | Functional                      :     39.440p                         360755 calls
+| | V_xc                            :    155.417p                         360755 calls
+| JK: D                             :      0.250u      0.067s      0.026w    112 calls
+| JK: USO2AO                        :      0.017u      0.017s      0.001w    112 calls
+| JK: JK                            :    224.333u     21.667s     18.556w    112 calls
+| | DFH: compute_JK()               :    224.267u     21.667s     18.551w    112 calls
+| | | DFH: Grabbing AOs             :      0.000u      0.000s      0.001w    112 calls
+| | | DFH: compute_J                :     20.500u      0.167s      1.561w    112 calls
+| | | DFH: compute_K                :    125.633u      1.333s      9.552w    112 calls
+| JK: AO2USO                        :      0.000u      0.000s      0.000w    112 calls
+HF: Form F                          :      0.167u      0.017s      0.021w    112 calls
+HF: Form D                          :      0.117u      0.017s      0.011w    112 calls
+HF: DIIS                            :     13.050u      1.700s      1.243w    111 calls
+HF: Form C                          :     11.817u      0.933s      1.004w    111 calls
+Grad: V T Perturb                   :      2.017u      0.033s      0.160w     10 calls
+Grad: S                             :      0.383u      0.033s      0.032w     10 calls
+Grad: JK                            :    216.533u     24.017s     20.175w     10 calls
+| JKGrad: Amn                       :     58.050u      9.333s      6.183w     10 calls
+| | Libint2ERI::Libint2ERI          :      5.133u      0.650s      0.437w     10 calls
+| JKGrad: Awmn                      :      0.000u      0.000s      0.000w     10 calls
+| JKGrad: AB                        :     59.300u      4.317s      4.841w     10 calls
+| | Libint2ERI::Libint2ERI          :      0.167u      0.000s      0.017w     80 calls
+| JKGrad: UV                        :      7.333u      0.933s      0.636w     10 calls
+| JKGrad: ABx                       :      2.167u      0.233s      0.183w     10 calls
+| | Libint2ERI::Libint2ERI          :      0.067u      0.017s      0.003w     10 calls
+| JKGrad: Amnx                      :     85.633u      8.517s      7.937w     10 calls
+| | Libint2ERI::Libint2ERI          :      5.333u      0.500s      0.435w     10 calls
+Grad: XC                            :    179.567u      0.517s     13.625w     10 calls
+| Properties                        :     69.358p                          32215 calls
+| Functional                        :      3.938p                          32215 calls
+| V_xc gradient                     :     32.821p                          32215 calls
+
+**************************************************************************************
