@@ -1,0 +1,107 @@
+{
+ "id": "B_7f076568d7",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "S",
+   2.6908463825461357,
+   0.00885949680366305,
+   -0.07951974790982456
+  ],
+  [
+   "C",
+   0.9422296268218697,
+   -0.059785077612175115,
+   -0.006141693619320989
+  ],
+  [
+   "C",
+   0.07870959170621583,
+   0.961970846954481,
+   -0.33421655505315934
+  ],
+  [
+   "C",
+   -1.2871469891012415,
+   0.5859156483361938,
+   -0.16562755987392436
+  ],
+  [
+   "C",
+   -1.4122284568481371,
+   -0.7097789428240386,
+   0.2850798548419131
+  ],
+  [
+   "S",
+   0.10992706451899184,
+   -1.4619056743327816,
+   0.5013881133689858
+  ],
+  [
+   "H",
+   2.9272311348502473,
+   -1.2408065316161605,
+   0.3450273383486231
+  ],
+  [
+   "H",
+   0.4055331805392596,
+   1.9354805771371866,
+   -0.679468295280424
+  ],
+  [
+   "H",
+   -2.132501353868688,
+   1.2331867601156803,
+   -0.3649848896490405
+  ],
+  [
+   "H",
+   -2.322600181164467,
+   -1.2531371029620477,
+   0.498463434826198
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_7f076568d7",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "thiophene+SH",
+  "smiles": "Sc1cccs1"
+ }
+}

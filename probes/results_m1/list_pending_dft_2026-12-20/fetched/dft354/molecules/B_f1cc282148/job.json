@@ -1,0 +1,113 @@
+{
+ "id": "B_f1cc282148",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "N",
+   1.962713273698654,
+   -0.013954158300212518,
+   0.19588051085132105
+  ],
+  [
+   "C",
+   0.6379508655885163,
+   -0.09087867728258749,
+   0.09533569900414386
+  ],
+  [
+   "C",
+   -0.2468707979242705,
+   0.9513653789731829,
+   0.07396541600273841
+  ],
+  [
+   "N",
+   -1.4706060613081842,
+   0.3498686000112066,
+   -0.04026885340720285
+  ],
+  [
+   "C",
+   -1.2598172630874525,
+   -1.0006931271253554,
+   -0.09088483664398414
+  ],
+  [
+   "N",
+   0.019571655108320096,
+   -1.2918401921311546,
+   -0.014330890117780036
+  ],
+  [
+   "H",
+   2.446124965760785,
+   0.8348111214942724,
+   -0.06811884706124673
+  ],
+  [
+   "H",
+   2.476255157092358,
+   -0.8594825737843065,
+   -0.02871153040147748
+  ],
+  [
+   "H",
+   -0.12859147707397733,
+   2.0223375296992,
+   0.13723603988162347
+  ],
+  [
+   "H",
+   -2.368368125049519,
+   0.8117885570095702,
+   -0.07797558857752025
+  ],
+  [
+   "H",
+   -2.0683621928051994,
+   -1.7133224585638194,
+   -0.18212711953059463
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_f1cc282148",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "imidazole+NH2",
+  "smiles": "Nc1c[nH]cn1"
+ }
+}

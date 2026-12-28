@@ -1,0 +1,125 @@
+{
+ "id": "B_7c99730faf",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   2.3913442937910694,
+   0.058076676801189636,
+   0.0051501496526002695
+  ],
+  [
+   "C",
+   1.233948899920298,
+   -0.6161695492618563,
+   -0.035721076717428094
+  ],
+  [
+   "C",
+   -0.08692164451622728,
+   -0.061960357535344096,
+   -0.003733538808619453
+  ],
+  [
+   "C",
+   -1.275281496030171,
+   -0.8566096186963686,
+   -0.051844171059408695
+  ],
+  [
+   "C",
+   -2.4220452964055155,
+   -0.09370977672768369,
+   -0.007323834727823797
+  ],
+  [
+   "S",
+   -2.07644565283225,
+   1.5769894756472396,
+   0.09226185186944572
+  ],
+  [
+   "C",
+   -0.3883724775742759,
+   1.2824159943939475,
+   0.07597724429840041
+  ],
+  [
+   "H",
+   3.336383492990081,
+   -0.47554442809447006,
+   -0.02588250889338873
+  ],
+  [
+   "H",
+   2.4408782356293672,
+   1.1390525592279332,
+   0.06939738007309709
+  ],
+  [
+   "H",
+   1.3005821858019473,
+   -1.7017725535784793,
+   -0.1001665672912698
+  ],
+  [
+   "H",
+   -1.294586452604463,
+   -1.9378671364000248,
+   -0.11614496478117838
+  ],
+  [
+   "H",
+   -3.4471711343369207,
+   -0.4368469685424216,
+   -0.02847450446943286
+  ],
+  [
+   "H",
+   0.2876870461671022,
+   2.123945682766364,
+   0.12650454085500462
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_7c99730faf",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "thiophene+vinyl",
+  "smiles": "C=Cc1ccsc1"
+ }
+}

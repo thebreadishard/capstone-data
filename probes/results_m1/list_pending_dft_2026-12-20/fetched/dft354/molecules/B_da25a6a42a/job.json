@@ -1,0 +1,155 @@
+{
+ "id": "B_da25a6a42a",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   3.222298018848664,
+   -0.4541844931500192,
+   -0.15712013412007625
+  ],
+  [
+   "C",
+   1.7872338384205195,
+   -0.1439405706793452,
+   -0.009927385076073464
+  ],
+  [
+   "C",
+   1.0914066342113387,
+   0.841518892908476,
+   0.6586257356197165
+  ],
+  [
+   "C",
+   -0.2866692406478161,
+   0.6011622401259817,
+   0.41501163204270125
+  ],
+  [
+   "C",
+   -1.4966409003315588,
+   1.2121199046833646,
+   0.7889760314377255
+  ],
+  [
+   "C",
+   -2.700634474190591,
+   0.6576622177513634,
+   0.3297878935862065
+  ],
+  [
+   "C",
+   -2.7068646669442136,
+   -0.4791112840587481,
+   -0.48351595442380174
+  ],
+  [
+   "C",
+   -1.5136919819518866,
+   -1.1010450772818825,
+   -0.8662043083195144
+  ],
+  [
+   "C",
+   -0.3353562039882677,
+   -0.5274199160899372,
+   -0.3946438601991152
+  ],
+  [
+   "O",
+   0.9229951373540695,
+   -0.9795228306929396,
+   -0.6524837962209055
+  ],
+  [
+   "H",
+   3.8380473532402855,
+   0.26619843102277624,
+   0.3901475989945098
+  ],
+  [
+   "H",
+   3.5149314158286815,
+   -0.42155084618338073,
+   -1.2110341228615265
+  ],
+  [
+   "H",
+   3.439828604040404,
+   -1.4535645898967562,
+   0.23192691531196333
+  ],
+  [
+   "H",
+   1.523132037595961,
+   1.6364394038515804,
+   1.2495927013083177
+  ],
+  [
+   "H",
+   -1.5031304224842863,
+   2.095275292624969,
+   1.4202393992291982
+  ],
+  [
+   "H",
+   -3.643807710795512,
+   1.1209068585827973,
+   0.611998190410991
+  ],
+  [
+   "H",
+   -3.654808166389342,
+   -0.8888524494933019,
+   -0.8258820666449861
+  ],
+  [
+   "H",
+   -1.4982692718164021,
+   -1.9820911840250865,
+   -1.4954944700753143
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_da25a6a42a",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "benzofuran+CH3",
+  "smiles": "Cc1cc2ccccc2o1"
+ }
+}

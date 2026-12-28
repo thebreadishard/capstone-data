@@ -1,0 +1,113 @@
+{
+ "id": "B_62ab65cb78",
+ "layer": "B",
+ "xyz_angstrom": [
+  [
+   "C",
+   2.8178144860152803,
+   0.036591273094269385,
+   1.0803460373001232
+  ],
+  [
+   "C",
+   1.6939473338275324,
+   0.03381138479782574,
+   0.6579622370074062
+  ],
+  [
+   "C",
+   0.3697851360828103,
+   0.030856233171705567,
+   0.16053279876146623
+  ],
+  [
+   "C",
+   -0.28509371361584723,
+   -0.8201172113669988,
+   -0.6970796110565146
+  ],
+  [
+   "C",
+   -1.6014180436142003,
+   -0.30799822026078716,
+   -0.820752749422702
+  ],
+  [
+   "C",
+   -1.6520920341124106,
+   0.8175008971614444,
+   -0.029407101579888188
+  ],
+  [
+   "O",
+   -0.45149982092190977,
+   1.0303945349846961,
+   0.5729457842675786
+  ],
+  [
+   "H",
+   3.8130931707571576,
+   0.044750772528543516,
+   1.458504232860792
+  ],
+  [
+   "H",
+   0.13167201942472676,
+   -1.6965946552392936,
+   -1.1722055177285249
+  ],
+  [
+   "H",
+   -2.4127031162365675,
+   -0.7081755796120258,
+   -1.4123203616964597
+  ],
+  [
+   "H",
+   -2.4235054176494177,
+   1.5389805707345396,
+   0.201474251292397
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 16,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/root/dft354/molecules/B_62ab65cb78",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "pending_ids_2026-12-20.txt",
+  "name": "furan+ethynyl",
+  "smiles": "C#Cc1ccco1"
+ }
+}
