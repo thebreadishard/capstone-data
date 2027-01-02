@@ -1,0 +1,131 @@
+{
+ "id": "L_8a41d88b17",
+ "layer": "L",
+ "xyz_angstrom": [
+  [
+   "S",
+   3.004809599341611,
+   0.32361168006515567,
+   0.7958245874824222
+  ],
+  [
+   "C",
+   1.940856855008115,
+   -0.6437469020553023,
+   -0.32031788811016465
+  ],
+  [
+   "C",
+   0.47838090881711565,
+   -0.31292284039911894,
+   -0.15517082344267874
+  ],
+  [
+   "N",
+   0.04941304453054452,
+   0.8815560820870583,
+   -0.6191535069474418
+  ],
+  [
+   "C",
+   -1.2568633435837078,
+   1.158164772917485,
+   -0.44629419746893795
+  ],
+  [
+   "C",
+   -2.141025702287743,
+   0.3001896420052828,
+   0.16195510663102503
+  ],
+  [
+   "C",
+   -1.6086153415108038,
+   -0.8897049893895174,
+   0.5962606957275169
+  ],
+  [
+   "N",
+   -0.3123587719470875,
+   -1.2225499834263196,
+   0.4505213923064492
+  ],
+  [
+   "H",
+   2.4853812099806056,
+   1.5159523937049288,
+   0.4633857570557599
+  ],
+  [
+   "H",
+   2.239202250152563,
+   -0.43669302622498624,
+   -1.3531715145099956
+  ],
+  [
+   "H",
+   2.1130015433347697,
+   -1.7081670178676125,
+   -0.1316175345328129
+  ],
+  [
+   "H",
+   -1.5808588054255017,
+   2.1237194924155376,
+   -0.8237455862190867
+  ],
+  [
+   "H",
+   -3.185557092123537,
+   0.5450729639546985,
+   0.29109238651425245
+  ],
+  [
+   "H",
+   -2.225766354287014,
+   -1.6344822677873128,
+   1.0904311255136454
+  ]
+ ],
+ "deck": {
+  "deck": "v1",
+  "engine": "psi4 1.11 (conda env qc, Windows)",
+  "basis": "6-31G*",
+  "low_functional": "B3LYP",
+  "high_functional": "wB97X",
+  "optimise_at": "B3LYP/6-31G* for layers A and B; layer C uses the Hessian QM9 geometry unchanged",
+  "hessian": "psi4 hessian(): finite difference of analytic gradients (psi4 findif, 3-point, 0.005 bohr) \u2014 psi4 has no analytic Hessian for B3LYP or wB97X; both functionals at the same geometry",
+  "text_corrections": [
+   "2026-09-21: the hessian field said 'analytic'; psi4 1.11 lists analytic Hessians for HF and LDA-type functionals only, so the B3LYP and wB97X Hessians of this deck are psi4's internal finite differences of analytic gradients. Numerics unchanged; the deck hash changed from 97ed2d67c66b by this text only."
+  ],
+  "dft_radial_points": 75,
+  "dft_spherical_points": 302,
+  "scf_type": "df",
+  "e_convergence": 1e-08,
+  "d_convergence": 1e-08,
+  "reference": "rhf",
+  "charge": 0,
+  "multiplicity": 1,
+  "project_translations_rotations": true,
+  "units_in_files": {
+   "geometry": "bohr",
+   "hessian": "hartree/bohr^2",
+   "frequencies": "cm-1"
+  },
+  "threads": 8,
+  "memory_gb": 6,
+  "grid_check_for_timing_test": {
+   "radial": 99,
+   "spherical": 590
+  }
+ },
+ "out_dir": "/mnt/c/Users/thebr/Documents/CapstonePlan/plans/05_delta-probed-ir-pipeline/probes/results_m1/supplement_bands_2026-12-25/batch_margin_known_ring/laptop/molecules/L_8a41d88b17",
+ "optimise": true,
+ "grid_check": false,
+ "hessians": false,
+ "source": {
+  "list": "anchor list molecules without a manifest row (TASKS 342)",
+  "name": "supplement-margin-shph-known-ring-2",
+  "smiles": "SCc1ncccn1"
+ }
+}
